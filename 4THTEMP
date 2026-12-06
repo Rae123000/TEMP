@@ -1,0 +1,922 @@
+PS C:\Users\robli\Downloads\PalaForge-Forge1710-workspace-patched\forge-1.7.10-10.13.4.1614-1.7.10-src-fixed> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Downloads\PalaForge-Forge1710-workspace-patched\forge-1.7.10-10.13.4.1614-1.7.10-src-fixed>
+PS C:\Users\robli\Downloads\PalaForge-Forge1710-workspace-patched\forge-1.7.10-10.13.4.1614-1.7.10-src-fixed> & $javap -classpath $palamod -v fr.paladium.palamod.PalaMod |
+>>     Select-String -Pattern "RuntimeVisibleAnnotations|Mod\(|dependencies|props|palamod" -Context 3,8
+
+> Classfile jar:file:/C:/Users/robli/AppData/Roaming/.minecraft/versions/1.7.10TRYPALA/mods/PalaMod-11.0.0.pala!/fr/pal
+adium/palamod/PalaMod.class
+    Last modified 1 janv. 1980; size 18929 bytes
+    MD5 checksum 878bd24960cd25fdf2a3fa30a0bf46b0
+>   Compiled from "PalaMod.java"
+> public class fr.paladium.palamod.PalaMod
+    minor version: 0
+    major version: 52
+    flags: ACC_PUBLIC, ACC_SUPER
+  Constant pool:
+>      #1 = Utf8               fr/paladium/palamod/PalaMod
+>      #2 = Class              #1           // fr/paladium/palamod/PalaMod
+       #3 = Utf8               java/lang/Object
+       #4 = Class              #3           // java/lang/Object
+>      #5 = Utf8               PalaMod.java
+       #6 = Utf8               Lcpw/mods/fml/common/Mod;
+       #7 = Utf8               modid
+>      #8 = Utf8               palamod
+       #9 = Utf8               name
+>     #10 = Utf8               PalaMod
+      #11 = Utf8               version
+      #12 = Utf8               8.0.1.6
+>     #13 = Utf8               dependencies
+      #14 = Utf8               required-after:Forge;required-after:guardiangolem;required-after:ariane;required-after:c
+ustomnpcs;required-after:helios;required-after:palashop;required-after:apollon;required-after:palaforge-utils;required-
+after:palapass;required-after:jobs;required-after:yggdrasil;required-after:achievement;required-after:lindworm;required
+-after:mount;required-after:palapet;required-after:palavanillagui;required-after:palaspawner;required-after:palaautomat
+ion
+      #15 = Utf8               acceptedMinecraftVersions
+      #16 = Utf8               [1.7.10]
+      #17 = Utf8               Lcom/allatori/annotations/DoNotRename;
+      #18 = Utf8               cpw/mods/fml/common/Mod$Instance
+      #19 = Class              #18          // cpw/mods/fml/common/Mod$Instance
+      #20 = Utf8               cpw/mods/fml/common/Mod
+      #21 = Class              #20          // cpw/mods/fml/common/Mod
+      #23 = Utf8               cpw/mods/fml/common/Mod$EventHandler
+      #24 = Class              #23          // cpw/mods/fml/common/Mod$EventHandler
+      #25 = Utf8               EventHandler
+>     #26 = Utf8               fr/paladium/palamod/Constants$Environment
+>     #27 = Class              #26          // fr/paladium/palamod/Constants$Environment
+>     #28 = Utf8               fr/paladium/palamod/Constants
+>     #29 = Class              #28          // fr/paladium/palamod/Constants
+      #30 = Utf8               Environment
+      #31 = Utf8               java/lang/invoke/MethodHandles$Lookup
+      #32 = Class              #31          // java/lang/invoke/MethodHandles$Lookup
+      #33 = Utf8               java/lang/invoke/MethodHandles
+      #34 = Class              #33          // java/lang/invoke/MethodHandles
+      #35 = Utf8               Lookup
+      #36 = Utf8               instance
+>     #37 = Utf8               Lfr/paladium/palamod/PalaMod;
+      #38 = Utf8               Lcpw/mods/fml/common/Mod$Instance;
+      #39 = Utf8               value
+      #40 = Utf8               proxy
+>     #41 = Utf8               Lfr/paladium/palamod/common/PProxyCommon;
+      #42 = Utf8               Lcpw/mods/fml/common/SidedProxy;
+      #43 = Utf8               clientSide
+>     #44 = Utf8               fr.paladium.palamod.client.PProxyClient
+      #45 = Utf8               serverSide
+>     #46 = Utf8               fr.paladium.palamod.common.PProxyCommon
+      #47 = Utf8               pulsar
+>     #48 = Utf8               Lfr/paladium/palamod/pulsar/PulseManager;
+      #49 = Utf8               kiwi
+>     #50 = Utf8               Lfr/paladium/palamod/kiwi/Kiwi;
+      #51 = Utf8               network
+      #52 = Utf8               Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+      #53 = Utf8               netHandler
+      #54 = Utf8               conf
+      #55 = Utf8               Ljava/io/File;
+      #56 = Utf8               <init>
+      #57 = Utf8               ()V
+      #58 = NameAndType        #56:#57      // "<init>":()V
+      #73 = NameAndType        #71:#72      // isClient:()Z
+      #74 = Methodref          #70.#73      // cpw/mods/fml/relauncher/Side.isClient:()Z
+      #75 = Utf8               RELEASE
+>     #76 = Utf8               Lfr/paladium/palamod/Constants$Environment;
+>     #77 = NameAndType        #75:#76      // RELEASE:Lfr/paladium/palamod/Constants$Environment;
+>     #78 = Fieldref           #27.#77      //
+fr/paladium/palamod/Constants$Environment.RELEASE:Lfr/paladium/palamod/Constants$Environment;
+      #79 = Utf8               MOD_ENV
+>     #80 = NameAndType        #79:#76      // MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+>     #81 = Fieldref           #29.#80      //
+fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+      #82 = Utf8               equals
+      #83 = Utf8               (Ljava/lang/Object;)Z
+      #84 = NameAndType        #82:#83      // equals:(Ljava/lang/Object;)Z
+>     #85 = Methodref          #27.#84      // fr/paladium/palamod/Constants$Environment.equals:(Ljava/lang/Object;)Z
+>     #86 = Utf8               fr/paladium/palamod/util/PlayerUtil
+>     #87 = Class              #86          // fr/paladium/palamod/util/PlayerUtil
+      #88 = Utf8               fix
+      #89 = NameAndType        #88:#57      // fix:()V
+>     #90 = Methodref          #87.#89      // fr/paladium/palamod/util/PlayerUtil.fix:()V
+      #91 = Utf8               logger
+      #92 = Utf8               Lorg/apache/logging/log4j/Logger;
+      #93 = NameAndType        #91:#92      // logger:Lorg/apache/logging/log4j/Logger;
+>     #94 = Fieldref           #29.#93      // fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+      #95 = Utf8               java/lang/StringBuilder
+      #96 = Class              #95          // java/lang/StringBuilder
+      #97 = Methodref          #96.#58      // java/lang/StringBuilder."<init>":()V
+      #98 = Utf8               Paladium V9 to be started! :3 [
+      #99 = String             #98          // Paladium V9 to be started! :3 [
+     #100 = Utf8               append
+     #101 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+     #102 = NameAndType        #100:#101    // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     #129 = NameAndType        #127:#128    // getModConfigurationDirectory:()Ljava/io/File;
+     #130 = Methodref          #126.#129    //
+cpw/mods/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+     #131 = NameAndType        #54:#55      // conf:Ljava/io/File;
+>    #132 = Fieldref           #2.#131      // fr/paladium/palamod/PalaMod.conf:Ljava/io/File;
+     #133 = Utf8               crypto.policy
+     #134 = String             #133         // crypto.policy
+     #135 = Utf8               unlimited
+     #136 = String             #135         // unlimited
+     #137 = Utf8               java/security/Security
+     #138 = Class              #137         // java/security/Security
+     #139 = Utf8               setProperty
+     #140 = Utf8               (Ljava/lang/String;Ljava/lang/String;)V
+     #143 = Utf8               Entering preinitialization phase..
+     #144 = String             #143         // Entering preinitialization phase..
+     #145 = Methodref          #126.#67     //
+cpw/mods/fml/common/event/FMLPreInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+>    #146 = Utf8               fr/paladium/palamod/client/utils/Utils
+>    #147 = Class              #146         // fr/paladium/palamod/client/utils/Utils
+     #148 = Utf8               setSide
+     #149 = Utf8               (Lcpw/mods/fml/relauncher/Side;)V
+     #150 = NameAndType        #148:#149    // setSide:(Lcpw/mods/fml/relauncher/Side;)V
+>    #151 = Methodref          #147.#150    //
+fr/paladium/palamod/client/utils/Utils.setSide:(Lcpw/mods/fml/relauncher/Side;)V
+     #152 = Utf8               java/io/File
+     #153 = Class              #152         // java/io/File
+>    #154 = String             #8           // palamod
+     #155 = Utf8               (Ljava/io/File;Ljava/lang/String;)V
+     #156 = NameAndType        #56:#155     // "<init>":(Ljava/io/File;Ljava/lang/String;)V
+     #157 = Methodref          #153.#156    // java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     #158 = Utf8               mod_version.dat
+     #159 = String             #158         // mod_version.dat
+     #160 = Utf8               exists
+     #161 = NameAndType        #160:#72     // exists:()Z
+     #162 = Methodref          #153.#161    // java/io/File.exists:()Z
+     #193 = Utf8               CDN_VERSION
+     #194 = Utf8               Ljava/lang/String;
+     #195 = NameAndType        #193:#194    // CDN_VERSION:Ljava/lang/String;
+>    #196 = Fieldref           #29.#195     // fr/paladium/palamod/Constants.CDN_VERSION:Ljava/lang/String;
+     #197 = Utf8               delete
+     #198 = NameAndType        #197:#72     // delete:()Z
+     #199 = Methodref          #153.#198    // java/io/File.delete:()Z
+     #200 = Utf8               Unable to delete mod_version file! Please reinstall the mod.
+     #201 = String             #200         // Unable to delete mod_version file! Please reinstall the mod.
+     #202 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+     #203 = NameAndType        #56:#202     // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     #204 = Methodref          #164.#203    //
+java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     #205 = Utf8               Unable to read mod_version file! Please reinstall the mod.
+     #206 = String             #205         // Unable to read mod_version file! Please reinstall the mod.
+>    #207 = NameAndType        #49:#50      // kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+>    #208 = Fieldref           #2.#207      // fr/paladium/palamod/PalaMod.kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+>    #209 = Utf8               fr/paladium/palamod/kiwi/Kiwi
+>    #210 = Class              #209         // fr/paladium/palamod/kiwi/Kiwi
+     #211 = NameAndType        #120:#121    // preInit:(Lcpw/mods/fml/common/event/FMLPreInitializationEvent;)V
+>    #212 = Methodref          #210.#211    //
+fr/paladium/palamod/kiwi/Kiwi.preInit:(Lcpw/mods/fml/common/event/FMLPreInitializationEvent;)V
+     #213 = Utf8               e
+     #214 = Utf8               Ljava/io/IOException;
+     #215 = Utf8               versionFile
+     #216 = Utf8               event
+     #217 = Utf8               Lcpw/mods/fml/common/event/FMLPreInitializationEvent;
+     #218 = Utf8               init
+     #219 = Utf8               (Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+     #220 = Utf8               Entering initialization phase..
+     #221 = String             #220         // Entering initialization phase..
+     #222 = NameAndType        #218:#219    // init:(Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+>    #223 = Methodref          #210.#222    //
+fr/paladium/palamod/kiwi/Kiwi.init:(Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+>    #224 = Utf8               fr/paladium/palamod/modules/techtree/FactionTechTreeManager
+>    #225 = Class              #224         // fr/paladium/palamod/modules/techtree/FactionTechTreeManager
+     #226 = Utf8               register
+     #227 = NameAndType        #226:#57     // register:()V
+>    #228 = Methodref          #225.#227    // fr/paladium/palamod/modules/techtree/FactionTechTreeManager.register:()V
+     #229 = Utf8               Lcpw/mods/fml/common/event/FMLInitializationEvent;
+     #230 = Utf8               postInit
+     #231 = Utf8               (Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+     #232 = Utf8               Entering postinitialization phase..
+     #233 = String             #232         // Entering postinitialization phase..
+     #234 = NameAndType        #230:#231    // postInit:(Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+>    #235 = Methodref          #210.#234    //
+fr/paladium/palamod/kiwi/Kiwi.postInit:(Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+     #236 = Utf8               Successfully loaded
+     #237 = String             #236         // Successfully loaded
+>    #238 = NameAndType        #47:#48      // pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+>    #239 = Fieldref           #2.#238      //
+fr/paladium/palamod/PalaMod.pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+>    #240 = Utf8               fr/paladium/palamod/pulsar/PulseManager
+>    #241 = Class              #240         // fr/paladium/palamod/pulsar/PulseManager
+     #242 = Utf8               getSize
+     #243 = Utf8               ()I
+     #244 = NameAndType        #242:#243    // getSize:()I
+>    #245 = Methodref          #241.#244    // fr/paladium/palamod/pulsar/PulseManager.getSize:()I
+     #246 = Utf8               (I)Ljava/lang/StringBuilder;
+     #247 = NameAndType        #100:#246    // append:(I)Ljava/lang/StringBuilder;
+     #248 = Methodref          #96.#247     // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     #249 = Utf8                modules!
+     #250 = String             #249         //  modules!
+>    #251 = Utf8               fr/paladium/palamod/util/TPSTracker
+>    #252 = Class              #251         // fr/paladium/palamod/util/TPSTracker
+     #253 = Utf8               INSTANCE
+>    #254 = Utf8               Lfr/paladium/palamod/util/TPSTracker;
+>    #255 = NameAndType        #253:#254    // INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+>    #256 = Fieldref           #252.#255    //
+fr/paladium/palamod/util/TPSTracker.INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+     #257 = Long               20l
+     #259 = Utf8               runTaskTimer
+>    #260 = Utf8               (JJ)Lfr/paladium/palamod/scheduler/PaladiumTask;
+>    #261 = NameAndType        #259:#260    // runTaskTimer:(JJ)Lfr/paladium/palamod/scheduler/PaladiumTask;
+>    #262 = Methodref          #252.#261    //
+fr/paladium/palamod/util/TPSTracker.runTaskTimer:(JJ)Lfr/paladium/palamod/scheduler/PaladiumTask;
+     #263 = Utf8               isServer
+     #264 = NameAndType        #263:#72     // isServer:()Z
+     #265 = Methodref          #70.#264     // cpw/mods/fml/relauncher/Side.isServer:()Z
+>    #266 = Utf8               fr/paladium/palamod/metrics/prometheus/PrometheusController
+>    #267 = Class              #266         // fr/paladium/palamod/metrics/prometheus/PrometheusController
+>    #268 = Utf8               Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+>    #269 = NameAndType        #253:#268    // INSTANCE:Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+>    #270 = Fieldref           #267.#269    // fr/paladium/palamod/metrics/prometheus/PrometheusController.INSTANCE:Lfr
+/paladium/palamod/metrics/prometheus/PrometheusController;
+     #271 = Utf8               start
+     #272 = NameAndType        #271:#57     // start:()V
+>    #273 = Methodref          #267.#272    // fr/paladium/palamod/metrics/prometheus/PrometheusController.start:()V
+     #274 = Utf8               bus
+     #275 = Utf8               ()Lcpw/mods/fml/common/eventhandler/EventBus;
+     #276 = NameAndType        #274:#275    // bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+     #277 = Methodref          #61.#276     //
+cpw/mods/fml/common/FMLCommonHandler.bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+>    #278 = Utf8               fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+>    #279 = Class              #278         // fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+>    #280 = Methodref          #279.#58     // fr/paladium/palamod/metrics/prometheus/MetricEventHandler."<init>":()V
+     #281 = Utf8               cpw/mods/fml/common/eventhandler/EventBus
+     #282 = Class              #281         // cpw/mods/fml/common/eventhandler/EventBus
+     #283 = Utf8               (Ljava/lang/Object;)V
+     #284 = NameAndType        #226:#283    // register:(Ljava/lang/Object;)V
+     #285 = Methodref          #282.#284    // cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+     #286 = Utf8               net/minecraftforge/common/MinecraftForge
+     #287 = Class              #286         // net/minecraftforge/common/MinecraftForge
+     #288 = Utf8               EVENT_BUS
+     #289 = Utf8               Lcpw/mods/fml/common/eventhandler/EventBus;
+     #290 = NameAndType        #288:#289    // EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+     #291 = Fieldref           #287.#290    //
+net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+>    #292 = Utf8               fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl
+>    #293 = Class              #292         // fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl
+     #294 = Utf8               (Ljava/io/File;)V
+     #295 = NameAndType        #56:#294     // "<init>":(Ljava/io/File;)V
+>    #296 = Methodref          #293.#295    //
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl."<init>":(Ljava/io/File;)V
+>    #297 = Utf8               fr/paladium/palamod/event/ServerHandler
+>    #298 = Class              #297         // fr/paladium/palamod/event/ServerHandler
+>    #299 = Methodref          #298.#58     // fr/paladium/palamod/event/ServerHandler."<init>":()V
+     #300 = Utf8               cpw/mods/fml/common/event/FMLPostInitializationEvent
+     #301 = Class              #300         // cpw/mods/fml/common/event/FMLPostInitializationEvent
+     #302 = Methodref          #301.#67     //
+cpw/mods/fml/common/event/FMLPostInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+>    #303 = Utf8               fr/paladium/palamod/scheduler/PaladiumScheduler
+>    #304 = Class              #303         // fr/paladium/palamod/scheduler/PaladiumScheduler
+>    #305 = Utf8               Lfr/paladium/palamod/scheduler/PaladiumScheduler;
+>    #306 = NameAndType        #253:#305    // INSTANCE:Lfr/paladium/palamod/scheduler/PaladiumScheduler;
+>    #307 = Fieldref           #304.#306    //
+fr/paladium/palamod/scheduler/PaladiumScheduler.INSTANCE:Lfr/paladium/palamod/scheduler/PaladiumScheduler;
+     #308 = Utf8               java/lang/invoke/LambdaMetafactory
+     #309 = Class              #308         // java/lang/invoke/LambdaMetafactory
+     #310 = Utf8               metafactory
+     #311 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;L
+java/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+     #312 = NameAndType        #310:#311    // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Lj
+ava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Lj
+ava/lang/invoke/CallSite;
+     #313 = Methodref          #309.#312    // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/Method
+Handles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHand
+le;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+     #314 = MethodHandle       #6:#313      // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/
+invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invo
+ke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+     #315 = MethodType         #57          //  ()V
+     #316 = Utf8               fixStatandAchivment
+     #317 = NameAndType        #316:#57     // fixStatandAchivment:()V
+>    #318 = Methodref          #2.#317      // fr/paladium/palamod/PalaMod.fixStatandAchivment:()V
+>    #319 = MethodHandle       #7:#318      // invokespecial fr/paladium/palamod/PalaMod.fixStatandAchivment:()V
+     #320 = Utf8               run
+>    #321 = Utf8               (Lfr/paladium/palamod/PalaMod;)Ljava/lang/Runnable;
+>    #322 = NameAndType        #320:#321    // run:(Lfr/paladium/palamod/PalaMod;)Ljava/lang/Runnable;
+>    #323 = InvokeDynamic      #0:#322      // #0:run:(Lfr/paladium/palamod/PalaMod;)Ljava/lang/Runnable;
+     #324 = Utf8               runTaskLater
+>    #325 = Utf8               (Ljava/lang/Runnable;J)Lfr/paladium/palamod/scheduler/PaladiumTask;
+>    #326 = NameAndType        #324:#325    //
+runTaskLater:(Ljava/lang/Runnable;J)Lfr/paladium/palamod/scheduler/PaladiumTask;
+>    #327 = Methodref          #304.#326    // fr/paladium/palamod/scheduler/PaladiumScheduler.runTaskLater:(Ljava/lang
+/Runnable;J)Lfr/paladium/palamod/scheduler/PaladiumTask;
+>    #328 = Utf8               fr/paladium/palamod/modules/achievements/AchievementsManager
+>    #329 = Class              #328         // fr/paladium/palamod/modules/achievements/AchievementsManager
+>    #330 = Methodref          #329.#227    //
+fr/paladium/palamod/modules/achievements/AchievementsManager.register:()V
+>    #331 = Utf8               fr/paladium/palamod/modules/mount/MountManager
+>    #332 = Class              #331         // fr/paladium/palamod/modules/mount/MountManager
+     #333 = NameAndType        #218:#57     // init:()V
+>    #334 = Methodref          #332.#333    // fr/paladium/palamod/modules/mount/MountManager.init:()V
+>    #335 = Utf8               fr/paladium/palamod/modules/ranking/RankingManager
+>    #336 = Class              #335         // fr/paladium/palamod/modules/ranking/RankingManager
+>    #337 = Methodref          #336.#333    // fr/paladium/palamod/modules/ranking/RankingManager.init:()V
+>    #338 = Utf8               fr/paladium/palamod/modules/ablueprint/BluePrintRegistry
+>    #339 = Class              #338         // fr/paladium/palamod/modules/ablueprint/BluePrintRegistry
+>    #340 = Methodref          #339.#333    // fr/paladium/palamod/modules/ablueprint/BluePrintRegistry.init:()V
+>    #341 = Utf8               fr/paladium/palamod/modules/automation/AutomationManager
+>    #342 = Class              #341         // fr/paladium/palamod/modules/automation/AutomationManager
+     #343 = Utf8               getInstance
+>    #344 = Utf8               ()Lfr/paladium/palamod/modules/automation/AutomationManager;
+>    #345 = NameAndType        #343:#344    // getInstance:()Lfr/paladium/palamod/modules/automation/AutomationManager;
+>    #346 = Methodref          #342.#345    // fr/paladium/palamod/modules/automation/AutomationManager.getInstance:()L
+fr/paladium/palamod/modules/automation/AutomationManager;
+     #347 = Utf8               registerCrafts
+     #348 = NameAndType        #347:#57     // registerCrafts:()V
+>    #349 = Methodref          #342.#348    //
+fr/paladium/palamod/modules/automation/AutomationManager.registerCrafts:()V
+>    #350 = Utf8               fr/paladium/palamod/modules/rank/RankListener
+>    #351 = Class              #350         // fr/paladium/palamod/modules/rank/RankListener
+>    #352 = Methodref          #351.#227    // fr/paladium/palamod/modules/rank/RankListener.register:()V
+     #353 = Utf8               Lcpw/mods/fml/common/event/FMLPostInitializationEvent;
+     #354 = Utf8               java/lang/NoSuchFieldException
+     #355 = Class              #354         // java/lang/NoSuchFieldException
+     #356 = Utf8               java/lang/SecurityException
+     #357 = Class              #356         // java/lang/SecurityException
+     #358 = Utf8               java/lang/IllegalArgumentException
+     #359 = Class              #358         // java/lang/IllegalArgumentException
+     #360 = Utf8               java/lang/IllegalAccessException
+     #368 = Utf8               getField
+     #369 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+     #370 = NameAndType        #368:#369    // getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+>    #371 = Methodref          #2.#370      //
+fr/paladium/palamod/PalaMod.getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+     #372 = Utf8               java/lang/reflect/Field
+     #373 = Class              #372         // java/lang/reflect/Field
+     #374 = Utf8               setAccessible
+     #375 = Utf8               (Z)V
+     #376 = NameAndType        #374:#375    // setAccessible:(Z)V
+     #377 = Methodref          #373.#376    // java/lang/reflect/Field.setAccessible:(Z)V
+     #378 = Utf8               get
+     #379 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+     #952 = Utf8               (Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+     #953 = Utf8               Entering server starting phase..
+     #954 = String             #953         // Entering server starting phase..
+>    #955 = Utf8               fr/paladium/palamod/util/PalaWatchdog
+>    #956 = Class              #955         // fr/paladium/palamod/util/PalaWatchdog
+     #957 = Utf8               java/lang/Thread
+     #958 = Class              #957         // java/lang/Thread
+     #959 = Utf8               currentThread
+     #960 = Utf8               ()Ljava/lang/Thread;
+     #961 = NameAndType        #959:#960    // currentThread:()Ljava/lang/Thread;
+     #962 = Methodref          #958.#961    // java/lang/Thread.currentThread:()Ljava/lang/Thread;
+     #963 = Utf8               (Ljava/lang/Thread;)V
+     #964 = NameAndType        #56:#963     // "<init>":(Ljava/lang/Thread;)V
+>    #965 = Methodref          #956.#964    // fr/paladium/palamod/util/PalaWatchdog."<init>":(Ljava/lang/Thread;)V
+     #966 = NameAndType        #951:#952    // serverStarting:(Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+>    #967 = Methodref          #210.#966    //
+fr/paladium/palamod/kiwi/Kiwi.serverStarting:(Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+     #968 = Utf8               Lcpw/mods/fml/common/event/FMLServerStartingEvent;
+     #969 = Utf8               serverStoping
+     #970 = Utf8               (Lcpw/mods/fml/common/event/FMLServerStoppingEvent;)V
+     #971 = Utf8               stop
+     #972 = NameAndType        #971:#57     // stop:()V
+>    #973 = Methodref          #267.#972    // fr/paladium/palamod/metrics/prometheus/PrometheusController.stop:()V
+>    #974 = Utf8               Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+>    #975 = NameAndType        #36:#974     // instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+>    #976 = Fieldref           #293.#975    //
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+>    #977 = Methodref          #293.#972    // fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.stop:()V
+     #978 = Utf8               cancel
+     #979 = NameAndType        #978:#57     // cancel:()V
+>    #980 = Methodref          #252.#979    // fr/paladium/palamod/util/TPSTracker.cancel:()V
+     #981 = Utf8               Lcpw/mods/fml/common/event/FMLServerStoppingEvent;
+     #982 = Utf8               serverStart
+     #983 = Utf8               (Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+     #984 = Utf8               serverStarted
+     #985 = NameAndType        #984:#983    // serverStarted:(Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+>    #986 = Methodref          #210.#985    //
+fr/paladium/palamod/kiwi/Kiwi.serverStarted:(Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+     #987 = Utf8               Lcpw/mods/fml/common/event/FMLServerStartedEvent;
+     #988 = Utf8               getKiwi
+>    #989 = Utf8               ()Lfr/paladium/palamod/kiwi/Kiwi;
+     #990 = Utf8               getPulseManager
+>    #991 = Utf8               ()Lfr/paladium/palamod/pulsar/PulseManager;
+     #992 = Utf8               getNetwork
+     #993 = Utf8               ()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     #994 = NameAndType        #51:#52      // network:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+>    #995 = Fieldref           #2.#994      //
+fr/paladium/palamod/PalaMod.network:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     #996 = Utf8               getNetHandler
+     #997 = NameAndType        #53:#52      // netHandler:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+>    #998 = Fieldref           #2.#997      //
+fr/paladium/palamod/PalaMod.netHandler:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     #999 = Utf8               <clinit>
+>   #1000 = Utf8               fr/paladium/palamod/pulsar/configs/MConfigs
+>   #1001 = Class              #1000        // fr/paladium/palamod/pulsar/configs/MConfigs
+>   #1002 = Utf8               palamod-modules
+>   #1003 = String             #1002        // palamod-modules
+    #1004 = Utf8               Disable the modules of the mod here
+    #1005 = String             #1004        // Disable the modules of the mod here
+    #1006 = NameAndType        #56:#140     // "<init>":(Ljava/lang/String;Ljava/lang/String;)V
+>   #1007 = Methodref          #1001.#1006  //
+fr/paladium/palamod/pulsar/configs/MConfigs."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+>   #1008 = Utf8               (Lfr/paladium/palamod/pulsar/configs/IConfiguration;)V
+>   #1009 = NameAndType        #56:#1008    // "<init>":(Lfr/paladium/palamod/pulsar/configs/IConfiguration;)V
+>   #1010 = Methodref          #241.#1009   //
+fr/paladium/palamod/pulsar/PulseManager."<init>":(Lfr/paladium/palamod/pulsar/configs/IConfiguration;)V
+>   #1011 = NameAndType        #36:#37      // instance:Lfr/paladium/palamod/PalaMod;
+>   #1012 = Fieldref           #2.#1011     // fr/paladium/palamod/PalaMod.instance:Lfr/paladium/palamod/PalaMod;
+>   #1013 = Utf8               (Lfr/paladium/palamod/PalaMod;Lfr/paladium/palamod/pulsar/PulseManager;)V
+>   #1014 = NameAndType        #56:#1013    //
+"<init>":(Lfr/paladium/palamod/PalaMod;Lfr/paladium/palamod/pulsar/PulseManager;)V
+>   #1015 = Methodref          #210.#1014   //
+fr/paladium/palamod/kiwi/Kiwi."<init>":(Lfr/paladium/palamod/PalaMod;Lfr/paladium/palamod/pulsar/PulseManager;)V
+>   #1016 = Utf8               RuntimeVisibleAnnotations
+    #1017 = Utf8               Code
+    #1018 = Utf8               LocalVariableTable
+    #1019 = Utf8               LineNumberTable
+    #1020 = Utf8               StackMapTable
+    #1021 = Utf8               Exceptions
+    #1022 = Utf8               BootstrapMethods
+    #1023 = Utf8               SourceFile
+    #1024 = Utf8               InnerClasses
+    #1025 = Utf8               RuntimeInvisibleAnnotations
+  {
+>   public static fr.paladium.palamod.PalaMod instance;
+>     descriptor: Lfr/paladium/palamod/PalaMod;
+      flags: ACC_PUBLIC, ACC_STATIC
+>     RuntimeVisibleAnnotations:
+        0: #38(#39=s#8)
+
+>   public static fr.paladium.palamod.common.PProxyCommon proxy;
+>     descriptor: Lfr/paladium/palamod/common/PProxyCommon;
+      flags: ACC_PUBLIC, ACC_STATIC
+>     RuntimeVisibleAnnotations:
+        0: #42(#43=s#44,#45=s#46)
+
+>   public static fr.paladium.palamod.pulsar.PulseManager pulsar;
+>     descriptor: Lfr/paladium/palamod/pulsar/PulseManager;
+      flags: ACC_PUBLIC, ACC_STATIC
+
+>   public static fr.paladium.palamod.kiwi.Kiwi kiwi;
+>     descriptor: Lfr/paladium/palamod/kiwi/Kiwi;
+      flags: ACC_PUBLIC, ACC_STATIC
+
+    public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper network;
+      descriptor: Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+      flags: ACC_PUBLIC, ACC_STATIC
+
+    public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper netHandler;
+      descriptor: Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+      descriptor: Ljava/io/File;
+      flags: ACC_PUBLIC, ACC_STATIC
+
+>   public fr.paladium.palamod.PalaMod();
+      descriptor: ()V
+      flags: ACC_PUBLIC
+      Code:
+        stack=3, locals=1, args_size=1
+           0: aload_0
+           1: invokespecial #59                 // Method java/lang/Object."<init>":()V
+           4: invokestatic  #64                 // Method
+cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+           7: invokevirtual #68                 // Method
+cpw/mods/fml/common/FMLCommonHandler.getSide:()Lcpw/mods/fml/relauncher/Side;
+          10: invokevirtual #74                 // Method cpw/mods/fml/relauncher/Side.isClient:()Z
+          13: ifeq          31
+>         16: getstatic     #78                 // Field
+fr/paladium/palamod/Constants$Environment.RELEASE:Lfr/paladium/palamod/Constants$Environment;
+>         19: getstatic     #81                 // Field
+fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+>         22: invokevirtual #85                 // Method
+fr/paladium/palamod/Constants$Environment.equals:(Ljava/lang/Object;)Z
+          25: ifeq          31
+>         28: invokestatic  #90                 // Method fr/paladium/palamod/util/PlayerUtil.fix:()V
+>         31: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+          34: new           #96                 // class java/lang/StringBuilder
+          37: dup
+          38: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+          41: ldc           #99                 // String Paladium V9 to be started! :3 [
+          43: invokevirtual #103                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>         46: getstatic     #81                 // Field
+fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+          49: invokevirtual #106                // Method
+java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+          52: ldc           #108                // String ]
+          54: invokevirtual #103                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+          57: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+          60: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+          65: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0      66     0  this   Lfr/paladium/palamod/PalaMod;
+        LineNumberTable:
+          line 78: 0
+          line 79: 4
+          line 80: 28
+          line 82: 31
+          line 83: 65
+        StackMapTable: number_of_entries = 1
+          frame_type = 255 /* full_frame */
+            offset_delta = 31
+>           locals = [ class fr/paladium/palamod/PalaMod ]
+            stack = []
+
+    public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLPreInitializationEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=6, locals=4, args_size=2
+           0: aload_1
+           7: ldc           #134                // String crypto.policy
+           9: ldc           #136                // String unlimited
+          11: invokestatic  #142                // Method
+java/security/Security.setProperty:(Ljava/lang/String;Ljava/lang/String;)V
+>         14: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+          17: ldc           #144                // String Entering preinitialization phase..
+          19: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+          24: aload_1
+          25: invokevirtual #145                // Method
+cpw/mods/fml/common/event/FMLPreInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+>         28: invokestatic  #151                // Method
+fr/paladium/palamod/client/utils/Utils.setSide:(Lcpw/mods/fml/relauncher/Side;)V
+>         31: getstatic     #81                 // Field
+fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+>         34: getstatic     #78                 // Field
+fr/paladium/palamod/Constants$Environment.RELEASE:Lfr/paladium/palamod/Constants$Environment;
+          37: if_acmpne     135
+          40: new           #153                // class java/io/File
+          43: dup
+          44: new           #153                // class java/io/File
+          47: dup
+          48: getstatic     #132                // Field conf:Ljava/io/File;
+>         51: ldc           #154                // String palamod
+          53: invokespecial #157                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+          56: ldc           #159                // String mod_version.dat
+          58: invokespecial #157                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+          61: astore_2
+          62: aload_2
+          63: invokevirtual #162                // Method java/io/File.exists:()Z
+          66: ifne          79
+          69: new           #164                // class java/lang/RuntimeException
+          90: getstatic     #186                // Field
+java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+          93: invokespecial #189                // Method java/lang/String."<init>":([BLjava/nio/charset/Charset;)V
+          96: invokevirtual #192                // Method java/lang/String.trim:()Ljava/lang/String;
+>         99: putstatic     #196                // Field fr/paladium/palamod/Constants.CDN_VERSION:Ljava/lang/String;
+         102: goto          135
+         105: astore_3
+         106: aload_2
+         107: invokevirtual #199                // Method java/io/File.delete:()Z
+         110: ifne          124
+         113: new           #164                // class java/lang/RuntimeException
+         116: dup
+         117: ldc           #201                // String Unable to delete mod_version file! Please reinstall the mod.
+         130: aload_3
+         131: invokespecial #204                // Method
+java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+         134: athrow
+>        135: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+         138: aload_1
+>        139: invokevirtual #212                // Method
+fr/paladium/palamod/kiwi/Kiwi.preInit:(Lcpw/mods/fml/common/event/FMLPreInitializationEvent;)V
+         142: return
+        Exception table:
+           from    to  target type
+              79   102   105   Class java/io/IOException
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+            106      29     3     e   Ljava/io/IOException;
+             62      73     2 versionFile   Ljava/io/File;
+>             0     143     0  this   Lfr/paladium/palamod/PalaMod;
+              0     143     1 event   Lcpw/mods/fml/common/event/FMLPreInitializationEvent;
+        LineNumberTable:
+          line 87: 0
+          line 88: 7
+          line 89: 14
+          line 90: 24
+          line 92: 31
+          line 93: 40
+            locals = [ class java/io/IOException ]
+          frame_type = 249 /* chop */
+            offset_delta = 10
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+    public void init(cpw.mods.fml.common.event.FMLInitializationEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=2, locals=2, args_size=2
+>          0: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+           3: ldc           #221                // String Entering initialization phase..
+           5: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+>         10: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+          13: aload_1
+>         14: invokevirtual #223                // Method
+fr/paladium/palamod/kiwi/Kiwi.init:(Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+>         17: invokestatic  #228                // Method
+fr/paladium/palamod/modules/techtree/FactionTechTreeManager.register:()V
+          20: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0      21     0  this   Lfr/paladium/palamod/PalaMod;
+              0      21     1 event   Lcpw/mods/fml/common/event/FMLInitializationEvent;
+        LineNumberTable:
+          line 113: 0
+          line 114: 10
+          line 115: 17
+          line 116: 20
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+    public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=5, locals=2, args_size=2
+>          0: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+           3: ldc           #233                // String Entering postinitialization phase..
+           5: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+>         10: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+          13: aload_1
+>         14: invokevirtual #235                // Method
+fr/paladium/palamod/kiwi/Kiwi.postInit:(Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+>         17: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+          20: new           #96                 // class java/lang/StringBuilder
+          23: dup
+          24: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+          27: ldc           #237                // String Successfully loaded
+          29: invokevirtual #103                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>         32: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+>         35: invokevirtual #245                // Method fr/paladium/palamod/pulsar/PulseManager.getSize:()I
+          38: invokevirtual #248                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+          41: ldc           #250                // String  modules!
+          43: invokevirtual #103                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+          46: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+          49: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+>         54: getstatic     #256                // Field
+fr/paladium/palamod/util/TPSTracker.INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+          57: ldc2_w        #257                // long 20l
+          60: ldc2_w        #257                // long 20l
+>         63: invokevirtual #262                // Method
+fr/paladium/palamod/util/TPSTracker.runTaskTimer:(JJ)Lfr/paladium/palamod/scheduler/PaladiumTask;
+          66: pop
+          67: invokestatic  #64                 // Method
+cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+          70: invokevirtual #68                 // Method
+cpw/mods/fml/common/FMLCommonHandler.getSide:()Lcpw/mods/fml/relauncher/Side;
+          73: invokevirtual #265                // Method cpw/mods/fml/relauncher/Side.isServer:()Z
+          76: ifeq          125
+>         79: getstatic     #270                // Field fr/paladium/palamod/metrics/prometheus/PrometheusController.IN
+STANCE:Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+>         82: invokevirtual #273                // Method
+fr/paladium/palamod/metrics/prometheus/PrometheusController.start:()V
+          85: invokestatic  #64                 // Method
+cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+          88: invokevirtual #277                // Method
+cpw/mods/fml/common/FMLCommonHandler.bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+>         91: new           #279                // class fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+          94: dup
+>         95: invokespecial #280                // Method
+fr/paladium/palamod/metrics/prometheus/MetricEventHandler."<init>":()V
+          98: invokevirtual #285                // Method
+cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         101: getstatic     #291                // Field
+net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+>        104: new           #279                // class fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+         107: dup
+>        108: invokespecial #280                // Method
+fr/paladium/palamod/metrics/prometheus/MetricEventHandler."<init>":()V
+         111: invokevirtual #285                // Method
+cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+>        114: new           #293                // class fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl
+         117: dup
+         118: getstatic     #132                // Field conf:Ljava/io/File;
+>        121: invokespecial #296                // Method
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl."<init>":(Ljava/io/File;)V
+         124: pop
+         125: invokestatic  #64                 // Method
+cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+         128: invokevirtual #277                // Method
+cpw/mods/fml/common/FMLCommonHandler.bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+>        131: new           #298                // class fr/paladium/palamod/event/ServerHandler
+         134: dup
+>        135: invokespecial #299                // Method fr/paladium/palamod/event/ServerHandler."<init>":()V
+         138: invokevirtual #285                // Method
+cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         141: getstatic     #291                // Field
+net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+>        144: new           #298                // class fr/paladium/palamod/event/ServerHandler
+         147: dup
+>        148: invokespecial #299                // Method fr/paladium/palamod/event/ServerHandler."<init>":()V
+         151: invokevirtual #285                // Method
+cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         154: aload_1
+         155: invokevirtual #302                // Method
+cpw/mods/fml/common/event/FMLPostInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+         158: invokevirtual #74                 // Method cpw/mods/fml/relauncher/Side.isClient:()Z
+         161: ifeq          183
+>        164: getstatic     #307                // Field
+fr/paladium/palamod/scheduler/PaladiumScheduler.INSTANCE:Lfr/paladium/palamod/scheduler/PaladiumScheduler;
+         167: aload_0
+>        168: invokedynamic #323,  0            // InvokeDynamic
+#0:run:(Lfr/paladium/palamod/PalaMod;)Ljava/lang/Runnable;
+         173: ldc2_w        #257                // long 20l
+>        176: invokevirtual #327                // Method fr/paladium/palamod/scheduler/PaladiumScheduler.runTaskLater:
+(Ljava/lang/Runnable;J)Lfr/paladium/palamod/scheduler/PaladiumTask;
+         179: pop
+         180: goto          187
+         183: aload_0
+         184: invokespecial #318                // Method fixStatandAchivment:()V
+>        187: invokestatic  #330                // Method
+fr/paladium/palamod/modules/achievements/AchievementsManager.register:()V
+>        190: invokestatic  #334                // Method fr/paladium/palamod/modules/mount/MountManager.init:()V
+>        193: invokestatic  #337                // Method fr/paladium/palamod/modules/ranking/RankingManager.init:()V
+>        196: invokestatic  #340                // Method
+fr/paladium/palamod/modules/ablueprint/BluePrintRegistry.init:()V
+>        199: invokestatic  #346                // Method fr/paladium/palamod/modules/automation/AutomationManager.getI
+nstance:()Lfr/paladium/palamod/modules/automation/AutomationManager;
+>        202: invokevirtual #349                // Method
+fr/paladium/palamod/modules/automation/AutomationManager.registerCrafts:()V
+>        205: invokestatic  #352                // Method fr/paladium/palamod/modules/rank/RankListener.register:()V
+         208: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0     209     0  this   Lfr/paladium/palamod/PalaMod;
+              0     209     1 event   Lcpw/mods/fml/common/event/FMLPostInitializationEvent;
+        LineNumberTable:
+          line 120: 0
+          line 121: 10
+          line 122: 17
+          line 123: 54
+          line 124: 67
+          line 125: 79
+            offset_delta = 125
+          frame_type = 57 /* same */
+          frame_type = 3 /* same */
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+    public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=3, locals=2, args_size=2
+>          0: getstatic     #94                 // Field
+fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+           3: ldc_w         #954                // String Entering server starting phase..
+           6: invokeinterface #118,  2          // InterfaceMethod
+org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+>         11: new           #956                // class fr/paladium/palamod/util/PalaWatchdog
+          14: dup
+          15: invokestatic  #962                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+>         18: invokespecial #965                // Method
+fr/paladium/palamod/util/PalaWatchdog."<init>":(Ljava/lang/Thread;)V
+          21: pop
+>         22: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+          25: aload_1
+>         26: invokevirtual #967                // Method
+fr/paladium/palamod/kiwi/Kiwi.serverStarting:(Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+          29: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0      30     0  this   Lfr/paladium/palamod/PalaMod;
+              0      30     1 event   Lcpw/mods/fml/common/event/FMLServerStartingEvent;
+        LineNumberTable:
+          line 248: 0
+          line 249: 11
+          line 250: 22
+          line 251: 29
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+    public void serverStoping(cpw.mods.fml.common.event.FMLServerStoppingEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLServerStoppingEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=1, locals=2, args_size=2
+>          0: getstatic     #270                // Field fr/paladium/palamod/metrics/prometheus/PrometheusController.IN
+STANCE:Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+>          3: invokevirtual #973                // Method
+fr/paladium/palamod/metrics/prometheus/PrometheusController.stop:()V
+>          6: getstatic     #976                // Field
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+           9: ifnull        18
+>         12: getstatic     #976                // Field
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+>         15: invokevirtual #977                // Method
+fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.stop:()V
+>         18: getstatic     #256                // Field
+fr/paladium/palamod/util/TPSTracker.INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+>         21: invokevirtual #980                // Method fr/paladium/palamod/util/TPSTracker.cancel:()V
+          24: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0      25     0  this   Lfr/paladium/palamod/PalaMod;
+              0      25     1 event   Lcpw/mods/fml/common/event/FMLServerStoppingEvent;
+        LineNumberTable:
+          line 255: 0
+          line 256: 6
+          line 257: 12
+          line 259: 18
+          line 260: 24
+        StackMapTable: number_of_entries = 1
+          frame_type = 18 /* same */
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+    public void serverStart(cpw.mods.fml.common.event.FMLServerStartedEvent);
+      descriptor: (Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+      flags: ACC_PUBLIC
+      Code:
+        stack=2, locals=2, args_size=2
+>          0: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+           3: aload_1
+>          4: invokevirtual #986                // Method
+fr/paladium/palamod/kiwi/Kiwi.serverStarted:(Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+           7: return
+        LocalVariableTable:
+          Start  Length  Slot  Name   Signature
+>             0       8     0  this   Lfr/paladium/palamod/PalaMod;
+              0       8     1 event   Lcpw/mods/fml/common/event/FMLServerStartedEvent;
+        LineNumberTable:
+          line 264: 0
+          line 265: 7
+>     RuntimeVisibleAnnotations:
+        0: #122()
+
+>   public static fr.paladium.palamod.kiwi.Kiwi getKiwi();
+>     descriptor: ()Lfr/paladium/palamod/kiwi/Kiwi;
+      flags: ACC_PUBLIC, ACC_STATIC
+      Code:
+        stack=1, locals=0, args_size=0
+>          0: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+           3: areturn
+        LineNumberTable:
+          line 268: 0
+
+>   public static fr.paladium.palamod.pulsar.PulseManager getPulseManager();
+>     descriptor: ()Lfr/paladium/palamod/pulsar/PulseManager;
+      flags: ACC_PUBLIC, ACC_STATIC
+      Code:
+        stack=1, locals=0, args_size=0
+>          0: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+           3: areturn
+        LineNumberTable:
+          line 272: 0
+
+    public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper getNetwork();
+      descriptor: ()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+      flags: ACC_PUBLIC, ACC_STATIC
+      Code:
+      flags: ACC_STATIC
+      Code:
+        stack=6, locals=0, args_size=0
+>          0: new           #241                // class fr/paladium/palamod/pulsar/PulseManager
+           3: dup
+>          4: new           #1001               // class fr/paladium/palamod/pulsar/configs/MConfigs
+           7: dup
+>          8: ldc_w         #1003               // String palamod-modules
+          11: ldc_w         #1005               // String Disable the modules of the mod here
+>         14: invokespecial #1007               // Method
+fr/paladium/palamod/pulsar/configs/MConfigs."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+>         17: invokespecial #1010               // Method
+fr/paladium/palamod/pulsar/PulseManager."<init>":(Lfr/paladium/palamod/pulsar/configs/IConfiguration;)V
+>         20: putstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+>         23: new           #210                // class fr/paladium/palamod/kiwi/Kiwi
+          26: dup
+>         27: getstatic     #1012               // Field instance:Lfr/paladium/palamod/PalaMod;
+>         30: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+>         33: invokespecial #1015               // Method
+fr/paladium/palamod/kiwi/Kiwi."<init>":(Lfr/paladium/palamod/PalaMod;Lfr/paladium/palamod/pulsar/PulseManager;)V
+>         36: putstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+          39: return
+        LineNumberTable:
+          line 70: 0
+          line 72: 23
+  }
+  BootstrapMethods:
+    0: #314 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/l
+ang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/M
+ethodType;)Ljava/lang/invoke/CallSite;
+      Method arguments:
+        #315 ()V
+>       #319 invokespecial fr/paladium/palamod/PalaMod.fixStatandAchivment:()V
+        #315 ()V
+> SourceFile: "PalaMod.java"
+  InnerClasses:
+       public static #22= #19 of #21; //Instance=class cpw/mods/fml/common/Mod$Instance of class
+cpw/mods/fml/common/Mod
+       public static #25= #24 of #21; //EventHandler=class cpw/mods/fml/common/Mod$EventHandler of class
+cpw/mods/fml/common/Mod
+>      public static final #30= #27 of #29; //Environment=class fr/paladium/palamod/Constants$Environment of class
+fr/paladium/palamod/Constants
+       public static final #35= #32 of #34; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class
+java/lang/invoke/MethodHandles
+> RuntimeVisibleAnnotations:
+    0: #6(#7=s#8,#9=s#10,#11=s#12,#13=s#14,#15=s#16)
+  RuntimeInvisibleAnnotations:
+    0: #17()

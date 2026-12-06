@@ -1,0 +1,1854 @@
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $archive = "C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\mods\PalaConfiguration-2.0.0.pala"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $classes = @(
+>>     "fr/paladium/palaconfiguration/server/manager/ConfigurationManager.class",
+>>     "fr/paladium/palaconfiguration/server/dto/file/RemoteFile.class",
+>>     "fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.class"
+>> )
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $directory = "$env:TEMP\PalaConfigurationAnalysis"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> New-Item -ItemType Directory -Force -Path $directory | Out-Null
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($class in $classes) {
+>>     $entry = $zip.GetEntry($class)
+>>
+>>     if ($null -eq $entry) {
+>>         Write-Warning "Classe introuvable : $class"
+>>         continue
+>>     }
+>>
+>>     $destination = Join-Path $directory ([System.IO.Path]::GetFileName($class))
+>>     [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $true)
+>>
+>>     Write-Host "`n========== $([System.IO.Path]::GetFileName($class)) ==========" -ForegroundColor Cyan
+>>     & $javap -p -c $destination
+>> }
+
+========== ConfigurationManager.class ==========
+Compiled from "ConfigurationManager.java"
+public class fr.paladium.palaconfiguration.server.manager.ConfigurationManager {
+  private static fr.paladium.palaconfiguration.server.manager.ConfigurationManager instance;
+
+  private static final com.google.gson.Gson GSON;
+
+  private static final java.lang.String RELOAD_SUCCESS_MESSAGE;
+
+  private static final java.lang.String RELOAD_FAIL_MESSAGE;
+
+  private static final java.lang.String NOT_RELOADABLE_MESSAGE;
+
+  private static final java.lang.String SHOW_PERMISSION;
+
+  public static final java.lang.String LOCAL_NAME;
+
+  public static final java.lang.String API_NAME;
+
+  private final java.util.Map<java.lang.String, fr.paladium.palaconfiguration.server.system.IConfig> configs;
+
+  public fr.paladium.palaconfiguration.server.manager.ConfigurationManager();
+    Code:
+       0: aload_0
+       1: invokespecial #52                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: putstatic     #54                 // Field instance:Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;
+       8: aload_0
+       9: new           #56                 // class java/util/HashMap
+      12: dup
+      13: invokespecial #57                 // Method java/util/HashMap."<init>":()V
+      16: putfield      #59                 // Field configs:Ljava/util/Map;
+      19: return
+
+  public void loadAllConfigs();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field configs:Ljava/util/Map;
+       4: invokeinterface #67,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: aload_0
+      10: invokedynamic #86,  0             // InvokeDynamic #0:accept:(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;)Ljava/util/function/Consumer;
+      15: invokeinterface #92,  2           // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+      20: return
+
+  private fr.paladium.palaconfiguration.server.system.IConfig loadConfig(fr.paladium.palaconfiguration.server.dto.config.Config, fr.paladium.palaconfiguration.server.system.IConfig, boolean);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #101                // String dto is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #99                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #106                // String config is marked non-null but is null
+      24: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aconst_null
+      29: astore        4
+      31: new           #108                // class com/google/gson/GsonBuilder
+      34: dup
+      35: invokespecial #109                // Method com/google/gson/GsonBuilder."<init>":()V
+      38: invokevirtual #113                // Method com/google/gson/GsonBuilder.serializeNulls:()Lcom/google/gson/GsonBuilder;
+      41: invokevirtual #116                // Method com/google/gson/GsonBuilder.setLenient:()Lcom/google/gson/GsonBuilder;
+      44: aload_2
+      45: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      48: aload_2
+      49: invokedynamic #131,  0            // InvokeDynamic #1:createInstance:(Lfr/paladium/palaconfiguration/server/system/IConfig;)Lcom/google/gson/InstanceCreator;
+      54: invokevirtual #135                // Method com/google/gson/GsonBuilder.registerTypeAdapter:(Ljava/lang/reflect/Type;Ljava/lang/Object;)Lcom/google/gson/GsonBuilder;
+      57: ldc           #137                // class net/minecraft/item/ItemStack
+      59: new           #139                // class fr/paladium/palaconfiguration/server/utils/json/adapter/ItemStackAdapter
+      62: dup
+      63: invokespecial #140                // Method fr/paladium/palaconfiguration/server/utils/json/adapter/ItemStackAdapter."<init>":()V
+      66: invokevirtual #135                // Method com/google/gson/GsonBuilder.registerTypeAdapter:(Ljava/lang/reflect/Type;Ljava/lang/Object;)Lcom/google/gson/GsonBuilder;
+      69: invokevirtual #144                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      72: astore        5
+      74: aload         5
+      76: aload_1
+      77: invokevirtual #150                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getContent:()Ljava/lang/String;
+      80: aload_2
+      81: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      84: invokevirtual #156                // Method com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      87: checkcast     #158                // class fr/paladium/palaconfiguration/server/system/IConfig
+      90: astore        4
+      92: goto          149
+      95: astore        5
+      97: new           #160                // class java/lang/RuntimeException
+     100: dup
+     101: new           #162                // class java/lang/StringBuilder
+     104: dup
+     105: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     108: ldc           #165                // String Failed to map configuration
+     110: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     113: aload_1
+     114: invokevirtual #150                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getContent:()Ljava/lang/String;
+     117: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     120: ldc           #171                // String  with type
+     122: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     125: aload_2
+     126: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     129: invokevirtual #176                // Method java/lang/Class.getTypeName:()Ljava/lang/String;
+     132: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: ldc           #178                // String !
+     137: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     140: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     143: aload         5
+     145: invokespecial #184                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     148: athrow
+     149: aload_0
+     150: getfield      #59                 // Field configs:Ljava/util/Map;
+     153: aload_1
+     154: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getName:()Ljava/lang/String;
+     157: aload         4
+     159: invokeinterface #191,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     164: pop
+     165: iload_3
+     166: ifeq          179
+     169: aload         4
+     171: invokeinterface #194,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.onReloaded:()V
+     176: goto          186
+     179: aload         4
+     181: invokeinterface #197,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.onLoaded:()V
+     186: aload         4
+     188: invokeinterface #201,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.isValid:()Z
+     193: ifne          231
+     196: new           #160                // class java/lang/RuntimeException
+     199: dup
+     200: new           #162                // class java/lang/StringBuilder
+     203: dup
+     204: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     207: ldc           #203                // String Configuration
+     209: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     212: aload_1
+     213: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getName:()Ljava/lang/String;
+     216: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     219: ldc           #205                // String  is not valid! Please check the configuration file.
+     221: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     224: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     227: invokespecial #206                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     230: athrow
+     231: new           #162                // class java/lang/StringBuilder
+     234: dup
+     235: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     238: ldc           #208                // String Successfully
+     240: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     243: iload_3
+     244: ifeq          252
+     247: ldc           #210                // String reloaded
+     249: goto          254
+     252: ldc           #212                // String loaded
+     254: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     257: ldc           #216                // String  config
+     259: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     262: aload_1
+     263: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getName:()Ljava/lang/String;
+     266: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     269: ldc           #218                // String . (
+     271: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     274: aload_1
+     275: invokevirtual #221                // Method fr/paladium/palaconfiguration/server/dto/config/Config.getAbsolutePath:()Ljava/lang/String;
+     278: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     281: ldc           #223                // String )
+     283: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     286: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     289: invokestatic  #228                // Method fr/paladium/palaconfiguration/ConfigurationLogger.info:(Ljava/lang/String;)V
+     292: aload         4
+     294: areturn
+    Exception table:
+       from    to  target type
+          31    92    95   Class java/lang/Exception
+
+  private void getConfig(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaforgeutils.lib.api.callback.IRetrofitCallback<fr.paladium.palaconfiguration.server.dto.config.Config>);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #242                // String configuration is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #99                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #244                // String callback is marked non-null but is null
+      24: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      31: invokevirtual #254                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfigApi:()Lfr/paladium/palaconfiguration/server/api/IConfigurationAPI;
+      34: aload_1
+      35: invokeinterface #258,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.getConfigFile:()Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;
+      40: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      45: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      48: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      51: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      54: invokeinterface #278,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IConfigurationAPI.findOne:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+      59: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      62: dup
+      63: aload_2
+      64: invokedynamic #292,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      69: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      72: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      77: return
+
+  private fr.paladium.palaconfiguration.server.system.IConfig loadLocalConfig(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, boolean);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #106                // String config is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     29
+      18: new           #99                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc_w         #309                // String configFile is marked non-null but is null
+      25: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      28: athrow
+      29: new           #311                // class java/io/File
+      32: dup
+      33: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      36: invokevirtual #315                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfigDirectory:()Ljava/io/File;
+      39: aload_2
+      40: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      45: invokespecial #318                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      48: astore        4
+      50: aload         4
+      52: aload_1
+      53: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      56: invokestatic  #323                // Method fr/paladium/palaforgeutils/lib/config/JsonConfigLoader.loadConfig:(Ljava/io/File;Ljava/lang/reflect/Type;)Ljava/lang/Object;
+      59: checkcast     #158                // class fr/paladium/palaconfiguration/server/system/IConfig
+      62: astore        5
+      64: getstatic     #325                // Field GSON:Lcom/google/gson/Gson;
+      67: aload         5
+      69: invokevirtual #329                // Method com/google/gson/Gson.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+      72: astore        6
+      74: aload_0
+      75: new           #146                // class fr/paladium/palaconfiguration/server/dto/config/Config
+      78: dup
+      79: aload_2
+      80: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      85: aload         4
+      87: invokevirtual #330                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      90: aload         6
+      92: invokespecial #333                // Method fr/paladium/palaconfiguration/server/dto/config/Config."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      95: aload_1
+      96: iload_3
+      97: invokespecial #335                // Method loadConfig:(Lfr/paladium/palaconfiguration/server/dto/config/Config;Lfr/paladium/palaconfiguration/server/system/IConfig;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+     100: areturn
+     101: astore        5
+     103: new           #160                // class java/lang/RuntimeException
+     106: dup
+     107: new           #162                // class java/lang/StringBuilder
+     110: dup
+     111: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     114: ldc_w         #337                // String Failed to load configuration
+     117: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     120: aload_2
+     121: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+     126: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: ldc_w         #339                // String !
+     132: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     138: aload         5
+     140: invokespecial #184                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     143: athrow
+    Exception table:
+       from    to  target type
+          50   100   101   Class java/lang/Exception
+
+  public fr.paladium.palaconfiguration.server.system.IConfig loadSynchronouslyConfig(java.lang.String, fr.paladium.palaconfiguration.server.system.IConfig);
+    Code:
+       0: aconst_null
+       1: astore_3
+       2: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       5: invokevirtual #254                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfigApi:()Lfr/paladium/palaconfiguration/server/api/IConfigurationAPI;
+       8: aload_1
+       9: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      12: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      15: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      18: invokeinterface #278,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IConfigurationAPI.findOne:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+      23: invokeinterface #351,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      28: astore        4
+      30: aload         4
+      32: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      35: checkcast     #146                // class fr/paladium/palaconfiguration/server/dto/config/Config
+      38: astore        5
+      40: aload         4
+      42: invokevirtual #361                // Method retrofit2/Response.code:()I
+      45: sipush        200
+      48: if_icmpne     56
+      51: aload         5
+      53: ifnonnull     98
+      56: new           #160                // class java/lang/RuntimeException
+      59: dup
+      60: new           #162                // class java/lang/StringBuilder
+      63: dup
+      64: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+      67: ldc_w         #337                // String Failed to load configuration
+      70: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      73: aload_1
+      74: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: ldc_w         #339                // String !
+      80: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      83: aload         4
+      85: invokevirtual #364                // Method retrofit2/Response.message:()Ljava/lang/String;
+      88: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      91: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      94: invokespecial #206                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      97: athrow
+      98: aload_0
+      99: aload         5
+     101: aload_2
+     102: iconst_0
+     103: invokespecial #335                // Method loadConfig:(Lfr/paladium/palaconfiguration/server/dto/config/Config;Lfr/paladium/palaconfiguration/server/system/IConfig;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+     106: astore_3
+     107: goto          148
+     110: astore        4
+     112: new           #160                // class java/lang/RuntimeException
+     115: dup
+     116: new           #162                // class java/lang/StringBuilder
+     119: dup
+     120: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     123: ldc_w         #337                // String Failed to load configuration
+     126: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: aload_1
+     130: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     133: ldc_w         #339                // String !
+     136: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     139: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     142: aload         4
+     144: invokespecial #184                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     147: athrow
+     148: aload_3
+     149: ifnonnull     186
+     152: new           #160                // class java/lang/RuntimeException
+     155: dup
+     156: new           #162                // class java/lang/StringBuilder
+     159: dup
+     160: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     163: ldc_w         #337                // String Failed to load configuration
+     166: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     169: aload_1
+     170: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     173: ldc_w         #366                // String ! The configuration is null!
+     176: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     179: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     182: invokespecial #206                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     185: athrow
+     186: new           #162                // class java/lang/StringBuilder
+     189: dup
+     190: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     193: ldc_w         #368                // String Loaded configuration
+     196: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     199: aload_1
+     200: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     203: ldc           #178                // String !
+     205: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     208: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     211: invokestatic  #228                // Method fr/paladium/palaconfiguration/ConfigurationLogger.info:(Ljava/lang/String;)V
+     214: aload_3
+     215: areturn
+    Exception table:
+       from    to  target type
+           2   107   110   Class java/lang/Exception
+
+  public void reloadLocalConfig(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, boolean, fr.paladium.palaconfiguration.server.command.IReloadCallback);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #106                // String config is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     29
+      18: new           #99                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc_w         #309                // String configFile is marked non-null but is null
+      25: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      28: athrow
+      29: ldc           #39                 // String paladium.configuration.show
+      31: invokestatic  #379                // Method fr/paladium/palaconfiguration/server/utils/ConfigurationModUtils.getPlayersWithPermission:(Ljava/lang/String;)Ljava/util/List;
+      34: astore        5
+      36: aload_2
+      37: invokeinterface #382,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.reloadable:()Z
+      42: ifne          59
+      45: aload         5
+      47: aload_2
+      48: invokedynamic #392,  0            // InvokeDynamic #3:accept:(Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;)Ljava/util/function/Consumer;
+      53: invokeinterface #395,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      58: return
+      59: aload_0
+      60: aload_1
+      61: aload_2
+      62: iconst_1
+      63: invokespecial #397                // Method loadLocalConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+      66: ifnonnull     70
+      69: return
+      70: aload         5
+      72: aload_1
+      73: iload_3
+      74: aload_2
+      75: invokedynamic #405,  0            // InvokeDynamic #4:accept:(Lfr/paladium/palaconfiguration/server/system/IConfig;ZLfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;)Ljava/util/function/Consumer;
+      80: invokeinterface #395,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      85: aload         4
+      87: ifnull        97
+      90: aload         4
+      92: invokeinterface #410,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/command/IReloadCallback.success:()V
+      97: return
+
+  public void reloadApiConfig(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, boolean, boolean, fr.paladium.palaconfiguration.server.command.IReloadCallback);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #106                // String config is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     29
+      18: new           #99                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc_w         #309                // String configFile is marked non-null but is null
+      25: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      28: athrow
+      29: ldc           #39                 // String paladium.configuration.show
+      31: invokestatic  #379                // Method fr/paladium/palaconfiguration/server/utils/ConfigurationModUtils.getPlayersWithPermission:(Ljava/lang/String;)Ljava/util/List;
+      34: astore        6
+      36: aload_2
+      37: invokeinterface #382,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.reloadable:()Z
+      42: ifne          58
+      45: aload         6
+      47: invokedynamic #424,  0            // InvokeDynamic #5:accept:()Ljava/util/function/Consumer;
+      52: invokeinterface #395,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      57: return
+      58: new           #426                // class fr/paladium/palaconfiguration/server/dto/config/request/ConfigReloadRequest
+      61: dup
+      62: aload_2
+      63: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      68: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      71: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      74: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      77: iload         4
+      79: invokespecial #429                // Method fr/paladium/palaconfiguration/server/dto/config/request/ConfigReloadRequest."<init>":(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/Environment;Z)V
+      82: astore        7
+      84: aload_0
+      85: aload_1
+      86: aload_2
+      87: aload         7
+      89: new           #17                 // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$2
+      92: dup
+      93: aload_0
+      94: aload         5
+      96: aload         6
+      98: aload_1
+      99: iload_3
+     100: aload_2
+     101: invokespecial #432                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$2."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Lfr/paladium/palaconfiguration/server/command/IReloadCallback;Ljava/util/List;Lfr/paladium/palaconfiguration/server/system/IConfig;ZLfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;)V
+     104: invokevirtual #436                // Method reloadConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;Lfr/paladium/palaconfiguration/server/dto/config/request/ConfigReloadRequest;Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;)V
+     107: return
+
+  public void reloadConfig(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, fr.paladium.palaconfiguration.server.dto.config.request.ConfigReloadRequest, fr.paladium.palaforgeutils.lib.api.callback.IRetrofitCallback<fr.paladium.palaconfiguration.server.system.IConfig>);
+    Code:
+       0: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       3: invokevirtual #254                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfigApi:()Lfr/paladium/palaconfiguration/server/api/IConfigurationAPI;
+       6: aload_3
+       7: invokeinterface #441,  2          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IConfigurationAPI.reloadConfig:(Lfr/paladium/palaconfiguration/server/dto/config/request/ConfigReloadRequest;)Lretrofit2/Call;
+      12: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      15: dup
+      16: aload         4
+      18: aload_0
+      19: aload_1
+      20: aload_2
+      21: invokedynamic #451,  0            // InvokeDynamic #6:apply:(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;)Ljava/util/function/Function;
+      26: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      29: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      34: return
+
+  public void refreshAll(fr.paladium.palaforgeutils.lib.api.callback.IRetrofitCallback<java.util.List<fr.paladium.palaconfiguration.server.dto.config.response.ConfigRefreshResponse>>);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #244                // String callback is marked non-null but is null
+      10: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      17: invokevirtual #254                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfigApi:()Lfr/paladium/palaconfiguration/server/api/IConfigurationAPI;
+      20: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      23: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      26: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      29: invokeinterface #458,  2          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IConfigurationAPI.refreshAll:(Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+      34: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      37: dup
+      38: aload_1
+      39: aload_0
+      40: invokedynamic #467,  0            // InvokeDynamic #7:apply:(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;)Ljava/util/function/Function;
+      45: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      48: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      53: return
+
+  public void reloadAll(boolean);
+    Code:
+       0: aload_0
+       1: invokevirtual #474                // Method getConfigs:()Ljava/util/Map;
+       4: aload_0
+       5: iload_1
+       6: invokedynamic #486,  0            // InvokeDynamic #8:accept:(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Z)Ljava/util/function/BiConsumer;
+      11: invokeinterface #489,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+      16: return
+
+  public <T extends fr.paladium.palaconfiguration.server.system.IConfig> T register(java.lang.Class<T>);
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #493                // String clazz is marked non-null but is null
+      11: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: aload_1
+      16: invokevirtual #496                // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+      19: checkcast     #158                // class fr/paladium/palaconfiguration/server/system/IConfig
+      22: astore_2
+      23: aload_2
+      24: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      27: ldc_w         #260                // class fr/paladium/palaconfiguration/server/system/annotations/ConfigFile
+      30: invokevirtual #500                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+      33: checkcast     #260                // class fr/paladium/palaconfiguration/server/system/annotations/ConfigFile
+      36: astore_3
+      37: aload_3
+      38: ifnonnull     78
+      41: new           #160                // class java/lang/RuntimeException
+      44: dup
+      45: new           #162                // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+      52: ldc_w         #502                // String Failed to register config
+      55: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      58: aload_1
+      59: invokevirtual #505                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+      62: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      65: ldc_w         #507                // String ! The class is not annotated with @ConfigFile!
+      68: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      71: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      74: invokespecial #206                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      77: athrow
+      78: aload_0
+      79: getfield      #59                 // Field configs:Ljava/util/Map;
+      82: aload_3
+      83: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      88: aload_2
+      89: invokeinterface #191,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      94: pop
+      95: aload_3
+      96: invokeinterface #510,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.local:()Z
+     101: ifeq          112
+     104: aload_0
+     105: aload_2
+     106: aload_3
+     107: iconst_0
+     108: invokespecial #397                // Method loadLocalConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+     111: areturn
+     112: aload_3
+     113: invokeinterface #513,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.blocking:()Z
+     118: ifeq          133
+     121: aload_0
+     122: aload_3
+     123: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+     128: aload_2
+     129: invokevirtual #515                // Method loadSynchronouslyConfig:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/system/IConfig;)Lfr/paladium/palaconfiguration/server/system/IConfig;
+     132: areturn
+     133: aload_2
+     134: areturn
+     135: astore_2
+     136: new           #160                // class java/lang/RuntimeException
+     139: dup
+     140: new           #162                // class java/lang/StringBuilder
+     143: dup
+     144: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+     147: ldc_w         #502                // String Failed to register config
+     150: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     153: aload_1
+     154: invokevirtual #505                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+     157: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     160: ldc           #178                // String !
+     162: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     165: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     168: aload_2
+     169: invokespecial #184                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     172: athrow
+    Exception table:
+       from    to  target type
+          15   111   135   Class java/lang/Exception
+         112   132   135   Class java/lang/Exception
+         133   134   135   Class java/lang/Exception
+
+  public void sendRefreshConfigPacket(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #522                // String configName is marked non-null but is null
+      11: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: invokestatic  #527                // Method fr/paladium/palaforgeutils/lib/env/ForgeEnv.isDev:()Z
+      18: ifeq          31
+      21: getstatic     #531                // Field fr/paladium/palaconfiguration/ConfigurationLogger.logger:Ljava/util/logging/Logger;
+      24: ldc_w         #533                // String Dev environment detected, we don't send RabbitMQ packet.
+      27: invokevirtual #536                // Method java/util/logging/Logger.info:(Ljava/lang/String;)V
+      30: return
+      31: new           #538                // class fr/paladium/palaconfiguration/server/rabbitmq/RefreshConfigRabbitPacket
+      34: dup
+      35: aload_1
+      36: invokespecial #539                // Method fr/paladium/palaconfiguration/server/rabbitmq/RefreshConfigRabbitPacket."<init>":(Ljava/lang/String;)V
+      39: astore_2
+      40: aload_2
+      41: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      44: invokevirtual #543                // Method fr/paladium/palaconfiguration/server/ServerProxy.getRabbitService:()Lfr/paladium/palaforgeutils/lib/rabbitmq/service/RabbitService;
+      47: invokevirtual #547                // Method fr/paladium/palaconfiguration/server/rabbitmq/RefreshConfigRabbitPacket.send:(Lfr/paladium/palaforgeutils/lib/rabbitmq/service/RabbitService;)V
+      50: return
+
+  public java.util.concurrent.CompletableFuture<java.util.Map<java.lang.String, fr.paladium.palaconfiguration.server.dto.file.RemoteObject>> getFiles();
+    Code:
+       0: new           #554                // class java/util/concurrent/CompletableFuture
+       3: dup
+       4: invokespecial #555                // Method java/util/concurrent/CompletableFuture."<init>":()V
+       7: astore_1
+       8: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      11: invokevirtual #559                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+      14: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      17: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      20: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      23: invokeinterface #563,  2          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.getFiles:(Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+      28: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      31: dup
+      32: new           #15                 // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$3
+      35: dup
+      36: aload_0
+      37: aload_1
+      38: invokespecial #566                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$3."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Ljava/util/concurrent/CompletableFuture;)V
+      41: invokedynamic #573,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+      46: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      49: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      54: aload_1
+      55: areturn
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> getFile(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #580                // String path is marked non-null but is null
+      11: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: new           #554                // class java/util/concurrent/CompletableFuture
+      18: dup
+      19: invokespecial #555                // Method java/util/concurrent/CompletableFuture."<init>":()V
+      22: astore_2
+      23: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      26: invokevirtual #559                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+      29: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      32: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      35: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      38: aload_1
+      39: invokeinterface #583,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.getFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      44: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      47: dup
+      48: new           #13                 // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$4
+      51: dup
+      52: aload_0
+      53: aload_2
+      54: invokespecial #584                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$4."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Ljava/util/concurrent/CompletableFuture;)V
+      57: invokedynamic #591,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+      62: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      65: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      70: aload_2
+      71: areturn
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> findFile(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #99                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #580                // String path is marked non-null but is null
+      11: invokespecial #104                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: new           #554                // class java/util/concurrent/CompletableFuture
+      18: dup
+      19: invokespecial #555                // Method java/util/concurrent/CompletableFuture."<init>":()V
+      22: astore_2
+      23: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      26: invokevirtual #559                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+      29: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      32: invokevirtual #266                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      35: invokevirtual #272                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      38: aload_1
+      39: invokeinterface #595,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.findFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      44: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      47: dup
+      48: new           #11                 // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$5
+      51: dup
+      52: aload_0
+      53: aload_2
+      54: invokespecial #596                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$5."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Ljava/util/concurrent/CompletableFuture;)V
+      57: invokedynamic #601,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+      62: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      65: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      70: aload_2
+      71: areturn
+
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadFiles();
+    Code:
+       0: new           #554                // class java/util/concurrent/CompletableFuture
+       3: dup
+       4: invokespecial #555                // Method java/util/concurrent/CompletableFuture."<init>":()V
+       7: astore_1
+       8: invokestatic  #250                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      11: invokevirtual #559                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+      14: invokeinterface #605,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.reload:()Lretrofit2/Call;
+      19: new           #280                // class fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback
+      22: dup
+      23: new           #9                  // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$6
+      26: dup
+      27: aload_0
+      28: aload_1
+      29: invokespecial #606                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$6."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Ljava/util/concurrent/CompletableFuture;)V
+      32: invokedynamic #613,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+      37: invokespecial #295                // Method fr/paladium/palaforgeutils/lib/api/callback/RetrofitCallback."<init>":(Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;Ljava/util/function/Function;)V
+      40: invokeinterface #301,  2          // InterfaceMethod retrofit2/Call.enqueue:(Lretrofit2/Callback;)V
+      45: aload_1
+      46: areturn
+
+  public java.util.Map<java.lang.String, fr.paladium.palaconfiguration.server.system.IConfig> getConfigs();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field configs:Ljava/util/Map;
+       4: areturn
+
+  public static fr.paladium.palaconfiguration.server.manager.ConfigurationManager getInstance();
+    Code:
+       0: getstatic     #54                 // Field instance:Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;
+       3: areturn
+
+  private static java.lang.Void lambda$reloadFiles$13(retrofit2.Response);
+    Code:
+       0: aload_0
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_0
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      23: checkcast     #617                // class java/lang/Void
+      26: areturn
+
+  private static fr.paladium.palaconfiguration.server.dto.file.RemoteObject lambda$findFile$12(retrofit2.Response);
+    Code:
+       0: aload_0
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_0
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      23: checkcast     #619                // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+      26: areturn
+
+  private static fr.paladium.palaconfiguration.server.dto.file.RemoteObject lambda$getFile$11(retrofit2.Response);
+    Code:
+       0: aload_0
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_0
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      23: checkcast     #619                // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+      26: areturn
+
+  private static java.util.Map lambda$getFiles$10(retrofit2.Response);
+    Code:
+       0: aload_0
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_0
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      23: checkcast     #63                 // class java/util/Map
+      26: areturn
+
+  private void lambda$reloadAll$9(boolean, java.lang.String, fr.paladium.palaconfiguration.server.system.IConfig);
+    Code:
+       0: aload_3
+       1: invokeinterface #258,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.getConfigFile:()Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;
+       6: astore        4
+       8: aload_0
+       9: aload         4
+      11: invokedynamic #628,  0            // InvokeDynamic #13:success:(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;)Lfr/paladium/palaconfiguration/server/command/IReloadCallback;
+      16: astore        5
+      18: aload         4
+      20: invokeinterface #510,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.local:()Z
+      25: ifeq          41
+      28: aload_0
+      29: aload_3
+      30: aload         4
+      32: iconst_0
+      33: aload         5
+      35: invokevirtual #630                // Method reloadLocalConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;ZLfr/paladium/palaconfiguration/server/command/IReloadCallback;)V
+      38: goto          52
+      41: aload_0
+      42: aload_3
+      43: aload         4
+      45: iconst_0
+      46: iload_1
+      47: aload         5
+      49: invokevirtual #632                // Method reloadApiConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;ZZLfr/paladium/palaconfiguration/server/command/IReloadCallback;)V
+      52: return
+
+  private void lambda$null$8(fr.paladium.palaconfiguration.server.system.annotations.ConfigFile);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+       7: invokevirtual #635                // Method sendRefreshConfigPacket:(Ljava/lang/String;)V
+      10: return
+
+  private java.util.List lambda$refreshAll$7(retrofit2.Response);
+    Code:
+       0: aload_1
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_1
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: new           #162                // class java/lang/StringBuilder
+      22: dup
+      23: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+      26: ldc_w         #637                // String Successfully refreshed
+      29: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      32: aload_0
+      33: getfield      #59                 // Field configs:Ljava/util/Map;
+      36: invokeinterface #640,  1          // InterfaceMethod java/util/Map.size:()I
+      41: invokevirtual #643                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      44: ldc_w         #645                // String  configs.
+      47: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      50: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      53: invokestatic  #228                // Method fr/paladium/palaconfiguration/ConfigurationLogger.info:(Ljava/lang/String;)V
+      56: aload_1
+      57: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      60: checkcast     #394                // class java/util/List
+      63: areturn
+
+  private fr.paladium.palaconfiguration.server.system.IConfig lambda$reloadConfig$6(fr.paladium.palaconfiguration.server.system.IConfig, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, retrofit2.Response);
+    Code:
+       0: aload_3
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_3
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: aload_3
+      21: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      24: checkcast     #146                // class fr/paladium/palaconfiguration/server/dto/config/Config
+      27: aload_1
+      28: iconst_1
+      29: invokespecial #335                // Method loadConfig:(Lfr/paladium/palaconfiguration/server/dto/config/Config;Lfr/paladium/palaconfiguration/server/system/IConfig;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+      32: areturn
+      33: astore        4
+      35: new           #160                // class java/lang/RuntimeException
+      38: dup
+      39: new           #162                // class java/lang/StringBuilder
+      42: dup
+      43: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+      46: ldc_w         #337                // String Failed to load configuration
+      49: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: aload_2
+      53: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      58: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      61: ldc_w         #339                // String !
+      64: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      67: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      70: aload         4
+      72: invokespecial #184                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      75: athrow
+    Exception table:
+       from    to  target type
+          19    32    33   Class java/lang/Exception
+
+  private static void lambda$reloadApiConfig$5(net.minecraft.command.ICommandSender);
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: anewarray     #214                // class java/lang/String
+       5: dup
+       6: iconst_0
+       7: ldc           #36                 // String ºcImpossible de recharger la configuration %s ! Elle n'est pas rechargable !
+       9: iconst_0
+      10: anewarray     #4                  // class java/lang/Object
+      13: invokestatic  #649                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      16: aastore
+      17: invokestatic  #655                // Method fr/paladium/palaforgeutils/lib/chat/ChatUtils.sendColoredMessage:(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V
+      20: return
+
+  private static void lambda$reloadLocalConfig$4(fr.paladium.palaconfiguration.server.system.IConfig, boolean, fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, net.minecraft.command.ICommandSender);
+    Code:
+       0: aload_3
+       1: iconst_1
+       2: anewarray     #214                // class java/lang/String
+       5: dup
+       6: iconst_0
+       7: ldc           #30                 // String ºaLa configuration ºe%sºa a ÚtÚ rechargÚe avec succÞs ! º7(ºd%sº7)
+       9: iconst_2
+      10: anewarray     #4                  // class java/lang/Object
+      13: dup
+      14: iconst_0
+      15: aload_0
+      16: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      19: invokevirtual #505                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+      22: aastore
+      23: dup
+      24: iconst_1
+      25: ldc           #42                 // String LOCAL
+      27: aastore
+      28: invokestatic  #649                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      31: aastore
+      32: invokestatic  #655                // Method fr/paladium/palaforgeutils/lib/chat/ChatUtils.sendColoredMessage:(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V
+      35: iload_1
+      36: ifeq          50
+      39: aload_3
+      40: aload_2
+      41: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      46: aload_0
+      47: invokestatic  #661                // Method fr/paladium/palaconfiguration/server/utils/ConfigurationModUtils.sendJsonObject:(Lnet/minecraft/command/ICommandSender;Ljava/lang/String;Ljava/lang/Object;)V
+      50: return
+
+  private static void lambda$reloadLocalConfig$3(fr.paladium.palaconfiguration.server.system.annotations.ConfigFile, net.minecraft.command.ICommandSender);
+    Code:
+       0: aload_1
+       1: iconst_1
+       2: anewarray     #214                // class java/lang/String
+       5: dup
+       6: iconst_0
+       7: ldc           #36                 // String ºcImpossible de recharger la configuration %s ! Elle n'est pas rechargable !
+       9: iconst_1
+      10: anewarray     #4                  // class java/lang/Object
+      13: dup
+      14: iconst_0
+      15: aload_0
+      16: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      21: aastore
+      22: invokestatic  #649                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      25: aastore
+      26: invokestatic  #655                // Method fr/paladium/palaforgeutils/lib/chat/ChatUtils.sendColoredMessage:(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V
+      29: return
+
+  private static fr.paladium.palaconfiguration.server.dto.config.Config lambda$getConfig$2(retrofit2.Response);
+    Code:
+       0: aload_0
+       1: invokevirtual #361                // Method retrofit2/Response.code:()I
+       4: sipush        200
+       7: if_icmpne     17
+      10: aload_0
+      11: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      14: ifnonnull     19
+      17: aconst_null
+      18: areturn
+      19: aload_0
+      20: invokevirtual #357                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      23: checkcast     #146                // class fr/paladium/palaconfiguration/server/dto/config/Config
+      26: areturn
+
+  private static java.lang.Object lambda$loadConfig$1(fr.paladium.palaconfiguration.server.system.IConfig, java.lang.reflect.Type);
+    Code:
+       0: aload_0
+       1: areturn
+
+  private void lambda$loadAllConfigs$0(fr.paladium.palaconfiguration.server.system.IConfig);
+    Code:
+       0: aload_1
+       1: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: ldc_w         #260                // class fr/paladium/palaconfiguration/server/system/annotations/ConfigFile
+       7: invokevirtual #500                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+      10: checkcast     #260                // class fr/paladium/palaconfiguration/server/system/annotations/ConfigFile
+      13: astore_2
+      14: aload_2
+      15: invokeinterface #513,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.blocking:()Z
+      20: ifne          32
+      23: aload_2
+      24: invokeinterface #510,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.local:()Z
+      29: ifeq          33
+      32: return
+      33: aload_1
+      34: invokeinterface #258,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/IConfig.getConfigFile:()Lfr/paladium/palaconfiguration/server/system/annotations/ConfigFile;
+      39: invokeinterface #263,  1          // InterfaceMethod fr/paladium/palaconfiguration/server/system/annotations/ConfigFile.path:()Ljava/lang/String;
+      44: astore_3
+      45: aload_0
+      46: aload_1
+      47: new           #7                  // class fr/paladium/palaconfiguration/server/manager/ConfigurationManager$1
+      50: dup
+      51: aload_0
+      52: aload_1
+      53: aload_3
+      54: invokespecial #666                // Method fr/paladium/palaconfiguration/server/manager/ConfigurationManager$1."<init>":(Lfr/paladium/palaconfiguration/server/manager/ConfigurationManager;Lfr/paladium/palaconfiguration/server/system/IConfig;Ljava/lang/String;)V
+      57: invokespecial #668                // Method getConfig:(Lfr/paladium/palaconfiguration/server/system/IConfig;Lfr/paladium/palaforgeutils/lib/api/callback/IRetrofitCallback;)V
+      60: return
+
+  static fr.paladium.palaconfiguration.server.system.IConfig access$000(fr.paladium.palaconfiguration.server.manager.ConfigurationManager, fr.paladium.palaconfiguration.server.dto.config.Config, fr.paladium.palaconfiguration.server.system.IConfig, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: iload_3
+       4: invokespecial #335                // Method loadConfig:(Lfr/paladium/palaconfiguration/server/dto/config/Config;Lfr/paladium/palaconfiguration/server/system/IConfig;Z)Lfr/paladium/palaconfiguration/server/system/IConfig;
+       7: areturn
+
+  static {};
+    Code:
+       0: new           #108                // class com/google/gson/GsonBuilder
+       3: dup
+       4: invokespecial #109                // Method com/google/gson/GsonBuilder."<init>":()V
+       7: invokevirtual #113                // Method com/google/gson/GsonBuilder.serializeNulls:()Lcom/google/gson/GsonBuilder;
+      10: invokevirtual #678                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+      13: invokevirtual #116                // Method com/google/gson/GsonBuilder.setLenient:()Lcom/google/gson/GsonBuilder;
+      16: ldc           #137                // class net/minecraft/item/ItemStack
+      18: new           #139                // class fr/paladium/palaconfiguration/server/utils/json/adapter/ItemStackAdapter
+      21: dup
+      22: invokespecial #140                // Method fr/paladium/palaconfiguration/server/utils/json/adapter/ItemStackAdapter."<init>":()V
+      25: invokevirtual #135                // Method com/google/gson/GsonBuilder.registerTypeAdapter:(Ljava/lang/reflect/Type;Ljava/lang/Object;)Lcom/google/gson/GsonBuilder;
+      28: invokevirtual #144                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      31: putstatic     #325                // Field GSON:Lcom/google/gson/Gson;
+      34: return
+}
+
+========== RemoteFile.class ==========
+Compiled from "RemoteFile.java"
+public final class fr.paladium.palaconfiguration.server.dto.file.RemoteFile extends fr.paladium.palaconfiguration.server.dto.file.RemoteObject {
+  private static final com.google.gson.Gson GSON;
+
+  private static final java.io.File DEFAULT_FILE;
+
+  private static final java.util.concurrent.ExecutorService EXECUTOR;
+
+  private final java.lang.String parentPath;
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteFile(java.lang.String, java.lang.String, java.lang.String, long, boolean, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: lload         4
+       6: iload         6
+       8: invokespecial #23                 // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+      11: aload_0
+      12: aload         7
+      14: putfield      #25                 // Field parentPath:Ljava/lang/String;
+      17: return
+
+  public boolean hasParent();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field parentPath:Ljava/lang/String;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download();
+    Code:
+       0: aload_0
+       1: sipush        4096
+       4: invokevirtual #42                 // Method download:(I)Ljava/util/concurrent/CompletableFuture;
+       7: areturn
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(int);
+    Code:
+       0: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+       3: invokevirtual #49                 // Method java/io/File.exists:()Z
+       6: ifne          16
+       9: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+      12: invokevirtual #52                 // Method java/io/File.mkdirs:()Z
+      15: pop
+      16: aload_0
+      17: new           #46                 // class java/io/File
+      20: dup
+      21: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+      24: aload_0
+      25: invokespecial #56                 // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+      28: invokespecial #59                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      31: iload_1
+      32: invokevirtual #62                 // Method download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+      35: areturn
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(java.io.File);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #67                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #69                 // String file is marked non-null but is null
+      10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: sipush        4096
+      19: invokevirtual #62                 // Method download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+      22: areturn
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(java.io.File, int);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #67                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #69                 // String file is marked non-null but is null
+      10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: iload_2
+      17: invokedynamic #93,  0             // InvokeDynamic #0:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;I)Ljava/util/function/Supplier;
+      22: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+      25: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      28: areturn
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile> downloadTemp();
+    Code:
+       0: aload_0
+       1: sipush        4096
+       4: invokevirtual #104                // Method downloadTemp:(I)Ljava/util/concurrent/CompletableFuture;
+       7: areturn
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile> downloadTemp(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokedynamic #114,  0            // InvokeDynamic #1:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;I)Ljava/util/function/Supplier;
+       7: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+      10: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      13: areturn
+
+  public java.util.concurrent.CompletableFuture<byte[]> getContent();
+    Code:
+       0: aload_0
+       1: invokedynamic #124,  0            // InvokeDynamic #2:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+       6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+       9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      12: areturn
+
+  public java.util.concurrent.CompletableFuture<java.io.InputStream> getContentStream();
+    Code:
+       0: aload_0
+       1: invokedynamic #132,  0            // InvokeDynamic #3:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+       6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+       9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      12: areturn
+
+  public java.util.concurrent.CompletableFuture<java.lang.String> getContentString();
+    Code:
+       0: aload_0
+       1: invokedynamic #139,  0            // InvokeDynamic #4:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+       6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+       9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      12: areturn
+
+  public <T> java.util.concurrent.CompletableFuture<T> getContentObject(java.lang.Class<T>);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #67                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #143                // String clazz is marked non-null but is null
+      10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: getstatic     #145                // Field GSON:Lcom/google/gson/Gson;
+      19: invokevirtual #148                // Method getContentObject:(Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+      22: areturn
+
+  public <T> java.util.concurrent.CompletableFuture<T> getContentObject(java.lang.Class<T>, com.google.gson.Gson);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #67                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #143                // String clazz is marked non-null but is null
+      10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #67                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #153                // String gson is marked non-null but is null
+      24: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: aload_2
+      30: aload_1
+      31: invokedynamic #161,  0            // InvokeDynamic #5:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/util/function/Supplier;
+      36: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+      39: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      42: areturn
+
+  public java.lang.String getParentPath();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field parentPath:Ljava/lang/String;
+       4: areturn
+
+  private java.lang.Object lambda$getContentObject$5(com.google.gson.Gson, java.lang.Class);
+    Code:
+       0: aload_1
+       1: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       4: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+       7: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      10: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      13: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      16: aload_0
+      17: invokestatic  #189                // Method access$001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      20: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      25: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      30: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      33: checkcast     #208                // class okhttp3/ResponseBody
+      36: invokevirtual #211                // Method okhttp3/ResponseBody.string:()Ljava/lang/String;
+      39: aload_2
+      40: invokevirtual #217                // Method com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      43: areturn
+      44: astore_3
+      45: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      48: dup
+      49: aload_0
+      50: new           #221                // class java/lang/StringBuilder
+      53: dup
+      54: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      57: ldc           #226                // String Unable to get content file:
+      59: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      62: aload_0
+      63: invokestatic  #233                // Method access$101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      66: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      69: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      72: aload_3
+      73: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+      76: athrow
+    Exception table:
+       from    to  target type
+           0    43    44   Class java/lang/Exception
+
+  private java.lang.String lambda$getContentString$4();
+    Code:
+       0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+       6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      15: aload_0
+      16: invokestatic  #244                // Method access$201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      32: checkcast     #208                // class okhttp3/ResponseBody
+      35: invokevirtual #211                // Method okhttp3/ResponseBody.string:()Ljava/lang/String;
+      38: areturn
+      39: astore_1
+      40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      43: dup
+      44: aload_0
+      45: new           #221                // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #226                // String Unable to get content file:
+      54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_0
+      58: invokestatic  #247                // Method access$301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      67: aload_1
+      68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+      71: athrow
+    Exception table:
+       from    to  target type
+           0    38    39   Class java/lang/Exception
+
+  private java.io.InputStream lambda$getContentStream$3();
+    Code:
+       0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+       6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      15: aload_0
+      16: invokestatic  #250                // Method access$401:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      32: checkcast     #208                // class okhttp3/ResponseBody
+      35: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+      38: areturn
+      39: astore_1
+      40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      43: dup
+      44: aload_0
+      45: new           #221                // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #226                // String Unable to get content file:
+      54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_0
+      58: invokestatic  #256                // Method access$501:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      67: aload_1
+      68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+      71: athrow
+    Exception table:
+       from    to  target type
+           0    38    39   Class java/lang/Exception
+
+  private byte[] lambda$getContent$2();
+    Code:
+       0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+       6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      15: aload_0
+      16: invokestatic  #259                // Method access$601:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      32: checkcast     #208                // class okhttp3/ResponseBody
+      35: invokevirtual #262                // Method okhttp3/ResponseBody.bytes:()[B
+      38: areturn
+      39: astore_1
+      40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      43: dup
+      44: aload_0
+      45: new           #221                // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #226                // String Unable to get content file:
+      54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_0
+      58: invokestatic  #265                // Method access$701:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      67: aload_1
+      68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+      71: athrow
+    Exception table:
+       from    to  target type
+           0    38    39   Class java/lang/Exception
+
+  private fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile lambda$downloadTemp$1(int);
+    Code:
+       0: aload_0
+       1: invokestatic  #273                // Method fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.create:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+       4: astore_2
+       5: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       8: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+      11: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+      14: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      17: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      20: aload_0
+      21: invokestatic  #276                // Method access$801:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      24: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      29: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      34: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      37: checkcast     #208                // class okhttp3/ResponseBody
+      40: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+      43: astore_3
+      44: aload_3
+      45: ifnonnull     86
+      48: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      51: dup
+      52: aload_0
+      53: new           #221                // class java/lang/StringBuilder
+      56: dup
+      57: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      60: ldc_w         #278                // String Unable to download file:
+      63: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      66: aload_0
+      67: invokestatic  #281                // Method access$901:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      70: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      73: ldc_w         #283                // String  (inputStream is null)
+      76: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      79: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      82: invokespecial #286                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+      85: athrow
+      86: iload_1
+      87: newarray       byte
+      89: astore        4
+      91: new           #290                // class java/io/FileOutputStream
+      94: dup
+      95: aload_2
+      96: invokevirtual #293                // Method fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.getFile:()Ljava/io/File;
+      99: invokespecial #296                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+     102: astore        5
+     104: aconst_null
+     105: astore        6
+     107: aload_3
+     108: aload         4
+     110: invokevirtual #304                // Method java/io/InputStream.read:([B)I
+     113: dup
+     114: istore        7
+     116: iconst_m1
+     117: if_icmpeq     133
+     120: aload         5
+     122: aload         4
+     124: iconst_0
+     125: iload         7
+     127: invokevirtual #308                // Method java/io/OutputStream.write:([BII)V
+     130: goto          107
+     133: aload         5
+     135: ifnull        220
+     138: aload         6
+     140: ifnull        163
+     143: aload         5
+     145: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     148: goto          220
+     151: astore        7
+     153: aload         6
+     155: aload         7
+     157: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     160: goto          220
+     163: aload         5
+     165: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     168: goto          220
+     171: astore        7
+     173: aload         7
+     175: astore        6
+     177: aload         7
+     179: athrow
+     180: astore        8
+     182: aload         5
+     184: ifnull        217
+     187: aload         6
+     189: ifnull        212
+     192: aload         5
+     194: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     197: goto          217
+     200: astore        9
+     202: aload         6
+     204: aload         9
+     206: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     209: goto          217
+     212: aload         5
+     214: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     217: aload         8
+     219: athrow
+     220: aload_2
+     221: areturn
+     222: astore_2
+     223: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+     226: dup
+     227: aload_0
+     228: new           #221                // class java/lang/StringBuilder
+     231: dup
+     232: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+     235: ldc_w         #278                // String Unable to download file:
+     238: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     241: aload_0
+     242: invokestatic  #318                // Method access$1001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+     245: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     248: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     251: aload_2
+     252: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+     255: athrow
+    Exception table:
+       from    to  target type
+         143   148   151   Class java/lang/Throwable
+         107   133   171   Class java/lang/Throwable
+         107   133   180   any
+         192   197   200   Class java/lang/Throwable
+         171   182   180   any
+           0   221   222   Class java/lang/Exception
+
+  private java.io.File lambda$download$0(java.io.File, int);
+    Code:
+       0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+       6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+       9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+      12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+      15: aload_0
+      16: invokestatic  #329                // Method access$1101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+      24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+      29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+      32: checkcast     #208                // class okhttp3/ResponseBody
+      35: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+      38: astore_3
+      39: aload_3
+      40: ifnonnull     81
+      43: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+      46: dup
+      47: aload_0
+      48: new           #221                // class java/lang/StringBuilder
+      51: dup
+      52: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+      55: ldc_w         #278                // String Unable to download file:
+      58: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      61: aload_0
+      62: invokestatic  #332                // Method access$1201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+      65: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      68: ldc_w         #283                // String  (inputStream is null)
+      71: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      74: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      77: invokespecial #286                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+      80: athrow
+      81: aload_1
+      82: astore        4
+      84: aload         4
+      86: invokevirtual #49                 // Method java/io/File.exists:()Z
+      89: ifne          98
+      92: aload         4
+      94: invokevirtual #335                // Method java/io/File.createNewFile:()Z
+      97: pop
+      98: iload_2
+      99: newarray       byte
+     101: astore        5
+     103: new           #290                // class java/io/FileOutputStream
+     106: dup
+     107: aload         4
+     109: invokespecial #296                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+     112: astore        6
+     114: aconst_null
+     115: astore        7
+     117: aload_3
+     118: aload         5
+     120: invokevirtual #304                // Method java/io/InputStream.read:([B)I
+     123: dup
+     124: istore        8
+     126: iconst_m1
+     127: if_icmpeq     143
+     130: aload         6
+     132: aload         5
+     134: iconst_0
+     135: iload         8
+     137: invokevirtual #308                // Method java/io/OutputStream.write:([BII)V
+     140: goto          117
+     143: aload         6
+     145: ifnull        230
+     148: aload         7
+     150: ifnull        173
+     153: aload         6
+     155: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     158: goto          230
+     161: astore        8
+     163: aload         7
+     165: aload         8
+     167: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     170: goto          230
+     173: aload         6
+     175: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     178: goto          230
+     181: astore        8
+     183: aload         8
+     185: astore        7
+     187: aload         8
+     189: athrow
+     190: astore        9
+     192: aload         6
+     194: ifnull        227
+     197: aload         7
+     199: ifnull        222
+     202: aload         6
+     204: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     207: goto          227
+     210: astore        10
+     212: aload         7
+     214: aload         10
+     216: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     219: goto          227
+     222: aload         6
+     224: invokevirtual #311                // Method java/io/OutputStream.close:()V
+     227: aload         9
+     229: athrow
+     230: aload         4
+     232: areturn
+     233: astore_3
+     234: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+     237: dup
+     238: aload_0
+     239: new           #221                // class java/lang/StringBuilder
+     242: dup
+     243: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+     246: ldc_w         #278                // String Unable to download file:
+     249: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     252: aload_0
+     253: invokestatic  #338                // Method access$1301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+     256: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     259: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     262: aload_3
+     263: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+     266: athrow
+    Exception table:
+       from    to  target type
+         153   158   161   Class java/lang/Throwable
+         117   143   181   Class java/lang/Throwable
+         117   143   190   any
+         202   207   210   Class java/lang/Throwable
+         181   192   190   any
+           0   232   233   Class java/lang/Exception
+
+  static java.lang.String access$001(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$101(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$201(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$301(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$401(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$501(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$601(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$701(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$801(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$901(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$1001(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$1101(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$1201(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String access$1301(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    Code:
+       0: aload_0
+       1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+       4: areturn
+
+  static {};
+    Code:
+       0: new           #346                // class com/google/gson/GsonBuilder
+       3: dup
+       4: invokespecial #347                // Method com/google/gson/GsonBuilder."<init>":()V
+       7: invokevirtual #350                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      10: putstatic     #145                // Field GSON:Lcom/google/gson/Gson;
+      13: new           #46                 // class java/io/File
+      16: dup
+      17: ldc_w         #352                // String assets/paladium/
+      20: invokespecial #353                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      23: putstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+      26: new           #355                // class java/util/concurrent/ThreadPoolExecutor
+      29: dup
+      30: iconst_0
+      31: bipush        10
+      33: ldc2_w        #356                // long 30l
+      36: getstatic     #363                // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+      39: new           #365                // class java/util/concurrent/SynchronousQueue
+      42: dup
+      43: invokespecial #366                // Method java/util/concurrent/SynchronousQueue."<init>":()V
+      46: invokespecial #369                // Method java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+      49: putstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+      52: return
+}
+
+========== DownloadedRemoteFile.class ==========
+Compiled from "DownloadedRemoteFile.java"
+public class fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile implements java.io.Closeable {
+  private final fr.paladium.palaconfiguration.server.dto.file.RemoteFile remoteFile;
+
+  private final java.io.File file;
+
+  public static fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile create(fr.paladium.palaconfiguration.server.dto.file.RemoteFile) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #18                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #20                 // String remoteFile is marked non-null but is null
+      10: invokespecial #24                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: new           #2                  // class fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile
+      17: dup
+      18: aload_0
+      19: ldc           #26                 // String paladium_remote_file
+      21: ldc           #28                 // String .palafile
+      23: invokestatic  #34                 // Method java/io/File.createTempFile:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+      26: invokespecial #37                 // Method "<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;)V
+      29: areturn
+
+  public void close() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field file:Ljava/io/File;
+       4: ifnull        17
+       7: aload_0
+       8: getfield      #41                 // Field file:Ljava/io/File;
+      11: invokevirtual #45                 // Method java/io/File.exists:()Z
+      14: ifne          18
+      17: return
+      18: aload_0
+      19: getfield      #41                 // Field file:Ljava/io/File;
+      22: invokevirtual #48                 // Method java/io/File.delete:()Z
+      25: ifne          35
+      28: aload_0
+      29: getfield      #41                 // Field file:Ljava/io/File;
+      32: invokestatic  #54                 // Method org/apache/commons/io/FileUtils.forceDelete:(Ljava/io/File;)V
+      35: return
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteFile getRemoteFile();
+    Code:
+       0: aload_0
+       1: getfield      #60                 // Field remoteFile:Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+       4: areturn
+
+  public java.io.File getFile();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field file:Ljava/io/File;
+       4: areturn
+
+  public fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile(fr.paladium.palaconfiguration.server.dto.file.RemoteFile, java.io.File);
+    Code:
+       0: aload_0
+       1: invokespecial #64                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #60                 // Field remoteFile:Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+       9: aload_0
+      10: aload_2
+      11: putfield      #41                 // Field file:Ljava/io/File;
+      14: return
+}
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip.Dispose()

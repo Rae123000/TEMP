@@ -1,0 +1,1399 @@
+PS C:\Users\robli\Downloads\PalaForge-Forge1710-workspace-patched\forge-1.7.10-10.13.4.1614-1.7.10-src-fixed> & "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe" `
+>>     -classpath "$forgeJar" -p -c cpw.mods.fml.relauncher.CoreModManager
+Compiled from "CoreModManager.java"
+public class cpw.mods.fml.relauncher.CoreModManager {
+  private static final java.util.jar.Attributes$Name COREMODCONTAINSFMLMOD;
+
+  private static final java.util.jar.Attributes$Name MODTYPE;
+
+  private static final java.util.jar.Attributes$Name MODSIDE;
+
+  private static java.lang.String[] rootPlugins;
+
+  private static java.util.List<java.lang.String> loadedCoremods;
+
+  private static java.util.List<cpw.mods.fml.relauncher.CoreModManager$FMLPluginWrapper> loadPlugins;
+
+  private static boolean deobfuscatedEnvironment;
+
+  private static cpw.mods.fml.common.launcher.FMLTweaker tweaker;
+
+  private static java.io.File mcDir;
+
+  private static java.util.List<java.lang.String> reparsedCoremods;
+
+  private static java.util.List<java.lang.String> accessTransformers;
+
+  private static java.lang.reflect.Method ADDURL;
+
+  private static java.util.Map<java.lang.String, java.lang.Integer> tweakSorting;
+
+  public cpw.mods.fml.relauncher.CoreModManager();
+    Code:
+       0: aload_0
+       1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void handleLaunch(java.io.File, net.minecraft.launchwrapper.LaunchClassLoader, cpw.mods.fml.common.launcher.FMLTweaker);
+    Code:
+       0: aload_0
+       1: putstatic     #15                 // Field mcDir:Ljava/io/File;
+       4: aload_2
+       5: putstatic     #25                 // Field tweaker:Lcpw/mods/fml/common/launcher/FMLTweaker;
+       8: aload_1
+       9: ldc           #29                 // String net.minecraft.world.World
+      11: invokevirtual #31                 // Method net/minecraft/launchwrapper/LaunchClassLoader.getClassBytes:(Ljava/lang/String;)[B
+      14: astore_3
+      15: aload_3
+      16: ifnull        32
+      19: ldc           #37                 // String Managed to load a deobfuscated Minecraft name- we are in a deobfuscated environment. Skipping runtime deobfuscation
+      21: iconst_0
+      22: anewarray     #20                 // class java/lang/Object
+      25: invokestatic  #39                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      28: iconst_1
+      29: putstatic     #7                  // Field deobfuscatedEnvironment:Z
+      32: goto          36
+      35: astore_3
+      36: getstatic     #7                  // Field deobfuscatedEnvironment:Z
+      39: ifne          51
+      42: ldc           #47                 // String Enabling runtime deobfuscation
+      44: iconst_0
+      45: anewarray     #20                 // class java/lang/Object
+      48: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+      51: aload_2
+      52: ldc           #52                 // String cpw.mods.fml.common.launcher.FMLInjectionAndSortingTweaker
+      54: invokevirtual #54                 // Method cpw/mods/fml/common/launcher/FMLTweaker.injectCascadingTweak:(Ljava/lang/String;)V
+      57: aload_1
+      58: ldc           #60                 // String cpw.mods.fml.common.asm.transformers.PatchingTransformer
+      60: invokevirtual #62                 // Method net/minecraft/launchwrapper/LaunchClassLoader.registerTransformer:(Ljava/lang/String;)V
+      63: goto          85
+      66: astore_3
+      67: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+      70: aload_3
+      71: ldc           #73                 // String The patch transformer failed to load! This is critical, loading cannot continue!
+      73: iconst_0
+      74: anewarray     #20                 // class java/lang/Object
+      77: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+      80: aload_3
+      81: invokestatic  #79                 // Method com/google/common/base/Throwables.propagate:(Ljava/lang/Throwable;)Ljava/lang/RuntimeException;
+      84: athrow
+      85: new           #85                 // class java/util/ArrayList
+      88: dup
+      89: invokespecial #87                 // Method java/util/ArrayList."<init>":()V
+      92: putstatic     #11                 // Field loadPlugins:Ljava/util/List;
+      95: getstatic     #88                 // Field rootPlugins:[Ljava/lang/String;
+      98: astore_3
+      99: aload_3
+     100: arraylength
+     101: istore        4
+     103: iconst_0
+     104: istore        5
+     106: iload         5
+     108: iload         4
+     110: if_icmpge     142
+     113: aload_3
+     114: iload         5
+     116: aaload
+     117: astore        6
+     119: aload_1
+     120: aload         6
+     122: new           #92                 // class java/io/File
+     125: dup
+     126: invokestatic  #94                 // Method cpw/mods/fml/common/launcher/FMLTweaker.getJarLocation:()Ljava/net/URI;
+     129: invokespecial #98                 // Method java/io/File."<init>":(Ljava/net/URI;)V
+     132: invokestatic  #101                // Method loadCoreMod:(Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/io/File;)Lcpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper;
+     135: pop
+     136: iinc          5, 1
+     139: goto          106
+     142: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+     145: invokeinterface #105,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     150: ifeq          163
+     153: new           #111                // class java/lang/RuntimeException
+     156: dup
+     157: ldc           #113                // String A fatal error has occured - no valid fml load plugin was found - this is a completely corrupt FML installation.
+     159: invokespecial #115                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     162: athrow
+     163: ldc           #117                // String All fundamental core mods are successfully located
+     165: iconst_0
+     166: anewarray     #20                 // class java/lang/Object
+     169: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     172: ldc           #119                // String fml.coreMods.load
+     174: ldc           #121                // String
+     176: invokestatic  #123                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     179: astore_3
+     180: aload_3
+     181: ldc           #129                // String ,
+     183: invokevirtual #131                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     186: astore        4
+     188: aload         4
+     190: arraylength
+     191: istore        5
+     193: iconst_0
+     194: istore        6
+     196: iload         6
+     198: iload         5
+     200: if_icmpge     249
+     203: aload         4
+     205: iload         6
+     207: aaload
+     208: astore        7
+     210: aload         7
+     212: invokevirtual #137                // Method java/lang/String.isEmpty:()Z
+     215: ifeq          221
+     218: goto          243
+     221: ldc           #138                // String Found a command line coremod : %s
+     223: iconst_1
+     224: anewarray     #20                 // class java/lang/Object
+     227: dup
+     228: iconst_0
+     229: aload         7
+     231: aastore
+     232: invokestatic  #39                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     235: aload_1
+     236: aload         7
+     238: aconst_null
+     239: invokestatic  #101                // Method loadCoreMod:(Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/io/File;)Lcpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper;
+     242: pop
+     243: iinc          6, 1
+     246: goto          196
+     249: aload_0
+     250: aload_1
+     251: invokestatic  #140                // Method discoverCoreMods:(Ljava/io/File;Lnet/minecraft/launchwrapper/LaunchClassLoader;)V
+     254: return
+    Exception table:
+       from    to  target type
+           8    32    35   Class java/io/IOException
+          57    63    66   Class java/lang/Exception
+
+  private static void discoverCoreMods(java.io.File, net.minecraft.launchwrapper.LaunchClassLoader);
+    Code:
+       0: aload_0
+       1: invokestatic  #144                // Method cpw/mods/fml/relauncher/ModListHelper.parseModList:(Ljava/io/File;)V
+       4: ldc           #150                // String Discovering coremods
+       6: iconst_0
+       7: anewarray     #20                 // class java/lang/Object
+      10: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+      13: aload_0
+      14: invokestatic  #152                // Method setupCoreModDir:(Ljava/io/File;)Ljava/io/File;
+      17: astore_2
+      18: new           #156                // class cpw/mods/fml/relauncher/CoreModManager$1
+      21: dup
+      22: invokespecial #158                // Method cpw/mods/fml/relauncher/CoreModManager$1."<init>":()V
+      25: astore_3
+      26: new           #159                // class cpw/mods/fml/relauncher/CoreModManager$2
+      29: dup
+      30: invokespecial #161                // Method cpw/mods/fml/relauncher/CoreModManager$2."<init>":()V
+      33: astore        4
+      35: aload_2
+      36: aload         4
+      38: invokevirtual #162                // Method java/io/File.listFiles:(Ljava/io/FilenameFilter;)[Ljava/io/File;
+      41: astore        5
+      43: aload         5
+      45: ifnull        112
+      48: aload         5
+      50: arraylength
+      51: ifle          112
+      54: ldc           #166                // String FML has detected several badly downloaded jar files,  which have been named as zip files. You probably need to download them again, or they may not work properly
+      56: iconst_0
+      57: anewarray     #20                 // class java/lang/Object
+      60: invokestatic  #168                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.severe:(Ljava/lang/String;[Ljava/lang/Object;)V
+      63: aload         5
+      65: astore        6
+      67: aload         6
+      69: arraylength
+      70: istore        7
+      72: iconst_0
+      73: istore        8
+      75: iload         8
+      77: iload         7
+      79: if_icmpge     112
+      82: aload         6
+      84: iload         8
+      86: aaload
+      87: astore        9
+      89: ldc           #171                // String Problem file : %s
+      91: iconst_1
+      92: anewarray     #20                 // class java/lang/Object
+      95: dup
+      96: iconst_0
+      97: aload         9
+      99: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     102: aastore
+     103: invokestatic  #168                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.severe:(Ljava/lang/String;[Ljava/lang/Object;)V
+     106: iinc          8, 1
+     109: goto          75
+     112: new           #177                // class cpw/mods/fml/relauncher/CoreModManager$3
+     115: dup
+     116: invokespecial #179                // Method cpw/mods/fml/relauncher/CoreModManager$3."<init>":()V
+     119: astore        6
+     121: aload_2
+     122: aload         6
+     124: invokevirtual #180                // Method java/io/File.listFiles:(Ljava/io/FileFilter;)[Ljava/io/File;
+     127: astore        7
+     129: aload         7
+     131: ifnull        440
+     134: aload         7
+     136: arraylength
+     137: ifle          440
+     140: getstatic     #183                // Field cpw/mods/fml/relauncher/FMLRelaunchLog.log:Lcpw/mods/fml/relauncher/FMLRelaunchLog;
+     143: invokevirtual #186                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.getLogger:()Lorg/apache/logging/log4j/Logger;
+     146: getstatic     #190                // Field org/apache/logging/log4j/Level.FATAL:Lorg/apache/logging/log4j/Level;
+     149: ldc           #193                // String There appear to be jars extracted into the mods directory. This is VERY BAD and will almost NEVER WORK WELL
+     151: invokeinterface #195,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     156: getstatic     #183                // Field cpw/mods/fml/relauncher/FMLRelaunchLog.log:Lcpw/mods/fml/relauncher/FMLRelaunchLog;
+     159: invokevirtual #186                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.getLogger:()Lorg/apache/logging/log4j/Logger;
+     162: getstatic     #190                // Field org/apache/logging/log4j/Level.FATAL:Lorg/apache/logging/log4j/Level;
+     165: ldc           #200                // String You should place original jars only in the mods directory. NEVER extract them to the mods directory.
+     167: invokeinterface #195,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     172: getstatic     #183                // Field cpw/mods/fml/relauncher/FMLRelaunchLog.log:Lcpw/mods/fml/relauncher/FMLRelaunchLog;
+     175: invokevirtual #186                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.getLogger:()Lorg/apache/logging/log4j/Logger;
+     178: getstatic     #190                // Field org/apache/logging/log4j/Level.FATAL:Lorg/apache/logging/log4j/Level;
+     181: ldc           #202                // String The directories below appear to be extracted jar files. Fix this before you continue.
+     183: invokeinterface #195,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     188: aload         7
+     190: astore        8
+     192: aload         8
+     194: arraylength
+     195: istore        9
+     197: iconst_0
+     198: istore        10
+     200: iload         10
+     202: iload         9
+     204: if_icmpge     268
+     207: aload         8
+     209: iload         10
+     211: aaload
+     212: astore        11
+     214: getstatic     #183                // Field cpw/mods/fml/relauncher/FMLRelaunchLog.log:Lcpw/mods/fml/relauncher/FMLRelaunchLog;
+     217: invokevirtual #186                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.getLogger:()Lorg/apache/logging/log4j/Logger;
+     220: getstatic     #190                // Field org/apache/logging/log4j/Level.FATAL:Lorg/apache/logging/log4j/Level;
+     223: ldc           #204                // String Directory {} contains {}
+     225: iconst_2
+     226: anewarray     #20                 // class java/lang/Object
+     229: dup
+     230: iconst_0
+     231: aload         11
+     233: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     236: aastore
+     237: dup
+     238: iconst_1
+     239: new           #92                 // class java/io/File
+     242: dup
+     243: aload         11
+     245: ldc           #206                // String META-INF
+     247: invokespecial #208                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     250: invokevirtual #211                // Method java/io/File.list:()[Ljava/lang/String;
+     253: invokestatic  #215                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+     256: aastore
+     257: invokeinterface #221,  4          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     262: iinc          10, 1
+     265: goto          200
+     268: new           #111                // class java/lang/RuntimeException
+     271: dup
+     272: ldc           #224                // String Extracted mod jars found, loading will NOT continue
+     274: invokespecial #115                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     277: astore        8
+     279: aload_1
+     280: ldc           #226                // String b
+     282: invokevirtual #228                // Method net/minecraft/launchwrapper/LaunchClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;
+     285: astore        9
+     287: aload         9
+     289: ldc           #232                // String a
+     291: iconst_2
+     292: anewarray     #234                // class java/lang/Class
+     295: dup
+     296: iconst_0
+     297: ldc           #236                // class java/lang/Throwable
+     299: aastore
+     300: dup
+     301: iconst_1
+     302: ldc           #132                // class java/lang/String
+     304: aastore
+     305: invokevirtual #238                // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     308: aconst_null
+     309: iconst_2
+     310: anewarray     #20                 // class java/lang/Object
+     313: dup
+     314: iconst_0
+     315: aload         8
+     317: aastore
+     318: dup
+     319: iconst_1
+     320: ldc           #242                // String FML has discovered extracted jar files in the mods directory.\nThis breaks mod loading functionality completely.\nRemove the directories and replace with the jar files originally provided.
+     322: aastore
+     323: invokevirtual #244                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     326: astore        10
+     328: new           #92                 // class java/io/File
+     331: dup
+     332: new           #92                 // class java/io/File
+     335: dup
+     336: aload_2
+     337: invokevirtual #250                // Method java/io/File.getParentFile:()Ljava/io/File;
+     340: ldc           #254                // String crash-reports
+     342: invokespecial #208                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     345: ldc_w         #256                // String fml-crash-%1$tY-%1$tm-%1$td_%1$tT.txt
+     348: iconst_1
+     349: anewarray     #20                 // class java/lang/Object
+     352: dup
+     353: iconst_0
+     354: invokestatic  #258                // Method java/util/Calendar.getInstance:()Ljava/util/Calendar;
+     357: aastore
+     358: invokestatic  #264                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     361: invokespecial #208                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     364: astore        11
+     366: aload         9
+     368: ldc           #232                // String a
+     370: iconst_1
+     371: anewarray     #234                // class java/lang/Class
+     374: dup
+     375: iconst_0
+     376: ldc           #92                 // class java/io/File
+     378: aastore
+     379: invokevirtual #238                // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     382: aload         10
+     384: iconst_1
+     385: anewarray     #20                 // class java/lang/Object
+     388: dup
+     389: iconst_0
+     390: aload         11
+     392: aastore
+     393: invokevirtual #244                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     396: pop
+     397: getstatic     #268                // Field java/lang/System.out:Ljava/io/PrintStream;
+     400: new           #272                // class java/lang/StringBuilder
+     403: dup
+     404: invokespecial #274                // Method java/lang/StringBuilder."<init>":()V
+     407: ldc_w         #275                // String #@!@# FML has crashed the game deliberately. Crash report saved to: #@!@#
+     410: invokevirtual #277                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     413: aload         11
+     415: invokevirtual #281                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     418: invokevirtual #277                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     421: invokevirtual #284                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     424: invokevirtual #287                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     427: goto          437
+     430: astore        9
+     432: aload         9
+     434: invokevirtual #292                // Method java/lang/Exception.printStackTrace:()V
+     437: aload         8
+     439: athrow
+     440: aload_2
+     441: aload_3
+     442: invokevirtual #162                // Method java/io/File.listFiles:(Ljava/io/FilenameFilter;)[Ljava/io/File;
+     445: astore        8
+     447: new           #92                 // class java/io/File
+     450: dup
+     451: aload_2
+     452: getstatic     #295                // Field cpw/mods/fml/relauncher/FMLInjectionData.mccversion:Ljava/lang/String;
+     455: invokespecial #208                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     458: astore        9
+     460: aload         9
+     462: invokevirtual #301                // Method java/io/File.isDirectory:()Z
+     465: ifeq          490
+     468: aload         9
+     470: aload_3
+     471: invokevirtual #162                // Method java/io/File.listFiles:(Ljava/io/FilenameFilter;)[Ljava/io/File;
+     474: astore        10
+     476: aload         8
+     478: aload         10
+     480: ldc           #92                 // class java/io/File
+     482: invokestatic  #304                // Method com/google/common/collect/ObjectArrays.concat:([Ljava/lang/Object;[Ljava/lang/Object;Ljava/lang/Class;)[Ljava/lang/Object;
+     485: checkcast     #310                // class "[Ljava/io/File;"
+     488: astore        8
+     490: aload         8
+     492: getstatic     #312                // Field cpw/mods/fml/relauncher/ModListHelper.additionalMods:Ljava/util/Map;
+     495: invokeinterface #315,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     500: iconst_0
+     501: anewarray     #92                 // class java/io/File
+     504: invokeinterface #321,  2          // InterfaceMethod java/util/Collection.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     509: checkcast     #310                // class "[Ljava/io/File;"
+     512: ldc           #92                 // class java/io/File
+     514: invokestatic  #304                // Method com/google/common/collect/ObjectArrays.concat:([Ljava/lang/Object;[Ljava/lang/Object;Ljava/lang/Class;)[Ljava/lang/Object;
+     517: checkcast     #310                // class "[Ljava/io/File;"
+     520: astore        8
+     522: aload         8
+     524: invokestatic  #327                // Method cpw/mods/fml/relauncher/FileListHelper.sortFileList:([Ljava/io/File;)[Ljava/io/File;
+     527: astore        8
+     529: aload         8
+     531: astore        10
+     533: aload         10
+     535: arraylength
+     536: istore        11
+     538: iconst_0
+     539: istore        12
+     541: iload         12
+     543: iload         11
+     545: if_icmpge     1164
+     548: aload         10
+     550: iload         12
+     552: aaload
+     553: astore        13
+     555: ldc_w         #333                // String Examining for coremod candidacy %s
+     558: iconst_1
+     559: anewarray     #20                 // class java/lang/Object
+     562: dup
+     563: iconst_0
+     564: aload         13
+     566: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     569: aastore
+     570: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     573: aconst_null
+     574: astore        14
+     576: new           #335                // class java/util/jar/JarFile
+     579: dup
+     580: aload         13
+     582: invokespecial #337                // Method java/util/jar/JarFile."<init>":(Ljava/io/File;)V
+     585: astore        14
+     587: aload         14
+     589: invokevirtual #339                // Method java/util/jar/JarFile.getManifest:()Ljava/util/jar/Manifest;
+     592: ifnonnull     613
+     595: aload         14
+     597: ifnull        1158
+     600: aload         14
+     602: invokevirtual #343                // Method java/util/jar/JarFile.close:()V
+     605: goto          1158
+     608: astore        16
+     610: goto          1158
+     613: aload         14
+     615: invokestatic  #346                // Method cpw/mods/fml/common/asm/transformers/ModAccessTransformer.addJar:(Ljava/util/jar/JarFile;)V
+     618: aload         14
+     620: invokevirtual #339                // Method java/util/jar/JarFile.getManifest:()Ljava/util/jar/Manifest;
+     623: invokevirtual #352                // Method java/util/jar/Manifest.getMainAttributes:()Ljava/util/jar/Attributes;
+     626: astore        15
+     628: aload         14
+     630: ifnull        709
+     633: aload         14
+     635: invokevirtual #343                // Method java/util/jar/JarFile.close:()V
+     638: goto          709
+     641: astore        16
+     643: goto          709
+     646: astore        16
+     648: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     651: aload         16
+     653: ldc_w         #358                // String Unable to read the jar file %s - ignoring
+     656: iconst_1
+     657: anewarray     #20                 // class java/lang/Object
+     660: dup
+     661: iconst_0
+     662: aload         13
+     664: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     667: aastore
+     668: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     671: aload         14
+     673: ifnull        1158
+     676: aload         14
+     678: invokevirtual #343                // Method java/util/jar/JarFile.close:()V
+     681: goto          1158
+     684: astore        17
+     686: goto          1158
+     689: astore        18
+     691: aload         14
+     693: ifnull        706
+     696: aload         14
+     698: invokevirtual #343                // Method java/util/jar/JarFile.close:()V
+     701: goto          706
+     704: astore        19
+     706: aload         18
+     708: athrow
+     709: aload         15
+     711: ldc_w         #360                // String TweakClass
+     714: invokevirtual #362                // Method java/util/jar/Attributes.getValue:(Ljava/lang/String;)Ljava/lang/String;
+     717: astore        16
+     719: aload         16
+     721: ifnull        808
+     724: ldc_w         #368                // String Loading tweaker %s from %s
+     727: iconst_2
+     728: anewarray     #20                 // class java/lang/Object
+     731: dup
+     732: iconst_0
+     733: aload         16
+     735: aastore
+     736: dup
+     737: iconst_1
+     738: aload         13
+     740: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     743: aastore
+     744: invokestatic  #39                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     747: aload         15
+     749: ldc_w         #370                // String TweakOrder
+     752: invokevirtual #362                // Method java/util/jar/Attributes.getValue:(Ljava/lang/String;)Ljava/lang/String;
+     755: invokestatic  #372                // Method com/google/common/base/Strings.nullToEmpty:(Ljava/lang/String;)Ljava/lang/String;
+     758: invokestatic  #377                // Method com/google/common/primitives/Ints.tryParse:(Ljava/lang/String;)Ljava/lang/Integer;
+     761: astore        17
+     763: aload         17
+     765: ifnonnull     775
+     768: iconst_0
+     769: invokestatic  #383                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     772: goto          777
+     775: aload         17
+     777: astore        17
+     779: aload         13
+     781: aload         14
+     783: aload         16
+     785: aload_1
+     786: aload         17
+     788: invokestatic  #389                // Method handleCascadingTweak:(Ljava/io/File;Ljava/util/jar/JarFile;Ljava/lang/String;Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/Integer;)V
+     791: getstatic     #393                // Field loadedCoremods:Ljava/util/List;
+     794: aload         13
+     796: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     799: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     804: pop
+     805: goto          1158
+     808: aload         15
+     810: getstatic     #400                // Field MODTYPE:Ljava/util/jar/Attributes$Name;
+     813: invokevirtual #404                // Method java/util/jar/Attributes.containsKey:(Ljava/lang/Object;)Z
+     816: ifeq          838
+     819: aload         15
+     821: getstatic     #400                // Field MODTYPE:Ljava/util/jar/Attributes$Name;
+     824: invokevirtual #407                // Method java/util/jar/Attributes.getValue:(Ljava/util/jar/Attributes$Name;)Ljava/lang/String;
+     827: ldc           #129                // String ,
+     829: invokevirtual #131                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     832: invokestatic  #215                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+     835: goto          844
+     838: ldc_w         #410                // String FML
+     841: invokestatic  #412                // Method com/google/common/collect/ImmutableList.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList;
+     844: astore        17
+     846: aload         17
+     848: ldc_w         #410                // String FML
+     851: invokeinterface #418,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     856: ifne          899
+     859: ldc_w         #421                // String Adding %s to the list of things to skip. It is not an FML mod,  it has types %s
+     862: iconst_2
+     863: anewarray     #20                 // class java/lang/Object
+     866: dup
+     867: iconst_0
+     868: aload         13
+     870: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     873: aastore
+     874: dup
+     875: iconst_1
+     876: aload         17
+     878: aastore
+     879: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     882: getstatic     #393                // Field loadedCoremods:Ljava/util/List;
+     885: aload         13
+     887: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     890: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     895: pop
+     896: goto          1158
+     899: aload         15
+     901: getstatic     #423                // Field MODSIDE:Ljava/util/jar/Attributes$Name;
+     904: invokevirtual #404                // Method java/util/jar/Attributes.containsKey:(Ljava/lang/Object;)Z
+     907: ifeq          921
+     910: aload         15
+     912: getstatic     #423                // Field MODSIDE:Ljava/util/jar/Attributes$Name;
+     915: invokevirtual #407                // Method java/util/jar/Attributes.getValue:(Ljava/util/jar/Attributes$Name;)Ljava/lang/String;
+     918: goto          924
+     921: ldc_w         #426                // String BOTH
+     924: astore        18
+     926: ldc_w         #426                // String BOTH
+     929: aload         18
+     931: invokevirtual #428                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     934: ifne          1000
+     937: getstatic     #431                // Field cpw/mods/fml/relauncher/FMLLaunchHandler.side:Lcpw/mods/fml/relauncher/Side;
+     940: invokevirtual #437                // Method cpw/mods/fml/relauncher/Side.name:()Ljava/lang/String;
+     943: aload         18
+     945: invokevirtual #428                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     948: ifne          1000
+     951: ldc_w         #442                // String Mod %s has ModSide meta-inf value %s, and we're %s. It will be ignored
+     954: iconst_3
+     955: anewarray     #20                 // class java/lang/Object
+     958: dup
+     959: iconst_0
+     960: aload         13
+     962: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     965: aastore
+     966: dup
+     967: iconst_1
+     968: aload         18
+     970: aastore
+     971: dup
+     972: iconst_2
+     973: getstatic     #431                // Field cpw/mods/fml/relauncher/FMLLaunchHandler.side:Lcpw/mods/fml/relauncher/Side;
+     976: invokevirtual #437                // Method cpw/mods/fml/relauncher/Side.name:()Ljava/lang/String;
+     979: aastore
+     980: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     983: getstatic     #393                // Field loadedCoremods:Ljava/util/List;
+     986: aload         13
+     988: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+     991: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     996: pop
+     997: goto          1158
+    1000: aload         15
+    1002: ldc_w         #444                // String FMLCorePlugin
+    1005: invokevirtual #362                // Method java/util/jar/Attributes.getValue:(Ljava/lang/String;)Ljava/lang/String;
+    1008: astore        19
+    1010: aload         19
+    1012: ifnonnull     1036
+    1015: ldc_w         #446                // String Not found coremod data in %s
+    1018: iconst_1
+    1019: anewarray     #20                 // class java/lang/Object
+    1022: dup
+    1023: iconst_0
+    1024: aload         13
+    1026: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+    1029: aastore
+    1030: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+    1033: goto          1158
+    1036: aload_1
+    1037: aload         13
+    1039: invokevirtual #448                // Method java/io/File.toURI:()Ljava/net/URI;
+    1042: invokevirtual #451                // Method java/net/URI.toURL:()Ljava/net/URL;
+    1045: invokevirtual #457                // Method net/minecraft/launchwrapper/LaunchClassLoader.addURL:(Ljava/net/URL;)V
+    1048: aload         15
+    1050: getstatic     #461                // Field COREMODCONTAINSFMLMOD:Ljava/util/jar/Attributes$Name;
+    1053: invokevirtual #404                // Method java/util/jar/Attributes.containsKey:(Ljava/lang/Object;)Z
+    1056: ifne          1094
+    1059: ldc_w         #464                // String Adding %s to the list of known coremods, it will not be examined again
+    1062: iconst_1
+    1063: anewarray     #20                 // class java/lang/Object
+    1066: dup
+    1067: iconst_0
+    1068: aload         13
+    1070: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+    1073: aastore
+    1074: invokestatic  #466                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.finer:(Ljava/lang/String;[Ljava/lang/Object;)V
+    1077: getstatic     #393                // Field loadedCoremods:Ljava/util/List;
+    1080: aload         13
+    1082: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+    1085: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+    1090: pop
+    1091: goto          1126
+    1094: ldc_w         #469                // String Found FMLCorePluginContainsFMLMod marker in %s, it will be examined later for regular @Mod instances
+    1097: iconst_1
+    1098: anewarray     #20                 // class java/lang/Object
+    1101: dup
+    1102: iconst_0
+    1103: aload         13
+    1105: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+    1108: aastore
+    1109: invokestatic  #466                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.finer:(Ljava/lang/String;[Ljava/lang/Object;)V
+    1112: getstatic     #471                // Field reparsedCoremods:Ljava/util/List;
+    1115: aload         13
+    1117: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+    1120: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+    1125: pop
+    1126: goto          1149
+    1129: astore        20
+    1131: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+    1134: aload         20
+    1136: ldc_w         #476                // String Unable to convert file into a URL. weird
+    1139: iconst_0
+    1140: anewarray     #20                 // class java/lang/Object
+    1143: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+    1146: goto          1158
+    1149: aload_1
+    1150: aload         19
+    1152: aload         13
+    1154: invokestatic  #101                // Method loadCoreMod:(Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/io/File;)Lcpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper;
+    1157: pop
+    1158: iinc          12, 1
+    1161: goto          541
+    1164: return
+    Exception table:
+       from    to  target type
+         279   427   430   Class java/lang/Exception
+         600   605   608   Class java/io/IOException
+         633   638   641   Class java/io/IOException
+         576   595   646   Class java/io/IOException
+         613   628   646   Class java/io/IOException
+         676   681   684   Class java/io/IOException
+         576   595   689   any
+         613   628   689   any
+         646   671   689   any
+         696   701   704   Class java/io/IOException
+         689   691   689   any
+        1036  1126  1129   Class java/net/MalformedURLException
+
+  private static void handleCascadingTweak(java.io.File, java.util.jar.JarFile, java.lang.String, net.minecraft.launchwrapper.LaunchClassLoader, java.lang.Integer);
+    Code:
+       0: getstatic     #478                // Field ADDURL:Ljava/lang/reflect/Method;
+       3: ifnonnull     35
+       6: ldc_w         #482                // class java/net/URLClassLoader
+       9: ldc_w         #484                // String addURL
+      12: iconst_1
+      13: anewarray     #234                // class java/lang/Class
+      16: dup
+      17: iconst_0
+      18: ldc_w         #485                // class java/net/URL
+      21: aastore
+      22: invokevirtual #487                // Method java/lang/Class.getDeclaredMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      25: putstatic     #478                // Field ADDURL:Ljava/lang/reflect/Method;
+      28: getstatic     #478                // Field ADDURL:Ljava/lang/reflect/Method;
+      31: iconst_1
+      32: invokevirtual #490                // Method java/lang/reflect/Method.setAccessible:(Z)V
+      35: getstatic     #478                // Field ADDURL:Ljava/lang/reflect/Method;
+      38: aload_3
+      39: invokevirtual #494                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      42: invokevirtual #498                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      45: iconst_1
+      46: anewarray     #20                 // class java/lang/Object
+      49: dup
+      50: iconst_0
+      51: aload_0
+      52: invokevirtual #448                // Method java/io/File.toURI:()Ljava/net/URI;
+      55: invokevirtual #451                // Method java/net/URI.toURL:()Ljava/net/URL;
+      58: aastore
+      59: invokevirtual #244                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      62: pop
+      63: aload_3
+      64: aload_0
+      65: invokevirtual #448                // Method java/io/File.toURI:()Ljava/net/URI;
+      68: invokevirtual #451                // Method java/net/URI.toURL:()Ljava/net/URL;
+      71: invokevirtual #457                // Method net/minecraft/launchwrapper/LaunchClassLoader.addURL:(Ljava/net/URL;)V
+      74: getstatic     #25                 // Field tweaker:Lcpw/mods/fml/common/launcher/FMLTweaker;
+      77: aload_2
+      78: invokevirtual #54                 // Method cpw/mods/fml/common/launcher/FMLTweaker.injectCascadingTweak:(Ljava/lang/String;)V
+      81: getstatic     #1                  // Field tweakSorting:Ljava/util/Map;
+      84: aload_2
+      85: aload         4
+      87: invokeinterface #502,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      92: pop
+      93: goto          120
+      96: astore        5
+      98: getstatic     #506                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+     101: aload         5
+     103: ldc_w         #509                // String There was a problem trying to load the mod dir tweaker %s
+     106: iconst_1
+     107: anewarray     #20                 // class java/lang/Object
+     110: dup
+     111: iconst_0
+     112: aload_0
+     113: invokevirtual #281                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     116: aastore
+     117: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     120: return
+    Exception table:
+       from    to  target type
+           0    93    96   Class java/lang/Exception
+
+  private static java.io.File setupCoreModDir(java.io.File);
+    Code:
+       0: new           #92                 // class java/io/File
+       3: dup
+       4: aload_0
+       5: ldc_w         #511                // String mods
+       8: invokespecial #208                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #513                // Method java/io/File.getCanonicalFile:()Ljava/io/File;
+      16: astore_1
+      17: goto          47
+      20: astore_2
+      21: new           #111                // class java/lang/RuntimeException
+      24: dup
+      25: ldc_w         #516                // String Unable to canonicalize the coremod dir at %s
+      28: iconst_1
+      29: anewarray     #20                 // class java/lang/Object
+      32: dup
+      33: iconst_0
+      34: aload_0
+      35: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+      38: aastore
+      39: invokestatic  #264                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      42: aload_2
+      43: invokespecial #518                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      46: athrow
+      47: aload_1
+      48: invokevirtual #521                // Method java/io/File.exists:()Z
+      51: ifne          62
+      54: aload_1
+      55: invokevirtual #524                // Method java/io/File.mkdir:()Z
+      58: pop
+      59: goto          101
+      62: aload_1
+      63: invokevirtual #521                // Method java/io/File.exists:()Z
+      66: ifeq          101
+      69: aload_1
+      70: invokevirtual #301                // Method java/io/File.isDirectory:()Z
+      73: ifne          101
+      76: new           #111                // class java/lang/RuntimeException
+      79: dup
+      80: ldc_w         #527                // String Found a coremod file in %s that's not a directory
+      83: iconst_1
+      84: anewarray     #20                 // class java/lang/Object
+      87: dup
+      88: iconst_0
+      89: aload_0
+      90: invokevirtual #173                // Method java/io/File.getName:()Ljava/lang/String;
+      93: aastore
+      94: invokestatic  #264                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      97: invokespecial #115                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     100: athrow
+     101: aload_1
+     102: areturn
+    Exception table:
+       from    to  target type
+          12    17    20   Class java/io/IOException
+
+  public static java.util.List<java.lang.String> getLoadedCoremods();
+    Code:
+       0: getstatic     #393                // Field loadedCoremods:Ljava/util/List;
+       3: areturn
+
+  public static java.util.List<java.lang.String> getReparseableCoremods();
+    Code:
+       0: getstatic     #471                // Field reparsedCoremods:Ljava/util/List;
+       3: areturn
+
+  private static cpw.mods.fml.relauncher.CoreModManager$FMLPluginWrapper loadCoreMod(net.minecraft.launchwrapper.LaunchClassLoader, java.lang.String, java.io.File);
+    Code:
+       0: aload_1
+       1: aload_1
+       2: bipush        46
+       4: invokevirtual #529                // Method java/lang/String.lastIndexOf:(I)I
+       7: iconst_1
+       8: iadd
+       9: invokevirtual #533                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      12: astore_3
+      13: ldc_w         #537                // String Instantiating coremod class %s
+      16: iconst_1
+      17: anewarray     #20                 // class java/lang/Object
+      20: dup
+      21: iconst_0
+      22: aload_3
+      23: aastore
+      24: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+      27: aload_0
+      28: aload_1
+      29: invokevirtual #539                // Method net/minecraft/launchwrapper/LaunchClassLoader.addTransformerExclusion:(Ljava/lang/String;)V
+      32: aload_1
+      33: iconst_1
+      34: aload_0
+      35: invokestatic  #542                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+      38: astore        4
+      40: aload         4
+      42: ldc_w         #546                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$Name
+      45: invokevirtual #548                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+      48: checkcast     #546                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$Name
+      51: astore        5
+      53: aload         5
+      55: ifnull        93
+      58: aload         5
+      60: invokeinterface #552,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$Name.value:()Ljava/lang/String;
+      65: invokestatic  #555                // Method com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+      68: ifne          93
+      71: aload         5
+      73: invokeinterface #552,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$Name.value:()Ljava/lang/String;
+      78: astore_3
+      79: ldc_w         #559                // String coremod named %s is loading
+      82: iconst_1
+      83: anewarray     #20                 // class java/lang/Object
+      86: dup
+      87: iconst_0
+      88: aload_3
+      89: aastore
+      90: invokestatic  #466                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.finer:(Ljava/lang/String;[Ljava/lang/Object;)V
+      93: aload         4
+      95: ldc_w         #561                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion
+      98: invokevirtual #548                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     101: checkcast     #561                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion
+     104: astore        6
+     106: getstatic     #88                 // Field rootPlugins:[Ljava/lang/String;
+     109: invokestatic  #215                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+     112: aload_1
+     113: invokeinterface #418,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     118: ifne          159
+     121: aload         6
+     123: ifnull        139
+     126: aload         6
+     128: invokeinterface #563,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion.value:()Ljava/lang/String;
+     133: invokestatic  #555                // Method com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+     136: ifeq          159
+     139: getstatic     #564                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+     142: ldc_w         #567                // String The coremod %s does not have a MCVersion annotation, it may cause issues with this version of Minecraft
+     145: iconst_1
+     146: anewarray     #20                 // class java/lang/Object
+     149: dup
+     150: iconst_0
+     151: aload_1
+     152: aastore
+     153: invokestatic  #569                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     156: goto          253
+     159: aload         6
+     161: ifnull        215
+     164: getstatic     #295                // Field cpw/mods/fml/relauncher/FMLInjectionData.mccversion:Ljava/lang/String;
+     167: aload         6
+     169: invokeinterface #563,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion.value:()Ljava/lang/String;
+     174: invokevirtual #428                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     177: ifne          215
+     180: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     183: ldc_w         #570                // String The coremod %s is requesting minecraft version %s and minecraft is %s. It will be ignored.
+     186: iconst_3
+     187: anewarray     #20                 // class java/lang/Object
+     190: dup
+     191: iconst_0
+     192: aload_1
+     193: aastore
+     194: dup
+     195: iconst_1
+     196: aload         6
+     198: invokeinterface #563,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion.value:()Ljava/lang/String;
+     203: aastore
+     204: dup
+     205: iconst_2
+     206: getstatic     #295                // Field cpw/mods/fml/relauncher/FMLInjectionData.mccversion:Ljava/lang/String;
+     209: aastore
+     210: invokestatic  #569                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     213: aconst_null
+     214: areturn
+     215: aload         6
+     217: ifnull        253
+     220: getstatic     #572                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     223: ldc_w         #575                // String The coremod %s requested minecraft version %s and minecraft is %s. It will be loaded.
+     226: iconst_3
+     227: anewarray     #20                 // class java/lang/Object
+     230: dup
+     231: iconst_0
+     232: aload_1
+     233: aastore
+     234: dup
+     235: iconst_1
+     236: aload         6
+     238: invokeinterface #563,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion.value:()Ljava/lang/String;
+     243: aastore
+     244: dup
+     245: iconst_2
+     246: getstatic     #295                // Field cpw/mods/fml/relauncher/FMLInjectionData.mccversion:Ljava/lang/String;
+     249: aastore
+     250: invokestatic  #569                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     253: aload         4
+     255: ldc_w         #577                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$TransformerExclusions
+     258: invokevirtual #548                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     261: checkcast     #577                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$TransformerExclusions
+     264: astore        7
+     266: aload         7
+     268: ifnull        314
+     271: aload         7
+     273: invokeinterface #579,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$TransformerExclusions.value:()[Ljava/lang/String;
+     278: astore        8
+     280: aload         8
+     282: arraylength
+     283: istore        9
+     285: iconst_0
+     286: istore        10
+     288: iload         10
+     290: iload         9
+     292: if_icmpge     314
+     295: aload         8
+     297: iload         10
+     299: aaload
+     300: astore        11
+     302: aload_0
+     303: aload         11
+     305: invokevirtual #539                // Method net/minecraft/launchwrapper/LaunchClassLoader.addTransformerExclusion:(Ljava/lang/String;)V
+     308: iinc          10, 1
+     311: goto          288
+     314: aload         4
+     316: ldc_w         #581                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$DependsOn
+     319: invokevirtual #548                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     322: checkcast     #581                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$DependsOn
+     325: astore        8
+     327: iconst_0
+     328: anewarray     #132                // class java/lang/String
+     331: astore        9
+     333: aload         8
+     335: ifnull        347
+     338: aload         8
+     340: invokeinterface #583,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$DependsOn.value:()[Ljava/lang/String;
+     345: astore        9
+     347: aload         4
+     349: ldc_w         #584                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$SortingIndex
+     352: invokevirtual #548                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     355: checkcast     #584                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin$SortingIndex
+     358: astore        10
+     360: aload         10
+     362: ifnull        375
+     365: aload         10
+     367: invokeinterface #586,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin$SortingIndex.value:()I
+     372: goto          376
+     375: iconst_0
+     376: istore        11
+     378: aload         4
+     380: invokevirtual #589                // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+     383: checkcast     #593                // class cpw/mods/fml/relauncher/IFMLLoadingPlugin
+     386: astore        12
+     388: aload         12
+     390: invokeinterface #595,  1          // InterfaceMethod cpw/mods/fml/relauncher/IFMLLoadingPlugin.getAccessTransformerClass:()Ljava/lang/String;
+     395: astore        13
+     397: aload         13
+     399: ifnull        431
+     402: getstatic     #572                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     405: ldc_w         #598                // String Added access transformer class %s to enqueued access transformers
+     408: iconst_1
+     409: anewarray     #20                 // class java/lang/Object
+     412: dup
+     413: iconst_0
+     414: aload         13
+     416: aastore
+     417: invokestatic  #569                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     420: getstatic     #600                // Field accessTransformers:Ljava/util/List;
+     423: aload         13
+     425: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     430: pop
+     431: new           #603                // class cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper
+     434: dup
+     435: aload_3
+     436: aload         12
+     438: aload_2
+     439: iload         11
+     441: aload         9
+     443: invokespecial #605                // Method cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper."<init>":(Ljava/lang/String;Lcpw/mods/fml/relauncher/IFMLLoadingPlugin;Ljava/io/File;I[Ljava/lang/String;)V
+     446: astore        14
+     448: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+     451: aload         14
+     453: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     458: pop
+     459: ldc_w         #608                // String Enqueued coremod %s
+     462: iconst_1
+     463: anewarray     #20                 // class java/lang/Object
+     466: dup
+     467: iconst_0
+     468: aload_3
+     469: aastore
+     470: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     473: aload         14
+     475: areturn
+     476: astore        4
+     478: getstatic     #88                 // Field rootPlugins:[Ljava/lang/String;
+     481: invokestatic  #612                // Method com/google/common/collect/Lists.newArrayList:([Ljava/lang/Object;)Ljava/util/ArrayList;
+     484: aload_1
+     485: invokevirtual #618                // Method java/util/ArrayList.contains:(Ljava/lang/Object;)Z
+     488: ifne          517
+     491: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     494: aload         4
+     496: ldc_w         #619                // String Coremod %s: Unable to class load the plugin %s
+     499: iconst_2
+     500: anewarray     #20                 // class java/lang/Object
+     503: dup
+     504: iconst_0
+     505: aload_3
+     506: aastore
+     507: dup
+     508: iconst_1
+     509: aload_1
+     510: aastore
+     511: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     514: goto          531
+     517: ldc_w         #621                // String Skipping root plugin %s
+     520: iconst_1
+     521: anewarray     #20                 // class java/lang/Object
+     524: dup
+     525: iconst_0
+     526: aload_1
+     527: aastore
+     528: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     531: goto          615
+     534: astore        4
+     536: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     539: aload         4
+     541: ldc_w         #625                // String Coremod %s: The plugin %s is not an implementor of IFMLLoadingPlugin
+     544: iconst_2
+     545: anewarray     #20                 // class java/lang/Object
+     548: dup
+     549: iconst_0
+     550: aload_3
+     551: aastore
+     552: dup
+     553: iconst_1
+     554: aload_1
+     555: aastore
+     556: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     559: goto          615
+     562: astore        4
+     564: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     567: aload         4
+     569: ldc_w         #629                // String Coremod %s: The plugin class %s was not instantiable
+     572: iconst_2
+     573: anewarray     #20                 // class java/lang/Object
+     576: dup
+     577: iconst_0
+     578: aload_3
+     579: aastore
+     580: dup
+     581: iconst_1
+     582: aload_1
+     583: aastore
+     584: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     587: goto          615
+     590: astore        4
+     592: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     595: aload         4
+     597: ldc_w         #633                // String Coremod %s: The plugin class %s was not accessible
+     600: iconst_2
+     601: anewarray     #20                 // class java/lang/Object
+     604: dup
+     605: iconst_0
+     606: aload_3
+     607: aastore
+     608: dup
+     609: iconst_1
+     610: aload_1
+     611: aastore
+     612: invokestatic  #75                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     615: aconst_null
+     616: areturn
+    Exception table:
+       from    to  target type
+          13   214   476   Class java/lang/ClassNotFoundException
+         215   475   476   Class java/lang/ClassNotFoundException
+          13   214   534   Class java/lang/ClassCastException
+         215   475   534   Class java/lang/ClassCastException
+          13   214   562   Class java/lang/InstantiationException
+         215   475   562   Class java/lang/InstantiationException
+          13   214   590   Class java/lang/IllegalAccessException
+         215   475   590   Class java/lang/IllegalAccessException
+
+  private static void sortCoreMods();
+    Code:
+       0: new           #635                // class cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph
+       3: dup
+       4: invokespecial #637                // Method cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph."<init>":()V
+       7: astore_0
+       8: invokestatic  #638                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      11: astore_1
+      12: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+      15: invokeinterface #644,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      20: astore_2
+      21: aload_2
+      22: invokeinterface #648,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          61
+      30: aload_2
+      31: invokeinterface #653,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: checkcast     #603                // class cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper
+      39: astore_3
+      40: aload_0
+      41: aload_3
+      42: invokevirtual #656                // Method cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph.addNode:(Ljava/lang/Object;)Z
+      45: pop
+      46: aload_1
+      47: aload_3
+      48: getfield      #659                // Field cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper.name:Ljava/lang/String;
+      51: aload_3
+      52: invokeinterface #502,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      57: pop
+      58: goto          21
+      61: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+      64: invokeinterface #644,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      69: astore_2
+      70: aload_2
+      71: invokeinterface #648,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      76: ifeq          188
+      79: aload_2
+      80: invokeinterface #653,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      85: checkcast     #603                // class cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper
+      88: astore_3
+      89: aload_3
+      90: getfield      #661                // Field cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper.predepends:Ljava/util/List;
+      93: invokeinterface #644,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      98: astore        4
+     100: aload         4
+     102: invokeinterface #648,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     107: ifeq          185
+     110: aload         4
+     112: invokeinterface #653,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     117: checkcast     #132                // class java/lang/String
+     120: astore        5
+     122: aload_1
+     123: aload         5
+     125: invokeinterface #664,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     130: ifne          166
+     133: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     136: ldc_w         #665                // String Missing coremod dependency - the coremod %s depends on coremod %s which isn't present.
+     139: iconst_2
+     140: anewarray     #20                 // class java/lang/Object
+     143: dup
+     144: iconst_0
+     145: aload_3
+     146: getfield      #659                // Field cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper.name:Ljava/lang/String;
+     149: aastore
+     150: dup
+     151: iconst_1
+     152: aload         5
+     154: aastore
+     155: invokestatic  #569                // Method cpw/mods/fml/relauncher/FMLRelaunchLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+     158: new           #111                // class java/lang/RuntimeException
+     161: dup
+     162: invokespecial #667                // Method java/lang/RuntimeException."<init>":()V
+     165: athrow
+     166: aload_0
+     167: aload_3
+     168: aload_1
+     169: aload         5
+     171: invokeinterface #668,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     176: checkcast     #603                // class cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper
+     179: invokevirtual #672                // Method cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph.addEdge:(Ljava/lang/Object;Ljava/lang/Object;)V
+     182: goto          100
+     185: goto          70
+     188: aload_0
+     189: invokestatic  #676                // Method cpw/mods/fml/common/toposort/TopologicalSort.topologicalSort:(Lcpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph;)Ljava/util/List;
+     192: putstatic     #11                 // Field loadPlugins:Ljava/util/List;
+     195: ldc_w         #682                // String Sorted coremod list %s
+     198: iconst_1
+     199: anewarray     #20                 // class java/lang/Object
+     202: dup
+     203: iconst_0
+     204: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+     207: aastore
+     208: invokestatic  #49                 // Method cpw/mods/fml/relauncher/FMLRelaunchLog.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     211: goto          234
+     214: astore_2
+     215: getstatic     #67                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     218: aload_2
+     219: ldc_w         #684                // String There was a problem performing the coremod sort
+     222: iconst_0
+     223: anewarray     #20                 // class java/lang/Object
+     226: invokestatic  #686                // Method cpw/mods/fml/common/FMLLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     229: aload_2
+     230: invokestatic  #79                 // Method com/google/common/base/Throwables.propagate:(Ljava/lang/Throwable;)Ljava/lang/RuntimeException;
+     233: athrow
+     234: return
+    Exception table:
+       from    to  target type
+         188   211   214   Class java/lang/Exception
+
+  public static void injectTransformers(net.minecraft.launchwrapper.LaunchClassLoader);
+    Code:
+       0: getstatic     #689                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+       3: ldc_w         #694                // String fml.deobfuscatedEnvironment
+       6: getstatic     #7                  // Field deobfuscatedEnvironment:Z
+       9: invokestatic  #696                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      12: invokeinterface #502,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      17: pop
+      18: getstatic     #25                 // Field tweaker:Lcpw/mods/fml/common/launcher/FMLTweaker;
+      21: ldc_w         #701                // String cpw.mods.fml.common.launcher.FMLDeobfTweaker
+      24: invokevirtual #54                 // Method cpw/mods/fml/common/launcher/FMLTweaker.injectCascadingTweak:(Ljava/lang/String;)V
+      27: getstatic     #1                  // Field tweakSorting:Ljava/util/Map;
+      30: ldc_w         #701                // String cpw.mods.fml.common.launcher.FMLDeobfTweaker
+      33: sipush        1000
+      36: invokestatic  #383                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      39: invokeinterface #502,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      44: pop
+      45: return
+
+  public static void injectCoreModTweaks(cpw.mods.fml.common.launcher.FMLInjectionAndSortingTweaker);
+    Code:
+       0: getstatic     #689                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+       3: ldc_w         #703                // String Tweaks
+       6: invokeinterface #668,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      11: checkcast     #106                // class java/util/List
+      14: astore_1
+      15: aload_1
+      16: iconst_0
+      17: aload_0
+      18: invokeinterface #705,  3          // InterfaceMethod java/util/List.add:(ILjava/lang/Object;)V
+      23: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+      26: invokeinterface #644,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      31: astore_2
+      32: aload_2
+      33: invokeinterface #648,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      38: ifeq          62
+      41: aload_2
+      42: invokeinterface #653,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      47: checkcast     #603                // class cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper
+      50: astore_3
+      51: aload_1
+      52: aload_3
+      53: invokeinterface #396,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      58: pop
+      59: goto          32
+      62: return
+
+  public static void sortTweakList();
+    Code:
+       0: getstatic     #689                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+       3: ldc_w         #703                // String Tweaks
+       6: invokeinterface #668,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      11: checkcast     #106                // class java/util/List
+      14: astore_0
+      15: aload_0
+      16: aload_0
+      17: invokeinterface #708,  1          // InterfaceMethod java/util/List.size:()I
+      22: anewarray     #711                // class net/minecraft/launchwrapper/ITweaker
+      25: invokeinterface #713,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+      30: checkcast     #714                // class "[Lnet/minecraft/launchwrapper/ITweaker;"
+      33: astore_1
+      34: aload_1
+      35: new           #716                // class cpw/mods/fml/relauncher/CoreModManager$4
+      38: dup
+      39: invokespecial #718                // Method cpw/mods/fml/relauncher/CoreModManager$4."<init>":()V
+      42: invokestatic  #719                // Method java/util/Arrays.sort:([Ljava/lang/Object;Ljava/util/Comparator;)V
+      45: iconst_0
+      46: istore_2
+      47: iload_2
+      48: aload_1
+      49: arraylength
+      50: if_icmpge     70
+      53: aload_0
+      54: iload_2
+      55: aload_1
+      56: iload_2
+      57: aaload
+      58: invokeinterface #723,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      63: pop
+      64: iinc          2, 1
+      67: goto          47
+      70: return
+
+  public static java.util.List<java.lang.String> getAccessTransformers();
+    Code:
+       0: getstatic     #600                // Field accessTransformers:Ljava/util/List;
+       3: areturn
+
+  static java.io.File access$000();
+    Code:
+       0: getstatic     #15                 // Field mcDir:Ljava/io/File;
+       3: areturn
+
+  static java.util.List access$100();
+    Code:
+       0: getstatic     #11                 // Field loadPlugins:Ljava/util/List;
+       3: areturn
+
+  static boolean access$200();
+    Code:
+       0: getstatic     #7                  // Field deobfuscatedEnvironment:Z
+       3: ireturn
+
+  static java.util.Map access$300();
+    Code:
+       0: getstatic     #1                  // Field tweakSorting:Ljava/util/Map;
+       3: areturn
+
+  static {};
+    Code:
+       0: new           #727                // class java/util/jar/Attributes$Name
+       3: dup
+       4: ldc_w         #729                // String FMLCorePluginContainsFMLMod
+       7: invokespecial #731                // Method java/util/jar/Attributes$Name."<init>":(Ljava/lang/String;)V
+      10: putstatic     #461                // Field COREMODCONTAINSFMLMOD:Ljava/util/jar/Attributes$Name;
+      13: new           #727                // class java/util/jar/Attributes$Name
+      16: dup
+      17: ldc_w         #732                // String ModType
+      20: invokespecial #731                // Method java/util/jar/Attributes$Name."<init>":(Ljava/lang/String;)V
+      23: putstatic     #400                // Field MODTYPE:Ljava/util/jar/Attributes$Name;
+      26: new           #727                // class java/util/jar/Attributes$Name
+      29: dup
+      30: ldc_w         #734                // String ModSide
+      33: invokespecial #731                // Method java/util/jar/Attributes$Name."<init>":(Ljava/lang/String;)V
+      36: putstatic     #423                // Field MODSIDE:Ljava/util/jar/Attributes$Name;
+      39: iconst_2
+      40: anewarray     #132                // class java/lang/String
+      43: dup
+      44: iconst_0
+      45: ldc_w         #736                // String cpw.mods.fml.relauncher.FMLCorePlugin
+      48: aastore
+      49: dup
+      50: iconst_1
+      51: ldc_w         #738                // String net.minecraftforge.classloading.FMLForgePlugin
+      54: aastore
+      55: putstatic     #88                 // Field rootPlugins:[Ljava/lang/String;
+      58: invokestatic  #740                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      61: putstatic     #393                // Field loadedCoremods:Ljava/util/List;
+      64: invokestatic  #740                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      67: putstatic     #471                // Field reparsedCoremods:Ljava/util/List;
+      70: invokestatic  #740                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      73: putstatic     #600                // Field accessTransformers:Ljava/util/List;
+      76: invokestatic  #638                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      79: putstatic     #1                  // Field tweakSorting:Ljava/util/Map;
+      82: return
+}

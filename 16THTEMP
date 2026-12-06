@@ -1,0 +1,2951 @@
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $archive = "$env:USERPROFILE\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\mods\PalaConfiguration-2.0.0.pala"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $temp = "$env:TEMP\PalaFileAPI-Analysis"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $entries = $zip.Entries | Where-Object {
+>>     $_.FullName -match '/(IFileAPI|RemoteFile|RemoteDirectory|RemoteObject)\.class$'
+>> }
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($entry in $entries) {
+>>     $class = $entry.FullName
+>>     $output = Join-Path $temp ($class -replace '/', '\')
+>>
+>>     New-Item -ItemType Directory -Force -Path (Split-Path $output) | Out-Null
+>>     [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $output, $true)
+>>
+>>     $name = [System.IO.Path]::GetFileNameWithoutExtension($class)
+>>     $package = $class.Substring(0, $class.LastIndexOf('/')) -replace '/', '.'
+>>
+>>     Write-Host "`n========== $class ==========" -ForegroundColor Cyan
+>>     & $javap -classpath $temp -p -v "$package.$name"
+>> }
+
+========== fr/paladium/palaconfiguration/server/api/IFileAPI.class ==========
+Classfile /C:/Users/robli/AppData/Local/Temp/PalaFileAPI-Analysis/fr/paladium/palaconfiguration/server/api/IFileAPI.class
+  Last modified 1 janv. 1980; size 1409 bytes
+  MD5 checksum 287a5b28aa504e7e88e09fc71d0119e8
+  Compiled from "IFileAPI.java"
+public interface fr.paladium.palaconfiguration.server.api.IFileAPI
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+Constant pool:
+   #1 = Utf8               fr/paladium/palaconfiguration/server/api/IFileAPI
+   #2 = Class              #1             // fr/paladium/palaconfiguration/server/api/IFileAPI
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               IFileAPI.java
+   #6 = Utf8               getFiles
+   #7 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+   #8 = Utf8               Lretrofit2/http/GET;
+   #9 = Utf8               value
+  #10 = Utf8               /api/file/list/
+  #11 = Utf8               Lretrofit2/http/Query;
+  #12 = Utf8               environment
+  #13 = Utf8               getFile
+  #14 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+  #15 = Utf8               /api/file/get/
+  #16 = Utf8               path
+  #17 = Utf8               findFile
+  #18 = Utf8               /api/file/find/
+  #19 = Utf8               downloadFile
+  #20 = Utf8               /api/file/download/
+  #21 = Utf8               reload
+  #22 = Utf8               ()Lretrofit2/Call;
+  #23 = Utf8               Lretrofit2/http/POST;
+  #24 = Utf8               /api/file/reload/
+  #25 = Utf8               Signature
+  #26 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call<Ljava/util/Map<Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;>;
+  #27 = Utf8               RuntimeVisibleAnnotations
+  #28 = Utf8               RuntimeVisibleParameterAnnotations
+  #29 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #30 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call<Lokhttp3/ResponseBody;>;
+  #31 = Utf8               ()Lretrofit2/Call<Ljava/lang/Void;>;
+  #32 = Utf8               SourceFile
+{
+  public abstract retrofit2.Call<java.util.Map<java.lang.String, fr.paladium.palaconfiguration.server.dto.file.RemoteObject>> getFiles(fr.paladium.palaconfiguration.server.dto.Environment);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #26                          // (Lfr/paladium/palaconfiguration/server/dto/Environment;)Lretrofit2/Call<Ljava/util/Map<Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;>;
+    RuntimeVisibleAnnotations:
+      0: #8(#9=s#10)
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #11(#9=s#12)
+
+  public abstract retrofit2.Call<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> getFile(fr.paladium.palaconfiguration.server.dto.Environment, java.lang.String);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #29                          // (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeVisibleAnnotations:
+      0: #8(#9=s#15)
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #11(#9=s#12)
+      parameter 1:
+        0: #11(#9=s#16)
+
+  public abstract retrofit2.Call<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> findFile(fr.paladium.palaconfiguration.server.dto.Environment, java.lang.String);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #29                          // (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeVisibleAnnotations:
+      0: #8(#9=s#18)
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #11(#9=s#12)
+      parameter 1:
+        0: #11(#9=s#16)
+
+  public abstract retrofit2.Call<okhttp3.ResponseBody> downloadFile(fr.paladium.palaconfiguration.server.dto.Environment, java.lang.String);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #30                          // (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call<Lokhttp3/ResponseBody;>;
+    RuntimeVisibleAnnotations:
+      0: #8(#9=s#20)
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #11(#9=s#12)
+      parameter 1:
+        0: #11(#9=s#16)
+
+  public abstract retrofit2.Call<java.lang.Void> reload();
+    descriptor: ()Lretrofit2/Call;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #31                          // ()Lretrofit2/Call<Ljava/lang/Void;>;
+    RuntimeVisibleAnnotations:
+      0: #23(#9=s#24)
+}
+SourceFile: "IFileAPI.java"
+
+========== fr/paladium/palaconfiguration/server/dto/file/RemoteFile.class ==========
+Classfile /C:/Users/robli/AppData/Local/Temp/PalaFileAPI-Analysis/fr/paladium/palaconfiguration/server/dto/file/RemoteFile.class
+  Last modified 1 janv. 1980; size 12309 bytes
+  MD5 checksum 769494058c5fd8d490f419fbbf7af16b
+  Compiled from "RemoteFile.java"
+public final class fr.paladium.palaconfiguration.server.dto.file.RemoteFile extends fr.paladium.palaconfiguration.server.dto.file.RemoteObject
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteFile
+    #2 = Class              #1            // fr/paladium/palaconfiguration/server/dto/file/RemoteFile
+    #3 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+    #4 = Class              #3            // fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+    #5 = Utf8               RemoteFile.java
+    #6 = Utf8               java/lang/invoke/MethodHandles$Lookup
+    #7 = Class              #6            // java/lang/invoke/MethodHandles$Lookup
+    #8 = Utf8               java/lang/invoke/MethodHandles
+    #9 = Class              #8            // java/lang/invoke/MethodHandles
+   #10 = Utf8               Lookup
+   #11 = Utf8               GSON
+   #12 = Utf8               Lcom/google/gson/Gson;
+   #13 = Utf8               DEFAULT_FILE
+   #14 = Utf8               Ljava/io/File;
+   #15 = Utf8               EXECUTOR
+   #16 = Utf8               Ljava/util/concurrent/ExecutorService;
+   #17 = Utf8               parentPath
+   #18 = Utf8               Ljava/lang/String;
+   #19 = Utf8               <init>
+   #20 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/lang/String;)V
+   #21 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #22 = NameAndType        #19:#21       // "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #23 = Methodref          #4.#22        // fr/paladium/palaconfiguration/server/dto/file/RemoteObject."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #24 = NameAndType        #17:#18       // parentPath:Ljava/lang/String;
+   #25 = Fieldref           #2.#24        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.parentPath:Ljava/lang/String;
+   #26 = Utf8               this
+   #27 = Utf8               Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+   #28 = Utf8               path
+   #29 = Utf8               name
+   #30 = Utf8               sha1
+   #31 = Utf8               size
+   #32 = Utf8               J
+   #33 = Utf8               directory
+   #34 = Utf8               Z
+   #35 = Utf8               hasParent
+   #36 = Utf8               ()Z
+   #37 = Utf8               download
+   #38 = Utf8               ()Ljava/util/concurrent/CompletableFuture;
+   #39 = Utf8               Llombok/NonNull;
+   #40 = Utf8               (I)Ljava/util/concurrent/CompletableFuture;
+   #41 = NameAndType        #37:#40       // download:(I)Ljava/util/concurrent/CompletableFuture;
+   #42 = Methodref          #2.#41        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.download:(I)Ljava/util/concurrent/CompletableFuture;
+   #43 = NameAndType        #13:#14       // DEFAULT_FILE:Ljava/io/File;
+   #44 = Fieldref           #2.#43        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.DEFAULT_FILE:Ljava/io/File;
+   #45 = Utf8               java/io/File
+   #46 = Class              #45           // java/io/File
+   #47 = Utf8               exists
+   #48 = NameAndType        #47:#36       // exists:()Z
+   #49 = Methodref          #46.#48       // java/io/File.exists:()Z
+   #50 = Utf8               mkdirs
+   #51 = NameAndType        #50:#36       // mkdirs:()Z
+   #52 = Methodref          #46.#51       // java/io/File.mkdirs:()Z
+   #53 = Utf8               getName
+   #54 = Utf8               ()Ljava/lang/String;
+   #55 = NameAndType        #53:#54       // getName:()Ljava/lang/String;
+   #56 = Methodref          #4.#55        // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+   #57 = Utf8               (Ljava/io/File;Ljava/lang/String;)V
+   #58 = NameAndType        #19:#57       // "<init>":(Ljava/io/File;Ljava/lang/String;)V
+   #59 = Methodref          #46.#58       // java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+   #60 = Utf8               (Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+   #61 = NameAndType        #37:#60       // download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+   #62 = Methodref          #2.#61        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+   #63 = Utf8               bufferSize
+   #64 = Utf8               I
+   #65 = Utf8               (Ljava/io/File;)Ljava/util/concurrent/CompletableFuture;
+   #66 = Utf8               java/lang/NullPointerException
+   #67 = Class              #66           // java/lang/NullPointerException
+   #68 = Utf8               file is marked non-null but is null
+   #69 = String             #68           // file is marked non-null but is null
+   #70 = Utf8               (Ljava/lang/String;)V
+   #71 = NameAndType        #19:#70       // "<init>":(Ljava/lang/String;)V
+   #72 = Methodref          #67.#71       // java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+   #73 = Utf8               file
+   #74 = Utf8               java/lang/invoke/LambdaMetafactory
+   #75 = Class              #74           // java/lang/invoke/LambdaMetafactory
+   #76 = Utf8               metafactory
+   #77 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #78 = NameAndType        #76:#77       // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #79 = Methodref          #75.#78       // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #80 = MethodHandle       #6:#79        // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #81 = Utf8               ()Ljava/lang/Object;
+   #82 = MethodType         #81           //  ()Ljava/lang/Object;
+   #83 = Utf8               lambda$download$0
+   #84 = Utf8               (Ljava/io/File;I)Ljava/io/File;
+   #85 = NameAndType        #83:#84       // lambda$download$0:(Ljava/io/File;I)Ljava/io/File;
+   #86 = Methodref          #2.#85        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$download$0:(Ljava/io/File;I)Ljava/io/File;
+   #87 = MethodHandle       #7:#86        // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$download$0:(Ljava/io/File;I)Ljava/io/File;
+   #88 = Utf8               ()Ljava/io/File;
+   #89 = MethodType         #88           //  ()Ljava/io/File;
+   #90 = Utf8               get
+   #91 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;I)Ljava/util/function/Supplier;
+   #92 = NameAndType        #90:#91       // get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;I)Ljava/util/function/Supplier;
+   #93 = InvokeDynamic      #0:#92        // #0:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;I)Ljava/util/function/Supplier;
+   #94 = NameAndType        #15:#16       // EXECUTOR:Ljava/util/concurrent/ExecutorService;
+   #95 = Fieldref           #2.#94        // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.EXECUTOR:Ljava/util/concurrent/ExecutorService;
+   #96 = Utf8               java/util/concurrent/CompletableFuture
+   #97 = Class              #96           // java/util/concurrent/CompletableFuture
+   #98 = Utf8               supplyAsync
+   #99 = Utf8               (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+  #100 = NameAndType        #98:#99       // supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+  #101 = Methodref          #97.#100      // java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+  #102 = Utf8               downloadTemp
+  #103 = NameAndType        #102:#40      // downloadTemp:(I)Ljava/util/concurrent/CompletableFuture;
+  #104 = Methodref          #2.#103       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.downloadTemp:(I)Ljava/util/concurrent/CompletableFuture;
+  #105 = Utf8               lambda$downloadTemp$1
+  #106 = Utf8               (I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #107 = NameAndType        #105:#106     // lambda$downloadTemp$1:(I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #108 = Methodref          #2.#107       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$downloadTemp$1:(I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #109 = MethodHandle       #7:#108       // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$downloadTemp$1:(I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #110 = Utf8               ()Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #111 = MethodType         #110          //  ()Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #112 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;I)Ljava/util/function/Supplier;
+  #113 = NameAndType        #90:#112      // get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;I)Ljava/util/function/Supplier;
+  #114 = InvokeDynamic      #1:#113       // #1:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;I)Ljava/util/function/Supplier;
+  #115 = Utf8               getContent
+  #116 = Utf8               lambda$getContent$2
+  #117 = Utf8               ()[B
+  #118 = NameAndType        #116:#117     // lambda$getContent$2:()[B
+  #119 = Methodref          #2.#118       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContent$2:()[B
+  #120 = MethodHandle       #7:#119       // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContent$2:()[B
+  #121 = MethodType         #117          //  ()[B
+  #122 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+  #123 = NameAndType        #90:#122      // get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+  #124 = InvokeDynamic      #2:#123       // #2:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+  #125 = Utf8               getContentStream
+  #126 = Utf8               lambda$getContentStream$3
+  #127 = Utf8               ()Ljava/io/InputStream;
+  #128 = NameAndType        #126:#127     // lambda$getContentStream$3:()Ljava/io/InputStream;
+  #129 = Methodref          #2.#128       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentStream$3:()Ljava/io/InputStream;
+  #130 = MethodHandle       #7:#129       // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentStream$3:()Ljava/io/InputStream;
+  #131 = MethodType         #127          //  ()Ljava/io/InputStream;
+  #132 = InvokeDynamic      #3:#123       // #3:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+  #133 = Utf8               getContentString
+  #134 = Utf8               lambda$getContentString$4
+  #135 = NameAndType        #134:#54      // lambda$getContentString$4:()Ljava/lang/String;
+  #136 = Methodref          #2.#135       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentString$4:()Ljava/lang/String;
+  #137 = MethodHandle       #7:#136       // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentString$4:()Ljava/lang/String;
+  #138 = MethodType         #54           //  ()Ljava/lang/String;
+  #139 = InvokeDynamic      #4:#123       // #4:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+  #140 = Utf8               getContentObject
+  #141 = Utf8               (Ljava/lang/Class;)Ljava/util/concurrent/CompletableFuture;
+  #142 = Utf8               clazz is marked non-null but is null
+  #143 = String             #142          // clazz is marked non-null but is null
+  #144 = NameAndType        #11:#12       // GSON:Lcom/google/gson/Gson;
+  #145 = Fieldref           #2.#144       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.GSON:Lcom/google/gson/Gson;
+  #146 = Utf8               (Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+  #147 = NameAndType        #140:#146     // getContentObject:(Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+  #148 = Methodref          #2.#147       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.getContentObject:(Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+  #149 = Utf8               clazz
+  #150 = Utf8               Ljava/lang/Class<TT;>;
+  #151 = Utf8               Ljava/lang/Class;
+  #152 = Utf8               gson is marked non-null but is null
+  #153 = String             #152          // gson is marked non-null but is null
+  #154 = Utf8               lambda$getContentObject$5
+  #155 = Utf8               (Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+  #156 = NameAndType        #154:#155     // lambda$getContentObject$5:(Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+  #157 = Methodref          #2.#156       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentObject$5:(Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+  #158 = MethodHandle       #7:#157       // invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentObject$5:(Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+  #159 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/util/function/Supplier;
+  #160 = NameAndType        #90:#159      // get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/util/function/Supplier;
+  #161 = InvokeDynamic      #5:#160       // #5:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/util/function/Supplier;
+  #162 = Utf8               gson
+  #163 = Utf8               getParentPath
+  #164 = Utf8               java/lang/Exception
+  #165 = Class              #164          // java/lang/Exception
+  #166 = Utf8               fr/paladium/palaconfiguration/server/ServerProxy
+  #167 = Class              #166          // fr/paladium/palaconfiguration/server/ServerProxy
+  #168 = Utf8               getInstance
+  #169 = Utf8               ()Lfr/paladium/palaconfiguration/server/ServerProxy;
+  #170 = NameAndType        #168:#169     // getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+  #171 = Methodref          #167.#170     // fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+  #172 = Utf8               getFileApi
+  #173 = Utf8               ()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+  #174 = NameAndType        #172:#173     // getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+  #175 = Methodref          #167.#174     // fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+  #176 = Utf8               getConfig
+  #177 = Utf8               ()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+  #178 = NameAndType        #176:#177     // getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+  #179 = Methodref          #167.#178     // fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+  #180 = Utf8               fr/paladium/palaconfiguration/server/config/LocalConfiguration
+  #181 = Class              #180          // fr/paladium/palaconfiguration/server/config/LocalConfiguration
+  #182 = Utf8               getEnvironment
+  #183 = Utf8               ()Lfr/paladium/palaconfiguration/server/dto/Environment;
+  #184 = NameAndType        #182:#183     // getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+  #185 = Methodref          #181.#184     // fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+  #186 = Utf8               access$001
+  #187 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #188 = NameAndType        #186:#187     // access$001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #189 = Methodref          #2.#188       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #190 = Utf8               fr/paladium/palaconfiguration/server/api/IFileAPI
+  #191 = Class              #190          // fr/paladium/palaconfiguration/server/api/IFileAPI
+  #192 = Utf8               downloadFile
+  #193 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+  #194 = NameAndType        #192:#193     // downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+  #195 = InterfaceMethodref #191.#194     // fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+  #196 = Utf8               retrofit2/Call
+  #197 = Class              #196          // retrofit2/Call
+  #198 = Utf8               execute
+  #199 = Utf8               ()Lretrofit2/Response;
+  #200 = NameAndType        #198:#199     // execute:()Lretrofit2/Response;
+  #201 = InterfaceMethodref #197.#200     // retrofit2/Call.execute:()Lretrofit2/Response;
+  #202 = Utf8               retrofit2/Response
+  #203 = Class              #202          // retrofit2/Response
+  #204 = Utf8               body
+  #205 = NameAndType        #204:#81      // body:()Ljava/lang/Object;
+  #206 = Methodref          #203.#205     // retrofit2/Response.body:()Ljava/lang/Object;
+  #207 = Utf8               okhttp3/ResponseBody
+  #208 = Class              #207          // okhttp3/ResponseBody
+  #209 = Utf8               string
+  #210 = NameAndType        #209:#54      // string:()Ljava/lang/String;
+  #211 = Methodref          #208.#210     // okhttp3/ResponseBody.string:()Ljava/lang/String;
+  #212 = Utf8               com/google/gson/Gson
+  #213 = Class              #212          // com/google/gson/Gson
+  #214 = Utf8               fromJson
+  #215 = Utf8               (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+  #216 = NameAndType        #214:#215     // fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+  #217 = Methodref          #213.#216     // com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+  #218 = Utf8               fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+  #219 = Class              #218          // fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+  #220 = Utf8               java/lang/StringBuilder
+  #221 = Class              #220          // java/lang/StringBuilder
+  #222 = Utf8               ()V
+  #223 = NameAndType        #19:#222      // "<init>":()V
+  #224 = Methodref          #221.#223     // java/lang/StringBuilder."<init>":()V
+  #225 = Utf8               Unable to get content file:
+  #226 = String             #225          // Unable to get content file:
+  #227 = Utf8               append
+  #228 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #229 = NameAndType        #227:#228     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #230 = Methodref          #221.#229     // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #231 = Utf8               access$101
+  #232 = NameAndType        #231:#187     // access$101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #233 = Methodref          #2.#232       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #234 = Utf8               toString
+  #235 = NameAndType        #234:#54      // toString:()Ljava/lang/String;
+  #236 = Methodref          #221.#235     // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #237 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+  #238 = NameAndType        #19:#237      // "<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+  #239 = Methodref          #219.#238     // fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+  #240 = Utf8               e
+  #241 = Utf8               Ljava/lang/Exception;
+  #242 = Utf8               access$201
+  #243 = NameAndType        #242:#187     // access$201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #244 = Methodref          #2.#243       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #245 = Utf8               access$301
+  #246 = NameAndType        #245:#187     // access$301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #247 = Methodref          #2.#246       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #248 = Utf8               access$401
+  #249 = NameAndType        #248:#187     // access$401:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #250 = Methodref          #2.#249       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$401:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #251 = Utf8               byteStream
+  #252 = NameAndType        #251:#127     // byteStream:()Ljava/io/InputStream;
+  #253 = Methodref          #208.#252     // okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+  #254 = Utf8               access$501
+  #255 = NameAndType        #254:#187     // access$501:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #256 = Methodref          #2.#255       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$501:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #257 = Utf8               access$601
+  #258 = NameAndType        #257:#187     // access$601:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #259 = Methodref          #2.#258       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$601:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #260 = Utf8               bytes
+  #261 = NameAndType        #260:#117     // bytes:()[B
+  #262 = Methodref          #208.#261     // okhttp3/ResponseBody.bytes:()[B
+  #263 = Utf8               access$701
+  #264 = NameAndType        #263:#187     // access$701:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #265 = Methodref          #2.#264       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$701:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #266 = Utf8               java/lang/Throwable
+  #267 = Class              #266          // java/lang/Throwable
+  #268 = Utf8               fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile
+  #269 = Class              #268          // fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile
+  #270 = Utf8               create
+  #271 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #272 = NameAndType        #270:#271     // create:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #273 = Methodref          #269.#272     // fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.create:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #274 = Utf8               access$801
+  #275 = NameAndType        #274:#187     // access$801:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #276 = Methodref          #2.#275       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$801:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #277 = Utf8               Unable to download file:
+  #278 = String             #277          // Unable to download file:
+  #279 = Utf8               access$901
+  #280 = NameAndType        #279:#187     // access$901:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #281 = Methodref          #2.#280       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$901:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #282 = Utf8                (inputStream is null)
+  #283 = String             #282          //  (inputStream is null)
+  #284 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+  #285 = NameAndType        #19:#284      // "<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+  #286 = Methodref          #219.#285     // fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+  #287 = Utf8               java/io/InputStream
+  #288 = Class              #287          // java/io/InputStream
+  #289 = Utf8               java/io/FileOutputStream
+  #290 = Class              #289          // java/io/FileOutputStream
+  #291 = Utf8               getFile
+  #292 = NameAndType        #291:#88      // getFile:()Ljava/io/File;
+  #293 = Methodref          #269.#292     // fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.getFile:()Ljava/io/File;
+  #294 = Utf8               (Ljava/io/File;)V
+  #295 = NameAndType        #19:#294      // "<init>":(Ljava/io/File;)V
+  #296 = Methodref          #290.#295     // java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+  #297 = Utf8               [B
+  #298 = Class              #297          // "[B"
+  #299 = Utf8               java/io/OutputStream
+  #300 = Class              #299          // java/io/OutputStream
+  #301 = Utf8               read
+  #302 = Utf8               ([B)I
+  #303 = NameAndType        #301:#302     // read:([B)I
+  #304 = Methodref          #288.#303     // java/io/InputStream.read:([B)I
+  #305 = Utf8               write
+  #306 = Utf8               ([BII)V
+  #307 = NameAndType        #305:#306     // write:([BII)V
+  #308 = Methodref          #300.#307     // java/io/OutputStream.write:([BII)V
+  #309 = Utf8               close
+  #310 = NameAndType        #309:#222     // close:()V
+  #311 = Methodref          #300.#310     // java/io/OutputStream.close:()V
+  #312 = Utf8               addSuppressed
+  #313 = Utf8               (Ljava/lang/Throwable;)V
+  #314 = NameAndType        #312:#313     // addSuppressed:(Ljava/lang/Throwable;)V
+  #315 = Methodref          #267.#314     // java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+  #316 = Utf8               access$1001
+  #317 = NameAndType        #316:#187     // access$1001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #318 = Methodref          #2.#317       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$1001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #319 = Utf8               bytesRead
+  #320 = Utf8               outputStream
+  #321 = Utf8               Ljava/io/OutputStream;
+  #322 = Utf8               downloadedRemoteFile
+  #323 = Utf8               Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  #324 = Utf8               inputStream
+  #325 = Utf8               Ljava/io/InputStream;
+  #326 = Utf8               buffer
+  #327 = Utf8               access$1101
+  #328 = NameAndType        #327:#187     // access$1101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #329 = Methodref          #2.#328       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$1101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #330 = Utf8               access$1201
+  #331 = NameAndType        #330:#187     // access$1201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #332 = Methodref          #2.#331       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$1201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #333 = Utf8               createNewFile
+  #334 = NameAndType        #333:#36      // createNewFile:()Z
+  #335 = Methodref          #46.#334      // java/io/File.createNewFile:()Z
+  #336 = Utf8               access$1301
+  #337 = NameAndType        #336:#187     // access$1301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #338 = Methodref          #2.#337       // fr/paladium/palaconfiguration/server/dto/file/RemoteFile.access$1301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+  #339 = Utf8               targetFile
+  #340 = Utf8               getPath
+  #341 = NameAndType        #340:#54      // getPath:()Ljava/lang/String;
+  #342 = Methodref          #4.#341       // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+  #343 = Utf8               x0
+  #344 = Utf8               <clinit>
+  #345 = Utf8               com/google/gson/GsonBuilder
+  #346 = Class              #345          // com/google/gson/GsonBuilder
+  #347 = Methodref          #346.#223     // com/google/gson/GsonBuilder."<init>":()V
+  #348 = Utf8               ()Lcom/google/gson/Gson;
+  #349 = NameAndType        #270:#348     // create:()Lcom/google/gson/Gson;
+  #350 = Methodref          #346.#349     // com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+  #351 = Utf8               assets/paladium/
+  #352 = String             #351          // assets/paladium/
+  #353 = Methodref          #46.#71       // java/io/File."<init>":(Ljava/lang/String;)V
+  #354 = Utf8               java/util/concurrent/ThreadPoolExecutor
+  #355 = Class              #354          // java/util/concurrent/ThreadPoolExecutor
+  #356 = Long               30l
+  #358 = Utf8               java/util/concurrent/TimeUnit
+  #359 = Class              #358          // java/util/concurrent/TimeUnit
+  #360 = Utf8               SECONDS
+  #361 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #362 = NameAndType        #360:#361     // SECONDS:Ljava/util/concurrent/TimeUnit;
+  #363 = Fieldref           #359.#362     // java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+  #364 = Utf8               java/util/concurrent/SynchronousQueue
+  #365 = Class              #364          // java/util/concurrent/SynchronousQueue
+  #366 = Methodref          #365.#223     // java/util/concurrent/SynchronousQueue."<init>":()V
+  #367 = Utf8               (IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+  #368 = NameAndType        #19:#367      // "<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+  #369 = Methodref          #355.#368     // java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+  #370 = Utf8               Code
+  #371 = Utf8               LocalVariableTable
+  #372 = Utf8               LineNumberTable
+  #373 = Utf8               StackMapTable
+  #374 = Utf8               Signature
+  #375 = Utf8               ()Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+  #376 = Utf8               RuntimeInvisibleAnnotations
+  #377 = Utf8               RuntimeInvisibleTypeAnnotations
+  #378 = Utf8               (I)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+  #379 = Utf8               (Ljava/io/File;)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+  #380 = Utf8               RuntimeInvisibleParameterAnnotations
+  #381 = Utf8               (Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+  #382 = Utf8               ()Ljava/util/concurrent/CompletableFuture<Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;>;
+  #383 = Utf8               (I)Ljava/util/concurrent/CompletableFuture<Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;>;
+  #384 = Utf8               ()Ljava/util/concurrent/CompletableFuture<[B>;
+  #385 = Utf8               ()Ljava/util/concurrent/CompletableFuture<Ljava/io/InputStream;>;
+  #386 = Utf8               ()Ljava/util/concurrent/CompletableFuture<Ljava/lang/String;>;
+  #387 = Utf8               LocalVariableTypeTable
+  #388 = Utf8               <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)Ljava/util/concurrent/CompletableFuture<TT;>;
+  #389 = Utf8               <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture<TT;>;
+  #390 = Utf8               BootstrapMethods
+  #391 = Utf8               SourceFile
+  #392 = Utf8               InnerClasses
+{
+  private static final com.google.gson.Gson GSON;
+    descriptor: Lcom/google/gson/Gson;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.io.File DEFAULT_FILE;
+    descriptor: Ljava/io/File;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.concurrent.ExecutorService EXECUTOR;
+    descriptor: Ljava/util/concurrent/ExecutorService;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final java.lang.String parentPath;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteFile(java.lang.String, java.lang.String, java.lang.String, long, boolean, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/lang/String;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=7, locals=8, args_size=7
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: lload         4
+         6: iload         6
+         8: invokespecial #23                 // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+        11: aload_0
+        12: aload         7
+        14: putfield      #25                 // Field parentPath:Ljava/lang/String;
+        17: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      18     1  path   Ljava/lang/String;
+            0      18     2  name   Ljava/lang/String;
+            0      18     3  sha1   Ljava/lang/String;
+            0      18     4  size   J
+            0      18     6 directory   Z
+            0      18     7 parentPath   Ljava/lang/String;
+      LineNumberTable:
+        line 32: 0
+        line 33: 11
+        line 34: 17
+
+  public boolean hasParent();
+    descriptor: ()Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #25                 // Field parentPath:Ljava/lang/String;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 37: 0
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download();
+    descriptor: ()Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: sipush        4096
+         4: invokevirtual #42                 // Method download:(I)Ljava/util/concurrent/CompletableFuture;
+         7: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 41: 0
+    Signature: #375                         // ()Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(int);
+    descriptor: (I)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=2, args_size=2
+         0: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+         3: invokevirtual #49                 // Method java/io/File.exists:()Z
+         6: ifne          16
+         9: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+        12: invokevirtual #52                 // Method java/io/File.mkdirs:()Z
+        15: pop
+        16: aload_0
+        17: new           #46                 // class java/io/File
+        20: dup
+        21: getstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+        24: aload_0
+        25: invokespecial #56                 // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+        28: invokespecial #59                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        31: iload_1
+        32: invokevirtual #62                 // Method download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+        35: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      36     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      36     1 bufferSize   I
+      LineNumberTable:
+        line 45: 0
+        line 46: 9
+        line 49: 16
+      StackMapTable: number_of_entries = 1
+        frame_type = 16 /* same */
+    Signature: #378                         // (I)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(java.io.File);
+    descriptor: (Ljava/io/File;)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #67                 // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #69                 // String file is marked non-null but is null
+        10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+        16: sipush        4096
+        19: invokevirtual #62                 // Method download:(Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+        22: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      23     1  file   Ljava/io/File;
+      LineNumberTable:
+        line 52: 0
+        line 53: 14
+      StackMapTable: number_of_entries = 1
+        frame_type = 14 /* same */
+    Signature: #379                         // (Ljava/io/File;)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+      2: #39(): METHOD_FORMAL_PARAMETER, param_index=0
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #39()
+
+  public java.util.concurrent.CompletableFuture<java.io.File> download(java.io.File, int);
+    descriptor: (Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #67                 // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #69                 // String file is marked non-null but is null
+        10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+        16: iload_2
+        17: invokedynamic #93,  0             // InvokeDynamic #0:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/io/File;I)Ljava/util/function/Supplier;
+        22: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+        25: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        28: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      29     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      29     1  file   Ljava/io/File;
+            0      29     2 bufferSize   I
+      LineNumberTable:
+        line 56: 0
+        line 57: 14
+      StackMapTable: number_of_entries = 1
+        frame_type = 14 /* same */
+    Signature: #381                         // (Ljava/io/File;I)Ljava/util/concurrent/CompletableFuture<Ljava/io/File;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+      2: #39(): METHOD_FORMAL_PARAMETER, param_index=0
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #39()
+      1:
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile> downloadTemp();
+    descriptor: ()Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: sipush        4096
+         4: invokevirtual #104                // Method downloadTemp:(I)Ljava/util/concurrent/CompletableFuture;
+         7: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 85: 0
+    Signature: #382                         // ()Ljava/util/concurrent/CompletableFuture<Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile> downloadTemp(int);
+    descriptor: (I)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: invokedynamic #114,  0            // InvokeDynamic #1:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;I)Ljava/util/function/Supplier;
+         7: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+        10: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        13: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      14     1 bufferSize   I
+      LineNumberTable:
+        line 89: 0
+    Signature: #383                         // (I)Ljava/util/concurrent/CompletableFuture<Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<byte[]> getContent();
+    descriptor: ()Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #124,  0            // InvokeDynamic #2:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+         6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+         9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        12: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 113: 0
+    Signature: #384                         // ()Ljava/util/concurrent/CompletableFuture<[B>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0), ARRAY]
+      2: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<java.io.InputStream> getContentStream();
+    descriptor: ()Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #132,  0            // InvokeDynamic #3:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+         6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+         9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        12: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 123: 0
+    Signature: #385                         // ()Ljava/util/concurrent/CompletableFuture<Ljava/io/InputStream;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public java.util.concurrent.CompletableFuture<java.lang.String> getContentString();
+    descriptor: ()Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #139,  0            // InvokeDynamic #4:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/util/function/Supplier;
+         6: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+         9: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        12: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 133: 0
+    Signature: #386                         // ()Ljava/util/concurrent/CompletableFuture<Ljava/lang/String;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN, location=[TYPE_ARGUMENT(0)]
+      1: #39(): METHOD_RETURN
+
+  public <T extends java.lang.Object> java.util.concurrent.CompletableFuture<T> getContentObject(java.lang.Class<T>);
+    descriptor: (Ljava/lang/Class;)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #67                 // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #143                // String clazz is marked non-null but is null
+        10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+        16: getstatic     #145                // Field GSON:Lcom/google/gson/Gson;
+        19: invokevirtual #148                // Method getContentObject:(Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+        22: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      23     1 clazz   Ljava/lang/Class;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      23     1 clazz   Ljava/lang/Class<TT;>;
+      LineNumberTable:
+        line 142: 0
+        line 143: 14
+      StackMapTable: number_of_entries = 1
+        frame_type = 14 /* same */
+    Signature: #388                         // <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)Ljava/util/concurrent/CompletableFuture<TT;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN
+      1: #39(): METHOD_FORMAL_PARAMETER, param_index=0
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #39()
+
+  public <T extends java.lang.Object> java.util.concurrent.CompletableFuture<T> getContentObject(java.lang.Class<T>, com.google.gson.Gson);
+    descriptor: (Ljava/lang/Class;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #67                 // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #143                // String clazz is marked non-null but is null
+        10: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_2
+        15: ifnonnull     28
+        18: new           #67                 // class java/lang/NullPointerException
+        21: dup
+        22: ldc           #153                // String gson is marked non-null but is null
+        24: invokespecial #72                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        27: athrow
+        28: aload_0
+        29: aload_2
+        30: aload_1
+        31: invokedynamic #161,  0            // InvokeDynamic #5:get:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/util/function/Supplier;
+        36: getstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+        39: invokestatic  #101                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        42: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      43     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      43     1 clazz   Ljava/lang/Class;
+            0      43     2  gson   Lcom/google/gson/Gson;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      43     1 clazz   Ljava/lang/Class<TT;>;
+      LineNumberTable:
+        line 146: 0
+        line 147: 28
+      StackMapTable: number_of_entries = 2
+        frame_type = 14 /* same */
+        frame_type = 13 /* same */
+    Signature: #389                         // <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;Lcom/google/gson/Gson;)Ljava/util/concurrent/CompletableFuture<TT;>;
+    RuntimeInvisibleAnnotations:
+      0: #39()
+    RuntimeInvisibleTypeAnnotations:
+      0: #39(): METHOD_RETURN
+      1: #39(): METHOD_FORMAL_PARAMETER, param_index=0
+      2: #39(): METHOD_FORMAL_PARAMETER, param_index=1
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #39()
+      1:
+        0: #39()
+
+  public java.lang.String getParentPath();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #25                 // Field parentPath:Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 29: 0
+
+  private java.lang.Object lambda$getContentObject$5(com.google.gson.Gson, java.lang.Class);
+    descriptor: (Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=4, args_size=3
+         0: aload_1
+         1: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         4: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+         7: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+        10: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        13: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        16: aload_0
+        17: invokestatic  #189                // Method access$001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        20: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        25: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        30: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        33: checkcast     #208                // class okhttp3/ResponseBody
+        36: invokevirtual #211                // Method okhttp3/ResponseBody.string:()Ljava/lang/String;
+        39: aload_2
+        40: invokevirtual #217                // Method com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+        43: areturn
+        44: astore_3
+        45: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        48: dup
+        49: aload_0
+        50: new           #221                // class java/lang/StringBuilder
+        53: dup
+        54: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        57: ldc           #226                // String Unable to get content file:
+        59: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        62: aload_0
+        63: invokestatic  #233                // Method access$101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        66: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        69: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        72: aload_3
+        73: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+        76: athrow
+      Exception table:
+         from    to  target type
+             0    43    44   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           45      32     3     e   Ljava/lang/Exception;
+            0      77     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0      77     1  gson   Lcom/google/gson/Gson;
+            0      77     2 clazz   Ljava/lang/Class;
+      LineNumberTable:
+        line 149: 0
+        line 150: 44
+        line 151: 45
+      StackMapTable: number_of_entries = 1
+        frame_type = 108 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  private java.lang.String lambda$getContentString$4();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=2, args_size=1
+         0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+         6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        15: aload_0
+        16: invokestatic  #244                // Method access$201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        32: checkcast     #208                // class okhttp3/ResponseBody
+        35: invokevirtual #211                // Method okhttp3/ResponseBody.string:()Ljava/lang/String;
+        38: areturn
+        39: astore_1
+        40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        43: dup
+        44: aload_0
+        45: new           #221                // class java/lang/StringBuilder
+        48: dup
+        49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        52: ldc           #226                // String Unable to get content file:
+        54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        57: aload_0
+        58: invokestatic  #247                // Method access$301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        67: aload_1
+        68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+        71: athrow
+      Exception table:
+         from    to  target type
+             0    38    39   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           40      32     1     e   Ljava/lang/Exception;
+            0      72     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 135: 0
+        line 136: 39
+        line 137: 40
+      StackMapTable: number_of_entries = 1
+        frame_type = 103 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  private java.io.InputStream lambda$getContentStream$3();
+    descriptor: ()Ljava/io/InputStream;
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=2, args_size=1
+         0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+         6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        15: aload_0
+        16: invokestatic  #250                // Method access$401:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        32: checkcast     #208                // class okhttp3/ResponseBody
+        35: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+        38: areturn
+        39: astore_1
+        40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        43: dup
+        44: aload_0
+        45: new           #221                // class java/lang/StringBuilder
+        48: dup
+        49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        52: ldc           #226                // String Unable to get content file:
+        54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        57: aload_0
+        58: invokestatic  #256                // Method access$501:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        67: aload_1
+        68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+        71: athrow
+      Exception table:
+         from    to  target type
+             0    38    39   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           40      32     1     e   Ljava/lang/Exception;
+            0      72     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 125: 0
+        line 126: 39
+        line 127: 40
+      StackMapTable: number_of_entries = 1
+        frame_type = 103 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  private byte[] lambda$getContent$2();
+    descriptor: ()[B
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=2, args_size=1
+         0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+         6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        15: aload_0
+        16: invokestatic  #259                // Method access$601:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        32: checkcast     #208                // class okhttp3/ResponseBody
+        35: invokevirtual #262                // Method okhttp3/ResponseBody.bytes:()[B
+        38: areturn
+        39: astore_1
+        40: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        43: dup
+        44: aload_0
+        45: new           #221                // class java/lang/StringBuilder
+        48: dup
+        49: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        52: ldc           #226                // String Unable to get content file:
+        54: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        57: aload_0
+        58: invokestatic  #265                // Method access$701:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        61: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        64: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        67: aload_1
+        68: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+        71: athrow
+      Exception table:
+         from    to  target type
+             0    38    39   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           40      32     1     e   Ljava/lang/Exception;
+            0      72     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 115: 0
+        line 116: 39
+        line 117: 40
+      StackMapTable: number_of_entries = 1
+        frame_type = 103 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  private fr.paladium.palaconfiguration.server.dto.file.download.DownloadedRemoteFile lambda$downloadTemp$1(int);
+    descriptor: (I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=10, args_size=2
+         0: aload_0
+         1: invokestatic  #273                // Method fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.create:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+         4: astore_2
+         5: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         8: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+        11: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+        14: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        17: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        20: aload_0
+        21: invokestatic  #276                // Method access$801:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        24: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        29: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        34: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        37: checkcast     #208                // class okhttp3/ResponseBody
+        40: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+        43: astore_3
+        44: aload_3
+        45: ifnonnull     86
+        48: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        51: dup
+        52: aload_0
+        53: new           #221                // class java/lang/StringBuilder
+        56: dup
+        57: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        60: ldc_w         #278                // String Unable to download file:
+        63: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: aload_0
+        67: invokestatic  #281                // Method access$901:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        70: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        73: ldc_w         #283                // String  (inputStream is null)
+        76: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        79: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        82: invokespecial #286                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+        85: athrow
+        86: iload_1
+        87: newarray       byte
+        89: astore        4
+        91: new           #290                // class java/io/FileOutputStream
+        94: dup
+        95: aload_2
+        96: invokevirtual #293                // Method fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile.getFile:()Ljava/io/File;
+        99: invokespecial #296                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       102: astore        5
+       104: aconst_null
+       105: astore        6
+       107: aload_3
+       108: aload         4
+       110: invokevirtual #304                // Method java/io/InputStream.read:([B)I
+       113: dup
+       114: istore        7
+       116: iconst_m1
+       117: if_icmpeq     133
+       120: aload         5
+       122: aload         4
+       124: iconst_0
+       125: iload         7
+       127: invokevirtual #308                // Method java/io/OutputStream.write:([BII)V
+       130: goto          107
+       133: aload         5
+       135: ifnull        220
+       138: aload         6
+       140: ifnull        163
+       143: aload         5
+       145: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       148: goto          220
+       151: astore        7
+       153: aload         6
+       155: aload         7
+       157: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       160: goto          220
+       163: aload         5
+       165: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       168: goto          220
+       171: astore        7
+       173: aload         7
+       175: astore        6
+       177: aload         7
+       179: athrow
+       180: astore        8
+       182: aload         5
+       184: ifnull        217
+       187: aload         6
+       189: ifnull        212
+       192: aload         5
+       194: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       197: goto          217
+       200: astore        9
+       202: aload         6
+       204: aload         9
+       206: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       209: goto          217
+       212: aload         5
+       214: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       217: aload         8
+       219: athrow
+       220: aload_2
+       221: areturn
+       222: astore_2
+       223: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+       226: dup
+       227: aload_0
+       228: new           #221                // class java/lang/StringBuilder
+       231: dup
+       232: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+       235: ldc_w         #278                // String Unable to download file:
+       238: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       241: aload_0
+       242: invokestatic  #318                // Method access$1001:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+       245: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       248: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       251: aload_2
+       252: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+       255: athrow
+      Exception table:
+         from    to  target type
+           143   148   151   Class java/lang/Throwable
+           107   133   171   Class java/lang/Throwable
+           107   133   180   any
+           192   197   200   Class java/lang/Throwable
+           171   182   180   any
+             0   221   222   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          116      17     7 bytesRead   I
+          104     116     5 outputStream   Ljava/io/OutputStream;
+            5     217     2 downloadedRemoteFile   Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+           44     178     3 inputStream   Ljava/io/InputStream;
+           91     131     4 buffer   [B
+          223      33     2     e   Ljava/lang/Exception;
+            0     256     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0     256     1 bufferSize   I
+      LineNumberTable:
+        line 91: 0
+        line 92: 5
+        line 93: 44
+        line 94: 48
+        line 97: 86
+        line 98: 91
+        line 100: 107
+        line 101: 120
+        line 103: 133
+        line 98: 171
+        line 103: 180
+        line 105: 220
+        line 106: 222
+        line 107: 223
+      StackMapTable: number_of_entries = 12
+        frame_type = 253 /* append */
+          offset_delta = 86
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile, class java/io/InputStream ]
+        frame_type = 254 /* append */
+          offset_delta = 20
+          locals = [ class "[B", class java/io/OutputStream, class java/lang/Throwable ]
+        frame_type = 25 /* same */
+        frame_type = 81 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 11 /* same */
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 72 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 19
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, int, class fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile, class java/io/InputStream, class "[B", class java/io/OutputStream, class java/lang/Throwable, top, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 11 /* same */
+        frame_type = 4 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, int, class fr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile, class java/io/InputStream, class "[B" ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 1
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, int ]
+          stack = [ class java/lang/Exception ]
+
+  private java.io.File lambda$download$0(java.io.File, int);
+    descriptor: (Ljava/io/File;I)Ljava/io/File;
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=11, args_size=3
+         0: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         3: invokevirtual #175                // Method fr/paladium/palaconfiguration/server/ServerProxy.getFileApi:()Lfr/paladium/palaconfiguration/server/api/IFileAPI;
+         6: invokestatic  #171                // Method fr/paladium/palaconfiguration/server/ServerProxy.getInstance:()Lfr/paladium/palaconfiguration/server/ServerProxy;
+         9: invokevirtual #179                // Method fr/paladium/palaconfiguration/server/ServerProxy.getConfig:()Lfr/paladium/palaconfiguration/server/config/LocalConfiguration;
+        12: invokevirtual #185                // Method fr/paladium/palaconfiguration/server/config/LocalConfiguration.getEnvironment:()Lfr/paladium/palaconfiguration/server/dto/Environment;
+        15: aload_0
+        16: invokestatic  #329                // Method access$1101:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        19: invokeinterface #195,  3          // InterfaceMethod fr/paladium/palaconfiguration/server/api/IFileAPI.downloadFile:(Lfr/paladium/palaconfiguration/server/dto/Environment;Ljava/lang/String;)Lretrofit2/Call;
+        24: invokeinterface #201,  1          // InterfaceMethod retrofit2/Call.execute:()Lretrofit2/Response;
+        29: invokevirtual #206                // Method retrofit2/Response.body:()Ljava/lang/Object;
+        32: checkcast     #208                // class okhttp3/ResponseBody
+        35: invokevirtual #253                // Method okhttp3/ResponseBody.byteStream:()Ljava/io/InputStream;
+        38: astore_3
+        39: aload_3
+        40: ifnonnull     81
+        43: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+        46: dup
+        47: aload_0
+        48: new           #221                // class java/lang/StringBuilder
+        51: dup
+        52: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+        55: ldc_w         #278                // String Unable to download file:
+        58: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        61: aload_0
+        62: invokestatic  #332                // Method access$1201:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+        65: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        68: ldc_w         #283                // String  (inputStream is null)
+        71: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        74: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        77: invokespecial #286                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;)V
+        80: athrow
+        81: aload_1
+        82: astore        4
+        84: aload         4
+        86: invokevirtual #49                 // Method java/io/File.exists:()Z
+        89: ifne          98
+        92: aload         4
+        94: invokevirtual #335                // Method java/io/File.createNewFile:()Z
+        97: pop
+        98: iload_2
+        99: newarray       byte
+       101: astore        5
+       103: new           #290                // class java/io/FileOutputStream
+       106: dup
+       107: aload         4
+       109: invokespecial #296                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       112: astore        6
+       114: aconst_null
+       115: astore        7
+       117: aload_3
+       118: aload         5
+       120: invokevirtual #304                // Method java/io/InputStream.read:([B)I
+       123: dup
+       124: istore        8
+       126: iconst_m1
+       127: if_icmpeq     143
+       130: aload         6
+       132: aload         5
+       134: iconst_0
+       135: iload         8
+       137: invokevirtual #308                // Method java/io/OutputStream.write:([BII)V
+       140: goto          117
+       143: aload         6
+       145: ifnull        230
+       148: aload         7
+       150: ifnull        173
+       153: aload         6
+       155: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       158: goto          230
+       161: astore        8
+       163: aload         7
+       165: aload         8
+       167: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       170: goto          230
+       173: aload         6
+       175: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       178: goto          230
+       181: astore        8
+       183: aload         8
+       185: astore        7
+       187: aload         8
+       189: athrow
+       190: astore        9
+       192: aload         6
+       194: ifnull        227
+       197: aload         7
+       199: ifnull        222
+       202: aload         6
+       204: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       207: goto          227
+       210: astore        10
+       212: aload         7
+       214: aload         10
+       216: invokevirtual #315                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       219: goto          227
+       222: aload         6
+       224: invokevirtual #311                // Method java/io/OutputStream.close:()V
+       227: aload         9
+       229: athrow
+       230: aload         4
+       232: areturn
+       233: astore_3
+       234: new           #219                // class fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException
+       237: dup
+       238: aload_0
+       239: new           #221                // class java/lang/StringBuilder
+       242: dup
+       243: invokespecial #224                // Method java/lang/StringBuilder."<init>":()V
+       246: ldc_w         #278                // String Unable to download file:
+       249: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       252: aload_0
+       253: invokestatic  #338                // Method access$1301:(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+       256: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       259: invokevirtual #236                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       262: aload_3
+       263: invokespecial #239                // Method fr/paladium/palaconfiguration/server/dto/file/exception/RemoteFileException."<init>":(Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;Ljava/lang/String;Ljava/lang/Throwable;)V
+       266: athrow
+      Exception table:
+         from    to  target type
+           153   158   161   Class java/lang/Throwable
+           117   143   181   Class java/lang/Throwable
+           117   143   190   any
+           202   207   210   Class java/lang/Throwable
+           181   192   190   any
+             0   232   233   Class java/lang/Exception
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          126      17     8 bytesRead   I
+          114     116     6 outputStream   Ljava/io/OutputStream;
+           39     194     3 inputStream   Ljava/io/InputStream;
+           84     149     4 targetFile   Ljava/io/File;
+          103     130     5 buffer   [B
+          234      33     3     e   Ljava/lang/Exception;
+            0     267     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+            0     267     1  file   Ljava/io/File;
+            0     267     2 bufferSize   I
+      LineNumberTable:
+        line 59: 0
+        line 60: 39
+        line 61: 43
+        line 64: 81
+        line 65: 84
+        line 66: 92
+        line 69: 98
+        line 70: 103
+        line 72: 117
+        line 73: 130
+        line 75: 143
+        line 70: 181
+        line 75: 190
+        line 77: 230
+        line 78: 233
+        line 79: 234
+      StackMapTable: number_of_entries = 13
+        frame_type = 252 /* append */
+          offset_delta = 81
+          locals = [ class java/io/InputStream ]
+        frame_type = 252 /* append */
+          offset_delta = 16
+          locals = [ class java/io/File ]
+        frame_type = 254 /* append */
+          offset_delta = 18
+          locals = [ class "[B", class java/io/OutputStream, class java/lang/Throwable ]
+        frame_type = 25 /* same */
+        frame_type = 81 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 11 /* same */
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 72 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 19
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, class java/io/File, int, class java/io/InputStream, class java/io/File, class "[B", class java/io/OutputStream, class java/lang/Throwable, top, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 11 /* same */
+        frame_type = 4 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, class java/io/File, int, class java/io/InputStream, class java/io/File, class "[B" ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteFile, class java/io/File, int ]
+          stack = [ class java/lang/Exception ]
+
+  static java.lang.String access$001(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$101(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$201(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$301(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$401(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$501(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$601(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$701(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$801(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$901(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$1001(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$1101(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$1201(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static java.lang.String access$1301(fr.paladium.palaconfiguration.server.dto.file.RemoteFile);
+    descriptor: (Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;)Ljava/lang/String;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #342                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getPath:()Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0    x0   Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+      LineNumberTable:
+        line 23: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=9, locals=0, args_size=0
+         0: new           #346                // class com/google/gson/GsonBuilder
+         3: dup
+         4: invokespecial #347                // Method com/google/gson/GsonBuilder."<init>":()V
+         7: invokevirtual #350                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+        10: putstatic     #145                // Field GSON:Lcom/google/gson/Gson;
+        13: new           #46                 // class java/io/File
+        16: dup
+        17: ldc_w         #352                // String assets/paladium/
+        20: invokespecial #353                // Method java/io/File."<init>":(Ljava/lang/String;)V
+        23: putstatic     #44                 // Field DEFAULT_FILE:Ljava/io/File;
+        26: new           #355                // class java/util/concurrent/ThreadPoolExecutor
+        29: dup
+        30: iconst_0
+        31: bipush        10
+        33: ldc2_w        #356                // long 30l
+        36: getstatic     #363                // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+        39: new           #365                // class java/util/concurrent/SynchronousQueue
+        42: dup
+        43: invokespecial #366                // Method java/util/concurrent/SynchronousQueue."<init>":()V
+        46: invokespecial #369                // Method java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+        49: putstatic     #95                 // Field EXECUTOR:Ljava/util/concurrent/ExecutorService;
+        52: return
+      LineNumberTable:
+        line 25: 0
+        line 26: 13
+        line 27: 26
+}
+BootstrapMethods:
+  0: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #87 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$download$0:(Ljava/io/File;I)Ljava/io/File;
+      #89 ()Ljava/io/File;
+  1: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #109 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$downloadTemp$1:(I)Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+      #111 ()Lfr/paladium/palaconfiguration/server/dto/file/download/DownloadedRemoteFile;
+  2: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #120 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContent$2:()[B
+      #121 ()[B
+  3: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #130 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentStream$3:()Ljava/io/InputStream;
+      #131 ()Ljava/io/InputStream;
+  4: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #137 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentString$4:()Ljava/lang/String;
+      #138 ()Ljava/lang/String;
+  5: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #82 ()Ljava/lang/Object;
+      #158 invokespecial fr/paladium/palaconfiguration/server/dto/file/RemoteFile.lambda$getContentObject$5:(Lcom/google/gson/Gson;Ljava/lang/Class;)Ljava/lang/Object;
+      #82 ()Ljava/lang/Object;
+SourceFile: "RemoteFile.java"
+InnerClasses:
+     public static final #10= #7 of #9; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+
+========== fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.class ==========
+Classfile /C:/Users/robli/AppData/Local/Temp/PalaFileAPI-Analysis/fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.class
+  Last modified 1 janv. 1980; size 6535 bytes
+  MD5 checksum 0c5771a34849383d3933b68cfe01e7d0
+  Compiled from "RemoteDirectory.java"
+public final class fr.paladium.palaconfiguration.server.dto.file.RemoteDirectory extends fr.paladium.palaconfiguration.server.dto.file.RemoteObject
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+    #2 = Class              #1            // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+    #3 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+    #4 = Class              #3            // fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+    #5 = Utf8               RemoteDirectory.java
+    #6 = Utf8               java/lang/invoke/MethodHandles$Lookup
+    #7 = Class              #6            // java/lang/invoke/MethodHandles$Lookup
+    #8 = Utf8               java/lang/invoke/MethodHandles
+    #9 = Class              #8            // java/lang/invoke/MethodHandles
+   #10 = Utf8               Lookup
+   #11 = Utf8               files
+   #12 = Utf8               Ljava/util/List;
+   #13 = Utf8               Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+   #14 = Utf8               <init>
+   #15 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/util/List;)V
+   #16 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #17 = NameAndType        #14:#16       // "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #18 = Methodref          #4.#17        // fr/paladium/palaconfiguration/server/dto/file/RemoteObject."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+   #19 = NameAndType        #11:#12       // files:Ljava/util/List;
+   #20 = Fieldref           #2.#19        // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.files:Ljava/util/List;
+   #21 = Utf8               this
+   #22 = Utf8               Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+   #23 = Utf8               path
+   #24 = Utf8               Ljava/lang/String;
+   #25 = Utf8               name
+   #26 = Utf8               sha1
+   #27 = Utf8               size
+   #28 = Utf8               J
+   #29 = Utf8               directory
+   #30 = Utf8               Z
+   #31 = Utf8               listFiles
+   #32 = Utf8               ()Ljava/util/List;
+   #33 = Utf8               Llombok/NonNull;
+   #34 = Utf8               (Z)Ljava/util/List;
+   #35 = NameAndType        #31:#34       // listFiles:(Z)Ljava/util/List;
+   #36 = Methodref          #2.#35        // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.listFiles:(Z)Ljava/util/List;
+   #37 = Utf8               java/util/function/Predicate
+   #38 = Class              #37           // java/util/function/Predicate
+   #39 = Utf8               (ZLjava/util/function/Predicate;)Ljava/util/List;
+   #40 = NameAndType        #31:#39       // listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+   #41 = Methodref          #2.#40        // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+   #42 = Utf8               recursive
+   #43 = Utf8               (Z[Ljava/lang/String;)Ljava/util/List;
+   #44 = Utf8               java/lang/invoke/LambdaMetafactory
+   #45 = Class              #44           // java/lang/invoke/LambdaMetafactory
+   #46 = Utf8               metafactory
+   #47 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #48 = NameAndType        #46:#47       // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #49 = Methodref          #45.#48       // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #50 = MethodHandle       #6:#49        // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #51 = Utf8               (Ljava/lang/Object;)Z
+   #52 = MethodType         #51           //  (Ljava/lang/Object;)Z
+   #53 = Utf8               lambda$listFiles$0
+   #54 = Utf8               ([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #55 = NameAndType        #53:#54       // lambda$listFiles$0:([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #56 = Methodref          #2.#55        // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$listFiles$0:([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #57 = MethodHandle       #6:#56        // invokestatic fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$listFiles$0:([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #58 = Utf8               (Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #59 = MethodType         #58           //  (Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+   #60 = Utf8               test
+   #61 = Utf8               ([Ljava/lang/String;)Ljava/util/function/Predicate;
+   #62 = NameAndType        #60:#61       // test:([Ljava/lang/String;)Ljava/util/function/Predicate;
+   #63 = InvokeDynamic      #0:#62        // #0:test:([Ljava/lang/String;)Ljava/util/function/Predicate;
+   #64 = Utf8               extensions
+   #65 = Utf8               [Ljava/lang/String;
+   #66 = Utf8               java/util/List
+   #67 = Class              #66           // java/util/List
+   #68 = Utf8               stream
+   #69 = Utf8               ()Ljava/util/stream/Stream;
+   #70 = NameAndType        #68:#69       // stream:()Ljava/util/stream/Stream;
+   #71 = InterfaceMethodref #67.#70       // java/util/List.stream:()Ljava/util/stream/Stream;
+   #72 = Utf8               java/util/stream/Stream
+   #73 = Class              #72           // java/util/stream/Stream
+   #74 = Utf8               filter
+   #75 = Utf8               (Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+   #76 = NameAndType        #74:#75       // filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+   #77 = InterfaceMethodref #73.#76       // java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+   #78 = Utf8               java/util/stream/Collectors
+   #79 = Class              #78           // java/util/stream/Collectors
+   #80 = Utf8               toList
+   #81 = Utf8               ()Ljava/util/stream/Collector;
+   #82 = NameAndType        #80:#81       // toList:()Ljava/util/stream/Collector;
+   #83 = Methodref          #79.#82       // java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+   #84 = Utf8               collect
+   #85 = Utf8               (Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #86 = NameAndType        #84:#85       // collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #87 = InterfaceMethodref #73.#86       // java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #88 = Utf8               java/util/ArrayList
+   #89 = Class              #88           // java/util/ArrayList
+   #90 = Utf8               (Ljava/util/Collection;)V
+   #91 = NameAndType        #14:#90       // "<init>":(Ljava/util/Collection;)V
+   #92 = Methodref          #89.#91       // java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+   #93 = Utf8               iterator
+   #94 = Utf8               ()Ljava/util/Iterator;
+   #95 = NameAndType        #93:#94       // iterator:()Ljava/util/Iterator;
+   #96 = InterfaceMethodref #67.#95       // java/util/List.iterator:()Ljava/util/Iterator;
+   #97 = Utf8               java/util/Iterator
+   #98 = Class              #97           // java/util/Iterator
+   #99 = Utf8               hasNext
+  #100 = Utf8               ()Z
+  #101 = NameAndType        #99:#100      // hasNext:()Z
+  #102 = InterfaceMethodref #98.#101      // java/util/Iterator.hasNext:()Z
+  #103 = Utf8               next
+  #104 = Utf8               ()Ljava/lang/Object;
+  #105 = NameAndType        #103:#104     // next:()Ljava/lang/Object;
+  #106 = InterfaceMethodref #98.#105      // java/util/Iterator.next:()Ljava/lang/Object;
+  #107 = NameAndType        #60:#51       // test:(Ljava/lang/Object;)Z
+  #108 = InterfaceMethodref #38.#107      // java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+  #109 = Utf8               isDirectory
+  #110 = NameAndType        #109:#100     // isDirectory:()Z
+  #111 = Methodref          #4.#110       // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+  #112 = Utf8               addAll
+  #113 = Utf8               (Ljava/util/Collection;)Z
+  #114 = NameAndType        #112:#113     // addAll:(Ljava/util/Collection;)Z
+  #115 = InterfaceMethodref #67.#114      // java/util/List.addAll:(Ljava/util/Collection;)Z
+  #116 = Utf8               file
+  #117 = Utf8               Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+  #118 = Utf8               Ljava/util/function/Predicate<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #119 = Utf8               Ljava/util/function/Predicate;
+  #120 = Utf8               allFiles
+  #121 = Utf8               getFile
+  #122 = Utf8               (Ljava/lang/String;)Ljava/util/Optional;
+  #123 = Utf8               java/lang/NullPointerException
+  #124 = Class              #123          // java/lang/NullPointerException
+  #125 = Utf8               name is marked non-null but is null
+  #126 = String             #125          // name is marked non-null but is null
+  #127 = Utf8               (Ljava/lang/String;)V
+  #128 = NameAndType        #14:#127      // "<init>":(Ljava/lang/String;)V
+  #129 = Methodref          #124.#128     // java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+  #130 = Utf8               (Ljava/lang/String;Z)Ljava/util/Optional;
+  #131 = NameAndType        #121:#130     // getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+  #132 = Methodref          #2.#131       // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+  #133 = Utf8               fr/paladium/palaconfiguration/server/utils/FilePathUtils
+  #134 = Class              #133          // fr/paladium/palaconfiguration/server/utils/FilePathUtils
+  #135 = Utf8               normalize
+  #136 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #137 = NameAndType        #135:#136     // normalize:(Ljava/lang/String;)Ljava/lang/String;
+  #138 = Methodref          #134.#137     // fr/paladium/palaconfiguration/server/utils/FilePathUtils.normalize:(Ljava/lang/String;)Ljava/lang/String;
+  #139 = Utf8               /
+  #140 = String             #139          // /
+  #141 = Utf8               java/lang/String
+  #142 = Class              #141          // java/lang/String
+  #143 = Utf8               contains
+  #144 = Utf8               (Ljava/lang/CharSequence;)Z
+  #145 = NameAndType        #143:#144     // contains:(Ljava/lang/CharSequence;)Z
+  #146 = Methodref          #142.#145     // java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+  #147 = Utf8               split
+  #148 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #149 = NameAndType        #147:#148     // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #150 = Methodref          #142.#149     // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+  #151 = Utf8               java/util/Optional
+  #152 = Class              #151          // java/util/Optional
+  #153 = Utf8               isPresent
+  #154 = NameAndType        #153:#100     // isPresent:()Z
+  #155 = Methodref          #152.#154     // java/util/Optional.isPresent:()Z
+  #156 = Utf8               get
+  #157 = NameAndType        #156:#104     // get:()Ljava/lang/Object;
+  #158 = Methodref          #152.#157     // java/util/Optional.get:()Ljava/lang/Object;
+  #159 = Utf8               length
+  #160 = Utf8               ()I
+  #161 = NameAndType        #159:#160     // length:()I
+  #162 = Methodref          #142.#161     // java/lang/String.length:()I
+  #163 = Utf8               substring
+  #164 = Utf8               (I)Ljava/lang/String;
+  #165 = NameAndType        #163:#164     // substring:(I)Ljava/lang/String;
+  #166 = Methodref          #142.#165     // java/lang/String.substring:(I)Ljava/lang/String;
+  #167 = Class              #65           // "[Ljava/lang/String;"
+  #168 = Utf8               of
+  #169 = Utf8               (Ljava/lang/Object;)Ljava/util/Optional;
+  #170 = NameAndType        #168:#169     // of:(Ljava/lang/Object;)Ljava/util/Optional;
+  #171 = Methodref          #152.#170     // java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+  #172 = Utf8               lambda$getFile$1
+  #173 = Utf8               (Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+  #174 = NameAndType        #172:#173     // lambda$getFile$1:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+  #175 = Methodref          #2.#174       // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$getFile$1:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+  #176 = MethodHandle       #6:#175       // invokestatic fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$getFile$1:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+  #177 = Utf8               (Ljava/lang/String;)Ljava/util/function/Predicate;
+  #178 = NameAndType        #60:#177      // test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+  #179 = InvokeDynamic      #1:#178       // #1:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+  #180 = Utf8               findFirst
+  #181 = Utf8               ()Ljava/util/Optional;
+  #182 = NameAndType        #180:#181     // findFirst:()Ljava/util/Optional;
+  #183 = InterfaceMethodref #73.#182      // java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+  #184 = Utf8               getName
+  #185 = Utf8               ()Ljava/lang/String;
+  #186 = NameAndType        #184:#185     // getName:()Ljava/lang/String;
+  #187 = Methodref          #4.#186       // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+  #188 = Utf8               equals
+  #189 = NameAndType        #188:#51      // equals:(Ljava/lang/Object;)Z
+  #190 = Methodref          #142.#189     // java/lang/String.equals:(Ljava/lang/Object;)Z
+  #191 = Utf8               empty
+  #192 = NameAndType        #191:#181     // empty:()Ljava/util/Optional;
+  #193 = Methodref          #152.#192     // java/util/Optional.empty:()Ljava/util/Optional;
+  #194 = Utf8               parts
+  #195 = Utf8               firstPart
+  #196 = Utf8               foundFile
+  #197 = Utf8               Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #198 = Utf8               Ljava/util/Optional;
+  #199 = Utf8               normalizedName
+  #200 = Utf8               endsWith
+  #201 = Utf8               (Ljava/lang/String;)Z
+  #202 = NameAndType        #200:#201     // endsWith:(Ljava/lang/String;)Z
+  #203 = Methodref          #142.#202     // java/lang/String.endsWith:(Ljava/lang/String;)Z
+  #204 = Utf8               extension
+  #205 = Utf8               Signature
+  #206 = Utf8               Code
+  #207 = Utf8               LocalVariableTable
+  #208 = Utf8               LocalVariableTypeTable
+  #209 = Utf8               LineNumberTable
+  #210 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;)V
+  #211 = Utf8               ()Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #212 = Utf8               RuntimeInvisibleAnnotations
+  #213 = Utf8               RuntimeInvisibleTypeAnnotations
+  #214 = Utf8               (Z)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #215 = Utf8               (Z[Ljava/lang/String;)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #216 = Utf8               StackMapTable
+  #217 = Utf8               (ZLjava/util/function/Predicate<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #218 = Utf8               (Ljava/lang/String;)Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #219 = Utf8               RuntimeInvisibleParameterAnnotations
+  #220 = Utf8               (Ljava/lang/String;Z)Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+  #221 = Utf8               BootstrapMethods
+  #222 = Utf8               SourceFile
+  #223 = Utf8               InnerClasses
+{
+  private final java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> files;
+    descriptor: Ljava/util/List;
+    flags: ACC_PRIVATE, ACC_FINAL
+    Signature: #13                          // Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteDirectory(java.lang.String, java.lang.String, java.lang.String, long, boolean, java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject>);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/util/List;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=7, locals=8, args_size=7
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: lload         4
+         6: iload         6
+         8: invokespecial #18                 // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+        11: aload_0
+        12: aload         7
+        14: putfield      #20                 // Field files:Ljava/util/List;
+        17: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0      18     1  path   Ljava/lang/String;
+            0      18     2  name   Ljava/lang/String;
+            0      18     3  sha1   Ljava/lang/String;
+            0      18     4  size   J
+            0      18     6 directory   Z
+            0      18     7 files   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      18     7 files   Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+      LineNumberTable:
+        line 17: 0
+        line 18: 11
+        line 19: 17
+    Signature: #210                         // (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZLjava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;)V
+
+  public java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> listFiles();
+    descriptor: ()Ljava/util/List;
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #36                 // Method listFiles:(Z)Ljava/util/List;
+         5: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+      LineNumberTable:
+        line 22: 0
+    Signature: #211                         // ()Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+
+  public java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> listFiles(boolean);
+    descriptor: (Z)Ljava/util/List;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: aconst_null
+         3: checkcast     #38                 // class java/util/function/Predicate
+         6: invokevirtual #41                 // Method listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+         9: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0      10     1 recursive   Z
+      LineNumberTable:
+        line 26: 0
+    Signature: #214                         // (Z)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+
+  public java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> listFiles(boolean, java.lang.String...);
+    descriptor: (Z[Ljava/lang/String;)Ljava/util/List;
+    flags: ACC_PUBLIC, ACC_VARARGS
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: aload_2
+         3: invokedynamic #63,  0             // InvokeDynamic #0:test:([Ljava/lang/String;)Ljava/util/function/Predicate;
+         8: invokevirtual #41                 // Method listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+        11: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0      12     1 recursive   Z
+            0      12     2 extensions   [Ljava/lang/String;
+      LineNumberTable:
+        line 30: 0
+    Signature: #215                         // (Z[Ljava/lang/String;)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+
+  public java.util.List<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> listFiles(boolean, java.util.function.Predicate<fr.paladium.palaconfiguration.server.dto.file.RemoteObject>);
+    descriptor: (ZLjava/util/function/Predicate;)Ljava/util/List;
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=6, args_size=3
+         0: iload_1
+         1: ifne          40
+         4: aload_2
+         5: ifnonnull     13
+         8: aload_0
+         9: getfield      #20                 // Field files:Ljava/util/List;
+        12: areturn
+        13: aload_0
+        14: getfield      #20                 // Field files:Ljava/util/List;
+        17: invokeinterface #71,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        22: aload_2
+        23: invokeinterface #77,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        28: invokestatic  #83                 // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+        31: invokeinterface #87,  2           // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        36: checkcast     #67                 // class java/util/List
+        39: areturn
+        40: new           #89                 // class java/util/ArrayList
+        43: dup
+        44: aload_0
+        45: iconst_0
+        46: aload_2
+        47: invokevirtual #41                 // Method listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+        50: invokespecial #92                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        53: astore_3
+        54: aload_0
+        55: getfield      #20                 // Field files:Ljava/util/List;
+        58: invokeinterface #96,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        63: astore        4
+        65: aload         4
+        67: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        72: ifeq          133
+        75: aload         4
+        77: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        82: checkcast     #4                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+        85: astore        5
+        87: aload_2
+        88: ifnull        105
+        91: aload_2
+        92: aload         5
+        94: invokeinterface #108,  2          // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+        99: ifne          105
+       102: goto          65
+       105: aload         5
+       107: invokevirtual #111                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+       110: ifeq          130
+       113: aload_3
+       114: aload         5
+       116: checkcast     #2                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+       119: iconst_1
+       120: aload_2
+       121: invokevirtual #41                 // Method listFiles:(ZLjava/util/function/Predicate;)Ljava/util/List;
+       124: invokeinterface #115,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       129: pop
+       130: goto          65
+       133: aload_3
+       134: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           87      43     5  file   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+            0     135     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0     135     1 recursive   Z
+            0     135     2 filter   Ljava/util/function/Predicate;
+           54      81     3 allFiles   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0     135     2 filter   Ljava/util/function/Predicate<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+           54      81     3 allFiles   Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+      LineNumberTable:
+        line 46: 0
+        line 47: 4
+        line 48: 8
+        line 51: 13
+        line 54: 40
+        line 55: 54
+        line 56: 87
+        line 57: 102
+        line 60: 105
+        line 61: 113
+        line 63: 130
+        line 65: 133
+      StackMapTable: number_of_entries = 6
+        frame_type = 13 /* same */
+        frame_type = 26 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 24
+          locals = [ class java/util/List, class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 39
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteObject ]
+        frame_type = 250 /* chop */
+          offset_delta = 24
+        frame_type = 250 /* chop */
+          offset_delta = 2
+    Signature: #217                         // (ZLjava/util/function/Predicate<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;)Ljava/util/List<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+
+  public java.util.Optional<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> getFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #124                // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #126                // String name is marked non-null but is null
+        10: invokespecial #129                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+        16: iconst_0
+        17: invokevirtual #132                // Method getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+        20: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      21     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0      21     1  name   Ljava/lang/String;
+      LineNumberTable:
+        line 68: 0
+        line 69: 14
+      StackMapTable: number_of_entries = 1
+        frame_type = 14 /* same */
+    Signature: #218                         // (Ljava/lang/String;)Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+      1: #33(): METHOD_FORMAL_PARAMETER, param_index=0
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #33()
+
+  public java.util.Optional<fr.paladium.palaconfiguration.server.dto.file.RemoteObject> getFile(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Ljava/util/Optional;
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=8, args_size=3
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #124                // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #126                // String name is marked non-null but is null
+        10: invokespecial #129                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_1
+        15: invokestatic  #138                // Method fr/paladium/palaconfiguration/server/utils/FilePathUtils.normalize:(Ljava/lang/String;)Ljava/lang/String;
+        18: astore_3
+        19: aload_3
+        20: ldc           #140                // String /
+        22: invokevirtual #146                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        25: ifeq          104
+        28: aload_3
+        29: ldc           #140                // String /
+        31: invokevirtual #150                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        34: astore        4
+        36: aload         4
+        38: iconst_0
+        39: aaload
+        40: astore        5
+        42: aload_0
+        43: aload         5
+        45: iconst_1
+        46: invokevirtual #132                // Method getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+        49: astore        6
+        51: aload         6
+        53: invokevirtual #155                // Method java/util/Optional.isPresent:()Z
+        56: ifeq          104
+        59: aload         6
+        61: invokevirtual #158                // Method java/util/Optional.get:()Ljava/lang/Object;
+        64: checkcast     #4                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+        67: astore        7
+        69: aload         7
+        71: invokevirtual #111                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+        74: ifeq          98
+        77: aload         7
+        79: checkcast     #2                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+        82: aload_3
+        83: aload         5
+        85: invokevirtual #162                // Method java/lang/String.length:()I
+        88: iconst_1
+        89: iadd
+        90: invokevirtual #166                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        93: iconst_1
+        94: invokevirtual #132                // Method getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+        97: areturn
+        98: aload         7
+       100: invokestatic  #171                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       103: areturn
+       104: iload_2
+       105: ifne          134
+       108: aload_0
+       109: getfield      #20                 // Field files:Ljava/util/List;
+       112: invokeinterface #71,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       117: aload_3
+       118: invokedynamic #179,  0            // InvokeDynamic #1:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+       123: invokeinterface #77,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       128: invokeinterface #183,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+       133: areturn
+       134: aload_0
+       135: getfield      #20                 // Field files:Ljava/util/List;
+       138: invokeinterface #96,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       143: astore        4
+       145: aload         4
+       147: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       152: ifeq          219
+       155: aload         4
+       157: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       162: checkcast     #4                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+       165: astore        5
+       167: aload         5
+       169: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+       172: aload_3
+       173: invokevirtual #190                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       176: ifeq          185
+       179: aload         5
+       181: invokestatic  #171                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       184: areturn
+       185: aload         5
+       187: invokevirtual #111                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+       190: ifeq          216
+       193: aload         5
+       195: checkcast     #2                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+       198: aload_3
+       199: iconst_1
+       200: invokevirtual #132                // Method getFile:(Ljava/lang/String;Z)Ljava/util/Optional;
+       203: astore        6
+       205: aload         6
+       207: invokevirtual #155                // Method java/util/Optional.isPresent:()Z
+       210: ifeq          216
+       213: aload         6
+       215: areturn
+       216: goto          145
+       219: invokestatic  #193                // Method java/util/Optional.empty:()Ljava/util/Optional;
+       222: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           69      35     7  file   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+           36      68     4 parts   [Ljava/lang/String;
+           42      62     5 firstPart   Ljava/lang/String;
+           51      53     6 foundFile   Ljava/util/Optional;
+          205      11     6 foundFile   Ljava/util/Optional;
+          167      49     5  file   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+            0     223     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+            0     223     1  name   Ljava/lang/String;
+            0     223     2 recursive   Z
+           19     204     3 normalizedName   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           51      53     6 foundFile   Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+          205      11     6 foundFile   Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+      LineNumberTable:
+        line 72: 0
+        line 73: 14
+        line 74: 19
+        line 75: 28
+        line 76: 36
+        line 77: 42
+        line 78: 51
+        line 79: 59
+        line 80: 69
+        line 81: 77
+        line 83: 98
+        line 87: 104
+        line 88: 108
+        line 91: 134
+        line 92: 167
+        line 93: 179
+        line 96: 185
+        line 97: 193
+        line 98: 205
+        line 99: 213
+        line 102: 216
+        line 104: 219
+      StackMapTable: number_of_entries = 8
+        frame_type = 14 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 83
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory, class java/lang/String, int, class java/lang/String, class "[Ljava/lang/String;", class java/lang/String, class java/util/Optional, class fr/paladium/palaconfiguration/server/dto/file/RemoteObject ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 5
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory, class java/lang/String, int, class java/lang/String ]
+          stack = []
+        frame_type = 29 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 10
+          locals = [ class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 39
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteObject ]
+        frame_type = 250 /* chop */
+          offset_delta = 30
+        frame_type = 250 /* chop */
+          offset_delta = 2
+    Signature: #220                         // (Ljava/lang/String;Z)Ljava/util/Optional<Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;>;
+    RuntimeInvisibleAnnotations:
+      0: #33()
+    RuntimeInvisibleTypeAnnotations:
+      0: #33(): METHOD_RETURN
+      1: #33(): METHOD_FORMAL_PARAMETER, param_index=0
+    RuntimeInvisibleParameterAnnotations:
+      0:
+        0: #33()
+      1:
+
+  private static boolean lambda$getFile$1(java.lang.String, fr.paladium.palaconfiguration.server.dto.file.RemoteObject);
+    descriptor: (Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+         4: aload_0
+         5: invokevirtual #190                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         8: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 normalizedName   Ljava/lang/String;
+            0       9     1  file   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 88: 0
+
+  private static boolean lambda$listFiles$0(java.lang.String[], fr.paladium.palaconfiguration.server.dto.file.RemoteObject);
+    descriptor: ([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=6, args_size=2
+         0: aload_0
+         1: ifnull        16
+         4: aload_0
+         5: arraylength
+         6: ifeq          16
+         9: aload_1
+        10: invokevirtual #111                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+        13: ifeq          18
+        16: iconst_1
+        17: ireturn
+        18: aload_0
+        19: astore_2
+        20: aload_2
+        21: arraylength
+        22: istore_3
+        23: iconst_0
+        24: istore        4
+        26: iload         4
+        28: iload_3
+        29: if_icmpge     58
+        32: aload_2
+        33: iload         4
+        35: aaload
+        36: astore        5
+        38: aload_1
+        39: invokevirtual #187                // Method fr/paladium/palaconfiguration/server/dto/file/RemoteObject.getName:()Ljava/lang/String;
+        42: aload         5
+        44: invokevirtual #203                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        47: ifeq          52
+        50: iconst_1
+        51: ireturn
+        52: iinc          4, 1
+        55: goto          26
+        58: iconst_0
+        59: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           38      14     5 extension   Ljava/lang/String;
+            0      60     0 extensions   [Ljava/lang/String;
+            0      60     1  file   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 31: 0
+        line 32: 16
+        line 35: 18
+        line 36: 38
+        line 37: 50
+        line 35: 52
+        line 41: 58
+      StackMapTable: number_of_entries = 5
+        frame_type = 16 /* same */
+        frame_type = 1 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 7
+          locals = [ class "[Ljava/lang/String;", int, int ]
+        frame_type = 25 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 5
+}
+BootstrapMethods:
+  0: #50 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #52 (Ljava/lang/Object;)Z
+      #57 invokestatic fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$listFiles$0:([Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+      #59 (Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+  1: #50 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #52 (Ljava/lang/Object;)Z
+      #176 invokestatic fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory.lambda$getFile$1:(Ljava/lang/String;Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+      #59 (Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;)Z
+SourceFile: "RemoteDirectory.java"
+InnerClasses:
+     public static final #10= #7 of #9; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+
+========== fr/paladium/palaconfiguration/server/dto/file/RemoteObject.class ==========
+Classfile /C:/Users/robli/AppData/Local/Temp/PalaFileAPI-Analysis/fr/paladium/palaconfiguration/server/dto/file/RemoteObject.class
+  Last modified 1 janv. 1980; size 2525 bytes
+  MD5 checksum 9b2e019c68838bb3cde6cdf647345342
+  Compiled from "RemoteObject.java"
+public abstract class fr.paladium.palaconfiguration.server.dto.file.RemoteObject
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+Constant pool:
+   #1 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+   #2 = Class              #1             // fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               RemoteObject.java
+   #6 = Utf8               path
+   #7 = Utf8               Ljava/lang/String;
+   #8 = Utf8               name
+   #9 = Utf8               sha1
+  #10 = Utf8               size
+  #11 = Utf8               J
+  #12 = Utf8               directory
+  #13 = Utf8               Z
+  #14 = Utf8               isFile
+  #15 = Utf8               ()Z
+  #16 = NameAndType        #12:#13        // directory:Z
+  #17 = Fieldref           #2.#16         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.directory:Z
+  #18 = Utf8               this
+  #19 = Utf8               Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+  #20 = Utf8               asFile
+  #21 = Utf8               ()Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+  #22 = Utf8               Llombok/NonNull;
+  #23 = NameAndType        #14:#15        // isFile:()Z
+  #24 = Methodref          #2.#23         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isFile:()Z
+  #25 = Utf8               java/lang/IllegalStateException
+  #26 = Class              #25            // java/lang/IllegalStateException
+  #27 = Utf8               This object is not a file
+  #28 = String             #27            // This object is not a file
+  #29 = Utf8               <init>
+  #30 = Utf8               (Ljava/lang/String;)V
+  #31 = NameAndType        #29:#30        // "<init>":(Ljava/lang/String;)V
+  #32 = Methodref          #26.#31        // java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+  #33 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteFile
+  #34 = Class              #33            // fr/paladium/palaconfiguration/server/dto/file/RemoteFile
+  #35 = Utf8               asDirectory
+  #36 = Utf8               ()Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+  #37 = Utf8               isDirectory
+  #38 = NameAndType        #37:#15        // isDirectory:()Z
+  #39 = Methodref          #2.#38         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.isDirectory:()Z
+  #40 = Utf8               This object is not a directory
+  #41 = String             #40            // This object is not a directory
+  #42 = Utf8               fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+  #43 = Class              #42            // fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+  #44 = Utf8               equals
+  #45 = Utf8               (Ljava/lang/Object;)Z
+  #46 = NameAndType        #10:#11        // size:J
+  #47 = Fieldref           #2.#46         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.size:J
+  #48 = NameAndType        #6:#7          // path:Ljava/lang/String;
+  #49 = Fieldref           #2.#48         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.path:Ljava/lang/String;
+  #50 = Utf8               java/util/Objects
+  #51 = Class              #50            // java/util/Objects
+  #52 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Z
+  #53 = NameAndType        #44:#52        // equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+  #54 = Methodref          #51.#53        // java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+  #55 = NameAndType        #9:#7          // sha1:Ljava/lang/String;
+  #56 = Fieldref           #2.#55         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.sha1:Ljava/lang/String;
+  #57 = Utf8               o
+  #58 = Utf8               Ljava/lang/Object;
+  #59 = Utf8               that
+  #60 = Utf8               hashCode
+  #61 = Utf8               ()I
+  #62 = Utf8               java/lang/Long
+  #63 = Class              #62            // java/lang/Long
+  #64 = Utf8               valueOf
+  #65 = Utf8               (J)Ljava/lang/Long;
+  #66 = NameAndType        #64:#65        // valueOf:(J)Ljava/lang/Long;
+  #67 = Methodref          #63.#66        // java/lang/Long.valueOf:(J)Ljava/lang/Long;
+  #68 = Utf8               java/lang/Boolean
+  #69 = Class              #68            // java/lang/Boolean
+  #70 = Utf8               (Z)Ljava/lang/Boolean;
+  #71 = NameAndType        #64:#70        // valueOf:(Z)Ljava/lang/Boolean;
+  #72 = Methodref          #69.#71        // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+  #73 = Utf8               hash
+  #74 = Utf8               ([Ljava/lang/Object;)I
+  #75 = NameAndType        #73:#74        // hash:([Ljava/lang/Object;)I
+  #76 = Methodref          #51.#75        // java/util/Objects.hash:([Ljava/lang/Object;)I
+  #77 = Utf8               getPath
+  #78 = Utf8               ()Ljava/lang/String;
+  #79 = Utf8               getName
+  #80 = NameAndType        #8:#7          // name:Ljava/lang/String;
+  #81 = Fieldref           #2.#80         // fr/paladium/palaconfiguration/server/dto/file/RemoteObject.name:Ljava/lang/String;
+  #82 = Utf8               getSha1
+  #83 = Utf8               getSize
+  #84 = Utf8               ()J
+  #85 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+  #86 = Utf8               ()V
+  #87 = NameAndType        #29:#86        // "<init>":()V
+  #88 = Methodref          #4.#87         // java/lang/Object."<init>":()V
+  #89 = Utf8               Code
+  #90 = Utf8               LocalVariableTable
+  #91 = Utf8               LineNumberTable
+  #92 = Utf8               StackMapTable
+  #93 = Utf8               RuntimeInvisibleAnnotations
+  #94 = Utf8               RuntimeInvisibleTypeAnnotations
+  #95 = Utf8               SourceFile
+{
+  private final java.lang.String path;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String name;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String sha1;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final long size;
+    descriptor: J
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final boolean directory;
+    descriptor: Z
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  public boolean isFile();
+    descriptor: ()Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #17                 // Field directory:Z
+         4: ifne          11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 20: 0
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteFile asFile();
+    descriptor: ()Lfr/paladium/palaconfiguration/server/dto/file/RemoteFile;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokevirtual #24                 // Method isFile:()Z
+         4: ifne          17
+         7: new           #26                 // class java/lang/IllegalStateException
+        10: dup
+        11: ldc           #28                 // String This object is not a file
+        13: invokespecial #32                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        16: athrow
+        17: aload_0
+        18: checkcast     #34                 // class fr/paladium/palaconfiguration/server/dto/file/RemoteFile
+        21: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 24: 0
+        line 25: 7
+        line 28: 17
+      StackMapTable: number_of_entries = 1
+        frame_type = 17 /* same */
+    RuntimeInvisibleAnnotations:
+      0: #22()
+    RuntimeInvisibleTypeAnnotations:
+      0: #22(): METHOD_RETURN
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteDirectory asDirectory();
+    descriptor: ()Lfr/paladium/palaconfiguration/server/dto/file/RemoteDirectory;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokevirtual #39                 // Method isDirectory:()Z
+         4: ifne          17
+         7: new           #26                 // class java/lang/IllegalStateException
+        10: dup
+        11: ldc           #41                 // String This object is not a directory
+        13: invokespecial #32                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        16: athrow
+        17: aload_0
+        18: checkcast     #43                 // class fr/paladium/palaconfiguration/server/dto/file/RemoteDirectory
+        21: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 32: 0
+        line 33: 7
+        line 36: 17
+      StackMapTable: number_of_entries = 1
+        frame_type = 17 /* same */
+    RuntimeInvisibleAnnotations:
+      0: #22()
+    RuntimeInvisibleTypeAnnotations:
+      0: #22(): METHOD_RETURN
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: if_acmpne     7
+         5: iconst_1
+         6: ireturn
+         7: aload_1
+         8: instanceof    #2                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+        11: ifne          16
+        14: iconst_0
+        15: ireturn
+        16: aload_1
+        17: checkcast     #2                  // class fr/paladium/palaconfiguration/server/dto/file/RemoteObject
+        20: astore_2
+        21: aload_0
+        22: getfield      #47                 // Field size:J
+        25: aload_2
+        26: getfield      #47                 // Field size:J
+        29: lcmp
+        30: ifne          76
+        33: aload_0
+        34: getfield      #17                 // Field directory:Z
+        37: aload_2
+        38: getfield      #17                 // Field directory:Z
+        41: if_icmpne     76
+        44: aload_0
+        45: getfield      #49                 // Field path:Ljava/lang/String;
+        48: aload_2
+        49: getfield      #49                 // Field path:Ljava/lang/String;
+        52: invokestatic  #54                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        55: ifeq          76
+        58: aload_0
+        59: getfield      #56                 // Field sha1:Ljava/lang/String;
+        62: aload_2
+        63: getfield      #56                 // Field sha1:Ljava/lang/String;
+        66: invokestatic  #54                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        69: ifeq          76
+        72: iconst_1
+        73: goto          77
+        76: iconst_0
+        77: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      78     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+            0      78     1     o   Ljava/lang/Object;
+           21      57     2  that   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 41: 0
+        line 42: 5
+        line 45: 7
+        line 46: 14
+        line 49: 16
+        line 50: 21
+      StackMapTable: number_of_entries = 4
+        frame_type = 7 /* same */
+        frame_type = 8 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 59
+          locals = [ class fr/paladium/palaconfiguration/server/dto/file/RemoteObject ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public int hashCode();
+    descriptor: ()I
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=1, args_size=1
+         0: iconst_4
+         1: anewarray     #4                  // class java/lang/Object
+         4: dup
+         5: iconst_0
+         6: aload_0
+         7: getfield      #49                 // Field path:Ljava/lang/String;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: aload_0
+        14: getfield      #56                 // Field sha1:Ljava/lang/String;
+        17: aastore
+        18: dup
+        19: iconst_2
+        20: aload_0
+        21: getfield      #47                 // Field size:J
+        24: invokestatic  #67                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+        27: aastore
+        28: dup
+        29: iconst_3
+        30: aload_0
+        31: getfield      #17                 // Field directory:Z
+        34: invokestatic  #72                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        37: aastore
+        38: invokestatic  #76                 // Method java/util/Objects.hash:([Ljava/lang/Object;)I
+        41: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 55: 0
+
+  public java.lang.String getPath();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #49                 // Field path:Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 13: 0
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #81                 // Field name:Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 14: 0
+
+  public java.lang.String getSha1();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #56                 // Field sha1:Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 15: 0
+
+  public long getSize();
+    descriptor: ()J
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #47                 // Field size:J
+         4: lreturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 16: 0
+
+  public boolean isDirectory();
+    descriptor: ()Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #17                 // Field directory:Z
+         4: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+      LineNumberTable:
+        line 17: 0
+
+  public fr.paladium.palaconfiguration.server.dto.file.RemoteObject(java.lang.String, java.lang.String, java.lang.String, long, boolean);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=7, args_size=6
+         0: aload_0
+         1: invokespecial #88                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #49                 // Field path:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #81                 // Field name:Ljava/lang/String;
+        14: aload_0
+        15: aload_3
+        16: putfield      #56                 // Field sha1:Ljava/lang/String;
+        19: aload_0
+        20: lload         4
+        22: putfield      #47                 // Field size:J
+        25: aload_0
+        26: iload         6
+        28: putfield      #17                 // Field directory:Z
+        31: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      32     0  this   Lfr/paladium/palaconfiguration/server/dto/file/RemoteObject;
+            0      32     1  path   Ljava/lang/String;
+            0      32     2  name   Ljava/lang/String;
+            0      32     3  sha1   Ljava/lang/String;
+            0      32     4  size   J
+            0      32     6 directory   Z
+      LineNumberTable:
+        line 10: 0
+}
+SourceFile: "RemoteObject.java"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip.Dispose()

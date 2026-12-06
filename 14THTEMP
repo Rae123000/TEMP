@@ -1,0 +1,2689 @@
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $archive = "$env:APPDATA\.minecraft\versions\1.7.10TRYPALA\mods\PalaMod-11.0.0.pala"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $temp = "$env:TEMP\PalaMod1100-JobsAnalysis"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $classes = @(
+>> "fr/paladium/palamod/modules/luckyblock/blocks/halloween/BlockDevilXP",
+>> "fr/paladium/palamod/modules/luckyblock/luckyevents/DiviseXP",
+>> "fr/paladium/palamod/modules/luckyblock/luckyevents/FastLearner",
+>> "fr/paladium/palamod/modules/luckyblock/luckyevents/MegaFastLearner",
+>> "fr/paladium/palamod/modules/luckyblock/luckyevents/Seum",
+>> "fr/paladium/palamod/modules/paladium/common/items/armors/ancient/effect/ItemAncientArmorJobsEffectListener",
+>> "fr/paladium/palamod/modules/paladium/common/items/LegendaryStone"
+>> )
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($class in $classes) {
+>>     $entry = $zip.GetEntry("$class.class")
+>>
+>>     if ($null -ne $entry) {
+>>         $output = Join-Path $temp "$class.class"
+>>         $directory = Split-Path $output -Parent
+>>         New-Item -ItemType Directory -Force -Path $directory | Out-Null
+>>         [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $output, $true)
+>>     }
+>> }
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip.Dispose()
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($class in $classes) {
+>>     $name = $class.Replace("/", ".")
+>>     Write-Host "`n========== $name =========="
+>>     & $javap -classpath $temp -p -c $name
+>> }
+
+========== fr.paladium.palamod.modules.luckyblock.blocks.halloween.BlockDevilXP ==========
+Compiled from "BlockDevilXP.java"
+public class fr.paladium.palamod.modules.luckyblock.blocks.halloween.BlockDevilXP extends net.minecraft.block.Block {
+  private net.minecraft.util.IIcon icons_front;
+
+  private net.minecraft.util.IIcon icons_back;
+
+  private net.minecraft.util.IIcon icons_top;
+
+  public fr.paladium.palamod.modules.luckyblock.blocks.halloween.BlockDevilXP();
+    Code:
+       0: aload_0
+       1: getstatic     #21                 // Field net/minecraft/block/material/Material.field_151573_f:Lnet/minecraft/block/material/Material;
+       4: invokespecial #24                 // Method net/minecraft/block/Block."<init>":(Lnet/minecraft/block/material/Material;)V
+       7: aload_0
+       8: getstatic     #30                 // Field fr/paladium/palamod/modules/luckyblock/PLuckyBlock.TAB:Lnet/minecraft/creativetab/CreativeTabs;
+      11: invokevirtual #34                 // Method func_149647_a:(Lnet/minecraft/creativetab/CreativeTabs;)Lnet/minecraft/block/Block;
+      14: pop
+      15: aload_0
+      16: ldc           #36                 // String devilxp
+      18: invokevirtual #40                 // Method func_149663_c:(Ljava/lang/String;)Lnet/minecraft/block/Block;
+      21: pop
+      22: aload_0
+      23: ldc           #41                 // float 0.5f
+      25: invokevirtual #45                 // Method func_149711_c:(F)Lnet/minecraft/block/Block;
+      28: pop
+      29: aload_0
+      30: fconst_1
+      31: invokevirtual #48                 // Method func_149715_a:(F)Lnet/minecraft/block/Block;
+      34: pop
+      35: aload_0
+      36: ldc           #50                 // String palamod:devilxp/pumpkin
+      38: invokevirtual #53                 // Method func_149658_d:(Ljava/lang/String;)Lnet/minecraft/block/Block;
+      41: pop
+      42: return
+
+  public boolean func_149727_a(net.minecraft.world.World, int, int, int, net.minecraft.entity.player.EntityPlayer, int, float, float, float);
+    Code:
+       0: aload_1
+       1: getfield      #63                 // Field net/minecraft/world/World.field_72995_K:Z
+       4: ifne          252
+       7: aload         5
+       9: iload_2
+      10: iload_3
+      11: iload         4
+      13: invokestatic  #69                 // Method fr/paladium/palamod/modules/luckyblock/utils/EventUtils.canInteract:(Lnet/minecraft/entity/player/EntityPlayer;III)Z
+      16: ifeq          252
+      19: aload_1
+      20: iload_2
+      21: iload_3
+      22: iload         4
+      24: getstatic     #75                 // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+      27: invokevirtual #79                 // Method net/minecraft/world/World.func_147449_b:(IIILnet/minecraft/block/Block;)Z
+      30: pop
+      31: new           #81                 // class java/security/SecureRandom
+      34: dup
+      35: invokespecial #83                 // Method java/security/SecureRandom."<init>":()V
+      38: astore        10
+      40: aload         5
+      42: getfield      #89                 // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+      45: getfield      #93                 // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+      48: invokestatic  #99                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.getRandomJob:(Ljava/util/Random;)Ljava/util/Optional;
+      51: astore        11
+      53: aload         11
+      55: invokevirtual #105                // Method java/util/Optional.isPresent:()Z
+      58: ifne          63
+      61: iconst_1
+      62: ireturn
+      63: aload         11
+      65: invokevirtual #109                // Method java/util/Optional.get:()Ljava/lang/Object;
+      68: checkcast     #111                // class fr/paladium/jobs/api/common/job/IJob
+      71: astore        12
+      73: aload         10
+      75: invokevirtual #114                // Method java/security/SecureRandom.nextBoolean:()Z
+      78: ifeq          168
+      81: aload         5
+      83: new           #116                // class net/minecraft/util/ChatComponentText
+      86: dup
+      87: new           #118                // class java/lang/StringBuilder
+      90: dup
+      91: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+      94: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+      97: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     100: ldc           #131                // String [
+     102: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     105: getstatic     #137                // Field net/minecraft/util/EnumChatFormatting.GREEN:Lnet/minecraft/util/EnumChatFormatting;
+     108: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     111: ldc           #139                // String LuckyBlock
+     113: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     116: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+     119: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     122: ldc           #141                // String ]
+     124: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     127: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+     130: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     133: ldc           #143                // String  Tu viens de gagner un level en
+     135: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     138: aload         12
+     140: invokeinterface #147,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getName:()Ljava/lang/String;
+     145: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     148: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     151: invokespecial #153                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     154: invokevirtual #157                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     157: aload         5
+     159: aload         12
+     161: iconst_1
+     162: invokestatic  #161                // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.addLevels:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/jobs/api/common/job/IJob;I)V
+     165: goto          252
+     168: aload         5
+     170: new           #116                // class net/minecraft/util/ChatComponentText
+     173: dup
+     174: new           #118                // class java/lang/StringBuilder
+     177: dup
+     178: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+     181: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+     184: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     187: ldc           #131                // String [
+     189: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     192: getstatic     #137                // Field net/minecraft/util/EnumChatFormatting.GREEN:Lnet/minecraft/util/EnumChatFormatting;
+     195: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     198: ldc           #139                // String LuckyBlock
+     200: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     203: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+     206: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     209: ldc           #141                // String ]
+     211: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     214: getstatic     #125                // Field net/minecraft/util/EnumChatFormatting.GOLD:Lnet/minecraft/util/EnumChatFormatting;
+     217: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     220: ldc           #163                // String  Tu viens de perdre un level en
+     222: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     225: aload         12
+     227: invokeinterface #147,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getName:()Ljava/lang/String;
+     232: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     235: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     238: invokespecial #153                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     241: invokevirtual #157                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     244: aload         5
+     246: aload         12
+     248: iconst_m1
+     249: invokestatic  #161                // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.addLevels:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/jobs/api/common/job/IJob;I)V
+     252: iconst_1
+     253: ireturn
+
+  public void func_149651_a(net.minecraft.client.renderer.texture.IIconRegister);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: new           #118                // class java/lang/StringBuilder
+       5: dup
+       6: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+       9: aload_0
+      10: invokevirtual #187                // Method func_149641_N:()Ljava/lang/String;
+      13: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      16: ldc           #189                // String _top
+      18: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      21: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      24: invokeinterface #195,  2          // InterfaceMethod net/minecraft/client/renderer/texture/IIconRegister.func_94245_a:(Ljava/lang/String;)Lnet/minecraft/util/IIcon;
+      29: putfield      #197                // Field icons_top:Lnet/minecraft/util/IIcon;
+      32: aload_0
+      33: aload_1
+      34: new           #118                // class java/lang/StringBuilder
+      37: dup
+      38: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+      41: aload_0
+      42: invokevirtual #187                // Method func_149641_N:()Ljava/lang/String;
+      45: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      48: ldc           #199                // String _side
+      50: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      53: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      56: invokeinterface #195,  2          // InterfaceMethod net/minecraft/client/renderer/texture/IIconRegister.func_94245_a:(Ljava/lang/String;)Lnet/minecraft/util/IIcon;
+      61: putfield      #202                // Field field_149761_L:Lnet/minecraft/util/IIcon;
+      64: aload_0
+      65: aload_1
+      66: new           #118                // class java/lang/StringBuilder
+      69: dup
+      70: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+      73: aload_0
+      74: invokevirtual #187                // Method func_149641_N:()Ljava/lang/String;
+      77: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      80: ldc           #204                // String _front
+      82: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      85: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      88: invokeinterface #195,  2          // InterfaceMethod net/minecraft/client/renderer/texture/IIconRegister.func_94245_a:(Ljava/lang/String;)Lnet/minecraft/util/IIcon;
+      93: putfield      #206                // Field icons_front:Lnet/minecraft/util/IIcon;
+      96: aload_0
+      97: aload_1
+      98: new           #118                // class java/lang/StringBuilder
+     101: dup
+     102: invokespecial #119                // Method java/lang/StringBuilder."<init>":()V
+     105: aload_0
+     106: invokevirtual #187                // Method func_149641_N:()Ljava/lang/String;
+     109: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     112: ldc           #208                // String _back
+     114: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     117: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     120: invokeinterface #195,  2          // InterfaceMethod net/minecraft/client/renderer/texture/IIconRegister.func_94245_a:(Ljava/lang/String;)Lnet/minecraft/util/IIcon;
+     125: putfield      #210                // Field icons_back:Lnet/minecraft/util/IIcon;
+     128: aload_0
+     129: aload_1
+     130: invokespecial #212                // Method net/minecraft/block/Block.func_149651_a:(Lnet/minecraft/client/renderer/texture/IIconRegister;)V
+     133: return
+
+  public net.minecraft.util.IIcon func_149691_a(int, int);
+    Code:
+       0: iload_1
+       1: iconst_1
+       2: if_icmpne     12
+       5: aload_0
+       6: getfield      #197                // Field icons_top:Lnet/minecraft/util/IIcon;
+       9: goto          51
+      12: iload_1
+      13: ifne          23
+      16: aload_0
+      17: getfield      #197                // Field icons_top:Lnet/minecraft/util/IIcon;
+      20: goto          51
+      23: iload_1
+      24: iconst_2
+      25: if_icmpne     35
+      28: aload_0
+      29: getfield      #206                // Field icons_front:Lnet/minecraft/util/IIcon;
+      32: goto          51
+      35: iload_1
+      36: iconst_3
+      37: if_icmpne     47
+      40: aload_0
+      41: getfield      #210                // Field icons_back:Lnet/minecraft/util/IIcon;
+      44: goto          51
+      47: aload_0
+      48: getfield      #202                // Field field_149761_L:Lnet/minecraft/util/IIcon;
+      51: areturn
+}
+
+========== fr.paladium.palamod.modules.luckyblock.luckyevents.DiviseXP ==========
+Compiled from "DiviseXP.java"
+public class fr.paladium.palamod.modules.luckyblock.luckyevents.DiviseXP extends fr.paladium.palamod.modules.luckyblock.utils.ALuckyEvent {
+  public fr.paladium.palamod.modules.luckyblock.luckyevents.DiviseXP();
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method fr/paladium/palamod/modules/luckyblock/utils/ALuckyEvent."<init>":()V
+       4: return
+
+  public void perform(net.minecraft.entity.player.EntityPlayerMP, int, int, int);
+    Code:
+       0: aload_1
+       1: ldc           #20                 // String ºaL'XP de vos mÚtiers est divisÚ par 2 pendant 15 minutes !
+       3: invokestatic  #26                 // Method fr/paladium/palamod/modules/luckyblock/utils/PlayerUtils.sendMessage:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;)V
+       6: aload_1
+       7: invokestatic  #32                 // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Ljava/util/Optional;
+      10: invokedynamic #51,  0             // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+      15: invokevirtual #57                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      18: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #67                 // String Divise XP
+       2: areturn
+
+  public boolean isBad();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public int getRarity();
+    Code:
+       0: sipush        300
+       3: ireturn
+
+  public java.lang.String getTexture();
+    Code:
+       0: ldc           #74                 // String divise_xp
+       2: areturn
+
+  private static void lambda$perform$0(fr.paladium.jobs.api.common.player.IJobsPlayer);
+    Code:
+       0: aload_0
+       1: ldc           #76                 // String lucky_divise_xp
+       3: getstatic     #82                 // Field fr/paladium/jobs/api/server/modifier/JobModifierOperation.MULTIPLICATIVE:Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;
+       6: ldc2_w        #83                 // double -0.5d
+       9: invokestatic  #90                 // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.create:(Ljava/lang/String;Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;D)Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;
+      12: ldc           #67                 // String Divise XP
+      14: invokevirtual #94                 // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.name:(Ljava/lang/String;)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      17: invokestatic  #100                // Method fr/paladium/palaforgeutils/lib/time/UniversalTimeUtils.now:()J
+      20: ldc2_w        #101                // long 900000l
+      23: ladd
+      24: invokevirtual #108                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.expiration:(J)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      27: checkcast     #86                 // class fr/paladium/jobs/api/server/modifier/FixedJobModifier
+      30: invokeinterface #112,  2          // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.addModifier:(Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;)Ljava/util/concurrent/CompletableFuture;
+      35: pop
+      36: return
+}
+
+========== fr.paladium.palamod.modules.luckyblock.luckyevents.FastLearner ==========
+Compiled from "FastLearner.java"
+public class fr.paladium.palamod.modules.luckyblock.luckyevents.FastLearner extends fr.paladium.palamod.modules.luckyblock.utils.ALuckyEvent {
+  public fr.paladium.palamod.modules.luckyblock.luckyevents.FastLearner();
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method fr/paladium/palamod/modules/luckyblock/utils/ALuckyEvent."<init>":()V
+       4: return
+
+  public void perform(net.minecraft.entity.player.EntityPlayerMP, int, int, int);
+    Code:
+       0: aload_1
+       1: getfield      #24                 // Field net/minecraft/entity/player/EntityPlayerMP.field_70170_p:Lnet/minecraft/world/World;
+       4: getfield      #30                 // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+       7: invokestatic  #36                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.getRandomJob:(Ljava/util/Random;)Ljava/util/Optional;
+      10: aload_1
+      11: invokedynamic #56,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/entity/player/EntityPlayerMP;)Ljava/util/function/Consumer;
+      16: invokevirtual #62                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      19: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #72                 // String Fast Learner
+       2: areturn
+
+  public boolean isBad();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int getRarity();
+    Code:
+       0: sipush        500
+       3: ireturn
+
+  public double getWeight();
+    Code:
+       0: getstatic     #84                 // Field fr/paladium/palamod/modules/luckyblock/PLuckyBlock.LuckyConst:D
+       3: aload_0
+       4: invokevirtual #86                 // Method getRarity:()I
+       7: i2d
+       8: ddiv
+       9: dreturn
+
+  private static void lambda$perform$0(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.jobs.api.common.job.IJob);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_1
+       3: invokestatic  #90                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.addLevels:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/jobs/api/common/job/IJob;I)V
+       6: aload_0
+       7: new           #92                 // class java/lang/StringBuilder
+      10: dup
+      11: invokespecial #93                 // Method java/lang/StringBuilder."<init>":()V
+      14: ldc           #95                 // String ºaWaw ! Tu as gagnÚ un niveau en ºe
+      16: invokevirtual #99                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: aload_1
+      20: invokeinterface #103,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getName:()Ljava/lang/String;
+      25: invokevirtual #99                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      28: invokevirtual #106                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      31: invokestatic  #112                // Method fr/paladium/palamod/modules/luckyblock/utils/PlayerUtils.sendActionBar:(Lnet/minecraft/entity/player/EntityPlayerMP;Ljava/lang/String;)V
+      34: return
+}
+
+========== fr.paladium.palamod.modules.luckyblock.luckyevents.MegaFastLearner ==========
+Compiled from "MegaFastLearner.java"
+public class fr.paladium.palamod.modules.luckyblock.luckyevents.MegaFastLearner extends fr.paladium.palamod.modules.luckyblock.utils.ALuckyEvent {
+  public fr.paladium.palamod.modules.luckyblock.luckyevents.MegaFastLearner();
+    Code:
+       0: aload_0
+       1: invokespecial #9                  // Method fr/paladium/palamod/modules/luckyblock/utils/ALuckyEvent."<init>":()V
+       4: return
+
+  public void perform(net.minecraft.entity.player.EntityPlayerMP, int, int, int);
+    Code:
+       0: invokestatic  #19                 // Method fr/paladium/jobs/api/common/job/JobsRegistry.inst:()Lfr/paladium/jobs/api/common/job/JobsRegistry;
+       3: invokevirtual #23                 // Method fr/paladium/jobs/api/common/job/JobsRegistry.getJobs:()Ljava/util/Collection;
+       6: invokeinterface #29,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      11: astore        5
+      13: aload         5
+      15: invokeinterface #35,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      20: ifeq          45
+      23: aload         5
+      25: invokeinterface #39,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #41                 // class fr/paladium/jobs/api/common/job/IJob
+      33: astore        6
+      35: aload_1
+      36: aload         6
+      38: iconst_1
+      39: invokestatic  #47                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.addLevels:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/jobs/api/common/job/IJob;I)V
+      42: goto          13
+      45: aload_1
+      46: ldc           #49                 // String ºaWaw ! Tu as gagnÚ un niveau dans tous les mÚtiers
+      48: invokestatic  #55                 // Method fr/paladium/palamod/modules/luckyblock/utils/PlayerUtils.sendActionBar:(Lnet/minecraft/entity/player/EntityPlayerMP;Ljava/lang/String;)V
+      51: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #67                 // String Mega Fast Learner
+       2: areturn
+
+  public boolean isBad();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int getRarity();
+    Code:
+       0: sipush        2400
+       3: ireturn
+
+  public double getWeight();
+    Code:
+       0: getstatic     #78                 // Field fr/paladium/palamod/modules/luckyblock/PLuckyBlock.LuckyConst:D
+       3: aload_0
+       4: invokevirtual #80                 // Method getRarity:()I
+       7: i2d
+       8: ddiv
+       9: dreturn
+}
+
+========== fr.paladium.palamod.modules.luckyblock.luckyevents.Seum ==========
+Compiled from "Seum.java"
+public class fr.paladium.palamod.modules.luckyblock.luckyevents.Seum extends fr.paladium.palamod.modules.luckyblock.utils.ALuckyEvent {
+  public fr.paladium.palamod.modules.luckyblock.luckyevents.Seum();
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method fr/paladium/palamod/modules/luckyblock/utils/ALuckyEvent."<init>":()V
+       4: return
+
+  public void perform(net.minecraft.entity.player.EntityPlayerMP, int, int, int);
+    Code:
+       0: aload_1
+       1: getfield      #24                 // Field net/minecraft/entity/player/EntityPlayerMP.field_70170_p:Lnet/minecraft/world/World;
+       4: getfield      #30                 // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+       7: invokestatic  #36                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.getRandomJob:(Ljava/util/Random;)Ljava/util/Optional;
+      10: aload_1
+      11: invokedynamic #56,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/entity/player/EntityPlayerMP;)Ljava/util/function/Consumer;
+      16: invokevirtual #62                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      19: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #72                 // String Le seum...
+       2: areturn
+
+  public boolean isBad();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public int getRarity();
+    Code:
+       0: sipush        10000
+       3: ireturn
+
+  public java.lang.String getTexture();
+    Code:
+       0: ldc           #79                 // String seum
+       2: areturn
+
+  private static void lambda$perform$0(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.jobs.api.common.job.IJob);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_m1
+       3: invokestatic  #83                 // Method fr/paladium/palamod/modules/luckyblock/utils/LuckyJobUtils.addLevels:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/jobs/api/common/job/IJob;I)V
+       6: aload_0
+       7: new           #85                 // class java/lang/StringBuilder
+      10: dup
+      11: invokespecial #86                 // Method java/lang/StringBuilder."<init>":()V
+      14: ldc           #88                 // String ºcHo non :(, vous avez perdu un niveau en ºb
+      16: invokevirtual #92                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: aload_1
+      20: invokeinterface #96,  1           // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getName:()Ljava/lang/String;
+      25: invokevirtual #92                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      28: invokevirtual #99                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      31: invokestatic  #105                // Method fr/paladium/palamod/modules/luckyblock/utils/PlayerUtils.sendActionBar:(Lnet/minecraft/entity/player/EntityPlayerMP;Ljava/lang/String;)V
+      34: return
+}
+
+========== fr.paladium.palamod.modules.paladium.common.items.armors.ancient.effect.ItemAncientArmorJobsEffectListener ==========
+Compiled from "ItemAncientArmorJobsEffectListener.java"
+public class fr.paladium.palamod.modules.paladium.common.items.armors.ancient.effect.ItemAncientArmorJobsEffectListener {
+  public fr.paladium.palamod.modules.paladium.common.items.armors.ancient.effect.ItemAncientArmorJobsEffectListener();
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void onCollectModifiers(fr.paladium.jobs.api.server.event.impl.JobModifierCollectEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #25                 // Method fr/paladium/jobs/api/server/event/impl/JobModifierCollectEvent.getPlayer:()Lnet/minecraft/entity/player/EntityPlayerMP;
+       4: astore_2
+       5: aload_2
+       6: getstatic     #29                 // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+       9: invokestatic  #35                 // Method fr/paladium/palamod/modules/paladium/common/items/armors/ancient/ItemAncientArmor.hasEffect:(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)Z
+      12: ifne          16
+      15: return
+      16: aload_1
+      17: ldc           #39                 // String ancient_armor_jobs
+      19: getstatic     #45                 // Field fr/paladium/jobs/api/server/modifier/JobModifierOperation.MULTIPLICATIVE:Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;
+      22: aload_2
+      23: invokestatic  #49                 // Method fr/paladium/palamod/modules/paladium/common/items/armors/ancient/ItemAncientArmor.isFull:(Lnet/minecraft/entity/player/EntityPlayer;)Z
+      26: ifeq          35
+      29: ldc2_w        #50                 // double 0.5d
+      32: goto          38
+      35: ldc2_w        #54                 // double 0.25d
+      38: invokestatic  #61                 // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.create:(Ljava/lang/String;Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;D)Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;
+      41: ldc           #63                 // String Armure ancienne des mÚtiers
+      43: invokevirtual #67                 // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.name:(Ljava/lang/String;)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      46: invokevirtual #71                 // Method fr/paladium/jobs/api/server/event/impl/JobModifierCollectEvent.modifier:(Lfr/paladium/jobs/api/server/modifier/AJobModifier;)Lfr/paladium/jobs/api/server/event/impl/JobModifierCollectEvent;
+      49: pop
+      50: return
+}
+
+========== fr.paladium.palamod.modules.paladium.common.items.LegendaryStone ==========
+Compiled from "LegendaryStone.java"
+public class fr.paladium.palamod.modules.paladium.common.items.LegendaryStone extends fr.paladium.palamod.common.items.BaseItem implements fr.paladium.common.utils.ITooltipWiki {
+  protected static final int minX;
+
+  protected static final int maxX;
+
+  protected static final int minZ;
+
+  protected static final int maxZ;
+
+  private static final java.lang.String LAST_USE_KEY;
+
+  private static final java.lang.String LAST_USE_KEY_SUFFIX;
+
+  private final fr.paladium.palamod.modules.paladium.common.items.LegendaryStone$Effect effect;
+
+  public static java.util.HashMap<java.lang.String, java.lang.Long> UUID_PROTECT_POWER;
+
+  public fr.paladium.palamod.modules.paladium.common.items.LegendaryStone(fr.paladium.palamod.modules.paladium.common.items.LegendaryStone$Effect);
+    Code:
+       0: aload_0
+       1: new           #45                 // class java/lang/StringBuilder
+       4: dup
+       5: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+       8: ldc           #50                 // String legendaryStone/
+      10: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_1
+      14: invokevirtual #58                 // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getDisplayName:()Ljava/lang/String;
+      17: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      20: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      23: invokespecial #64                 // Method fr/paladium/palamod/common/items/BaseItem."<init>":(Ljava/lang/String;)V
+      26: aload_0
+      27: aload_1
+      28: putfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      31: aload_0
+      32: aload_1
+      33: invokevirtual #58                 // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getDisplayName:()Ljava/lang/String;
+      36: invokevirtual #70                 // Method func_77655_b:(Ljava/lang/String;)Lnet/minecraft/item/Item;
+      39: pop
+      40: aload_0
+      41: iconst_1
+      42: invokevirtual #74                 // Method func_77625_d:(I)Lnet/minecraft/item/Item;
+      45: pop
+      46: return
+
+  public static java.lang.String getLastUseKey(fr.paladium.palamod.modules.paladium.common.items.LegendaryStone$Effect);
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #81                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #83                 // String effect is marked non-null but is null
+      10: invokespecial #84                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: new           #45                 // class java/lang/StringBuilder
+      17: dup
+      18: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+      21: aload_0
+      22: invokevirtual #58                 // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getDisplayName:()Ljava/lang/String;
+      25: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      28: ldc           #36                 // String _LAST_USE
+      30: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      36: areturn
+
+  public static void transferCooldown(net.minecraft.item.ItemStack, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: ifnull        28
+       4: aload_1
+       5: ifnull        28
+       8: aload_0
+       9: invokevirtual #92                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      12: instanceof    #2                  // class fr/paladium/palamod/modules/paladium/common/items/LegendaryStone
+      15: ifeq          28
+      18: aload_1
+      19: invokevirtual #92                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      22: instanceof    #94                 // class fr/paladium/palamod/modules/paladium/common/items/ItemEndiumGauntlet
+      25: ifne          29
+      28: return
+      29: aload_0
+      30: invokevirtual #92                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      33: checkcast     #2                  // class fr/paladium/palamod/modules/paladium/common/items/LegendaryStone
+      36: invokevirtual #98                 // Method getEffect:()Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      39: astore_2
+      40: aload_2
+      41: getstatic     #101                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.RANDOM:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      44: if_acmpne     48
+      47: return
+      48: aload_0
+      49: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+      52: ifeq          67
+      55: aload_0
+      56: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      59: ldc           #33                 // String LAST_USE
+      61: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+      64: goto          68
+      67: lconst_0
+      68: lstore_3
+      69: aload_1
+      70: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+      73: ifne          87
+      76: aload_1
+      77: new           #111                // class net/minecraft/nbt/NBTTagCompound
+      80: dup
+      81: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+      84: invokevirtual #120                // Method net/minecraft/item/ItemStack.func_77982_d:(Lnet/minecraft/nbt/NBTTagCompound;)V
+      87: aload_1
+      88: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      91: astore        5
+      93: aload_2
+      94: invokestatic  #122                // Method getLastUseKey:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)Ljava/lang/String;
+      97: astore        6
+      99: aload         5
+     101: aload         6
+     103: lload_3
+     104: aload         5
+     106: aload         6
+     108: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+     111: invokestatic  #128                // Method java/lang/Math.max:(JJ)J
+     114: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+     117: return
+
+  private long applyPetSkill(net.minecraft.entity.player.EntityPlayer, long);
+    Code:
+       0: aload_1
+       1: invokestatic  #148                // Method fr/paladium/pet/common/network/data/PetPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/pet/common/network/data/PetPlayer;
+       4: astore        4
+       6: getstatic     #154                // Field fr/paladium/pet/server/skill/handler/PassiveSkillEnum.LEGENDARY_EXPERT:Lfr/paladium/pet/server/skill/handler/PassiveSkillEnum;
+       9: aload         4
+      11: invokevirtual #158                // Method fr/paladium/pet/server/skill/handler/PassiveSkillEnum.getResponse:(Lfr/paladium/pet/common/network/data/PetPlayer;)Lfr/paladium/pet/server/skill/handler/PassiveResponse;
+      14: astore        5
+      16: aload         5
+      18: aload         4
+      20: invokevirtual #164                // Method fr/paladium/pet/server/skill/handler/PassiveResponse.getPersonalValue:(Lfr/paladium/pet/common/network/data/PetPlayer;)D
+      23: dstore        6
+      25: aload         5
+      27: dload         6
+      29: invokevirtual #168                // Method fr/paladium/pet/server/skill/handler/PassiveResponse.has:(D)Z
+      32: ifne          37
+      35: lload_2
+      36: lreturn
+      37: ldc2_w        #169                // double 60.0d
+      40: dload         6
+      42: dmul
+      43: d2l
+      44: lstore        8
+      46: lload         8
+      48: lconst_0
+      49: lcmp
+      50: ifgt          55
+      53: lload_2
+      54: lreturn
+      55: lload_2
+      56: getstatic     #176                // Field java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+      59: lload         8
+      61: invokevirtual #180                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      64: lsub
+      65: lreturn
+
+  private long applyClientPetSkill(long);
+    Code:
+       0: invokestatic  #200                // Method fr/paladium/pet/client/PetClientProxy.getInstance:()Lfr/paladium/pet/client/PetClientProxy;
+       3: getstatic     #154                // Field fr/paladium/pet/server/skill/handler/PassiveSkillEnum.LEGENDARY_EXPERT:Lfr/paladium/pet/server/skill/handler/PassiveSkillEnum;
+       6: invokevirtual #204                // Method fr/paladium/pet/client/PetClientProxy.getSkillValue:(Lfr/paladium/pet/server/skill/handler/PassiveSkillEnum;)D
+       9: dstore_3
+      10: dload_3
+      11: dconst_0
+      12: dcmpg
+      13: ifgt          18
+      16: lload_1
+      17: lreturn
+      18: ldc2_w        #169                // double 60.0d
+      21: dload_3
+      22: dmul
+      23: d2l
+      24: lstore        5
+      26: lload         5
+      28: lconst_0
+      29: lcmp
+      30: ifgt          35
+      33: lload_1
+      34: lreturn
+      35: lload_1
+      36: getstatic     #176                // Field java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+      39: lload         5
+      41: invokevirtual #180                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      44: lsub
+      45: lreturn
+
+  public net.minecraft.item.ItemStack func_77659_a(net.minecraft.item.ItemStack, net.minecraft.world.World, net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: aload_2
+       1: getfield      #214                // Field net/minecraft/world/World.field_72995_K:Z
+       4: ifne          15
+       7: aload_3
+       8: aload_1
+       9: invokestatic  #220                // Method fr/paladium/palaforgeutils/lib/bukkit/WorldGuardUtils.isItemEffectBlocked:(Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;)Z
+      12: ifeq          17
+      15: aload_1
+      16: areturn
+      17: ldc2_w        #221                // long 86400000l
+      20: lstore        4
+      22: ldc           #33                 // String LAST_USE
+      24: astore        6
+      26: aload_1
+      27: invokevirtual #92                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      30: instanceof    #94                 // class fr/paladium/palamod/modules/paladium/common/items/ItemEndiumGauntlet
+      33: ifeq          94
+      36: aload_1
+      37: invokestatic  #228                // Method fr/paladium/palamod/modules/smeltery/utils/UpgradeHelper.getUpgradeAmmount:(Lnet/minecraft/item/ItemStack;)[I
+      40: astore        7
+      42: aload         7
+      44: ifnull        63
+      47: aload         7
+      49: arraylength
+      50: bipush        6
+      52: if_icmpne     63
+      55: lload         4
+      57: ldc2_w        #229                // long 2l
+      60: ldiv
+      61: lstore        4
+      63: aload_0
+      64: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      67: invokestatic  #122                // Method getLastUseKey:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)Ljava/lang/String;
+      70: astore        6
+      72: aload_1
+      73: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      76: aload         6
+      78: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      81: ifne          94
+      84: aload_1
+      85: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      88: aload         6
+      90: lconst_0
+      91: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+      94: aload_0
+      95: aload_3
+      96: aload_0
+      97: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     100: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     103: if_acmpeq     116
+     106: aload_0
+     107: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     110: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     113: if_acmpne     122
+     116: ldc2_w        #247                // long 600000l
+     119: goto          125
+     122: ldc2_w        #249                // long 3600000l
+     125: invokespecial #252                // Method applyPetSkill:(Lnet/minecraft/entity/player/EntityPlayer;J)J
+     128: lstore        7
+     130: aload_0
+     131: aload_3
+     132: lload         4
+     134: invokespecial #252                // Method applyPetSkill:(Lnet/minecraft/entity/player/EntityPlayer;J)J
+     137: lstore        4
+     139: aload_0
+     140: aload_3
+     141: invokespecial #256                // Method getTime:(Lnet/minecraft/entity/player/EntityPlayer;)J
+     144: lstore        9
+     146: aload_1
+     147: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+     150: ifeq          177
+     153: aload_1
+     154: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+     157: aload         6
+     159: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+     162: ifeq          177
+     165: aload_1
+     166: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+     169: aload         6
+     171: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+     174: goto          178
+     177: lconst_0
+     178: lstore        11
+     180: lload         9
+     182: lload         7
+     184: ladd
+     185: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     188: lcmp
+     189: ifle          242
+     192: aload_3
+     193: new           #264                // class net/minecraft/util/ChatComponentText
+     196: dup
+     197: new           #45                 // class java/lang/StringBuilder
+     200: dup
+     201: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+     204: ldc_w         #266                // String º8[º6Paladiumº8] º7Tu dois encore attendre
+     207: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     210: lload         9
+     212: lload         7
+     214: ladd
+     215: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     218: lsub
+     219: invokestatic  #272                // Method fr/paladium/palaforgeutils/lib/task/DurationConverter.fromMillisToString:(J)Ljava/lang/String;
+     222: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     225: ldc_w         #274                // String  avant de pouvoir l'utiliser ce type de legendary stone.
+     228: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     231: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     234: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     237: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     240: aload_1
+     241: areturn
+     242: lload         11
+     244: lload         4
+     246: ladd
+     247: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     250: lcmp
+     251: ifle          304
+     254: aload_3
+     255: new           #264                // class net/minecraft/util/ChatComponentText
+     258: dup
+     259: new           #45                 // class java/lang/StringBuilder
+     262: dup
+     263: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+     266: ldc_w         #266                // String º8[º6Paladiumº8] º7Tu dois encore attendre
+     269: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     272: lload         11
+     274: lload         4
+     276: ladd
+     277: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     280: lsub
+     281: invokestatic  #272                // Method fr/paladium/palaforgeutils/lib/task/DurationConverter.fromMillisToString:(J)Ljava/lang/String;
+     284: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     287: ldc_w         #281                // String  avant de pouvoir utiliser cette legendary stone.
+     290: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     293: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     296: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     299: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     302: aload_1
+     303: areturn
+     304: aload_3
+     305: aload_1
+     306: aload_1
+     307: invokevirtual #284                // Method net/minecraft/item/ItemStack.func_77977_a:()Ljava/lang/String;
+     310: invokestatic  #290                // Method fr/paladium/palamod/modules/achievements/types/UseItemAchievement.performCheck:(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;Ljava/lang/String;)V
+     313: aload_3
+     314: invokestatic  #295                // Method fr/paladium/palamod/modules/paladium/common/eep/LegendaryStoneEEP.get:(Lnet/minecraft/entity/Entity;)Lfr/paladium/palamod/modules/paladium/common/eep/LegendaryStoneEEP;
+     317: astore        13
+     319: aload         13
+     321: ifnull        336
+     324: aload         13
+     326: aload_0
+     327: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     330: invokevirtual #298                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.name:()Ljava/lang/String;
+     333: invokevirtual #301                // Method fr/paladium/palamod/modules/paladium/common/eep/LegendaryStoneEEP.increaseUse:(Ljava/lang/String;)V
+     336: aload_0
+     337: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     340: invokevirtual #305                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getId:()I
+     343: tableswitch   { // 0 to 6
+                     0: 384
+                     1: 869
+                     2: 1153
+                     3: 1351
+                     4: 1619
+                     5: 1692
+                     6: 1756
+               default: 1830
+          }
+     384: invokestatic  #309                // Method java/lang/Math.random:()D
+     387: ldc2_w        #310                // double 6.0d
+     390: dmul
+     391: dconst_1
+     392: dadd
+     393: d2i
+     394: istore        14
+     396: iload         14
+     398: tableswitch   { // 1 to 6
+                     1: 436
+                     2: 500
+                     3: 564
+                     4: 628
+                     5: 692
+                     6: 756
+               default: 820
+          }
+     436: new           #88                 // class net/minecraft/item/ItemStack
+     439: dup
+     440: getstatic     #317                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_TELEPORTATION:Lnet/minecraft/item/Item;
+     443: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     446: astore        15
+     448: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     451: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     454: dup
+     455: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     458: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     461: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     464: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     467: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     470: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     473: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     476: aload_3
+     477: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     480: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     483: aload_3
+     484: new           #264                // class net/minecraft/util/ChatComponentText
+     487: dup
+     488: ldc_w         #351                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de TÚlÚportation, mais Ó quoi cela sert-il ?
+     491: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     494: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     497: goto          841
+     500: new           #88                 // class net/minecraft/item/ItemStack
+     503: dup
+     504: getstatic     #354                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_INVISIBILITY:Lnet/minecraft/item/Item;
+     507: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     510: astore        15
+     512: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     515: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     518: dup
+     519: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     522: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     525: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     528: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     531: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     534: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     537: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     540: aload_3
+     541: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     544: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     547: aload_3
+     548: new           #264                // class net/minecraft/util/ChatComponentText
+     551: dup
+     552: ldc_w         #359                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone d'InvisibilitÚ, mais Ó quoi cela sert-il ?
+     555: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     558: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     561: goto          841
+     564: new           #88                 // class net/minecraft/item/ItemStack
+     567: dup
+     568: getstatic     #362                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_FORTUNE:Lnet/minecraft/item/Item;
+     571: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     574: astore        15
+     576: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     579: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     582: dup
+     583: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     586: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     589: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     592: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     595: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     598: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     601: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     604: aload_3
+     605: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     608: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     611: aload_3
+     612: new           #264                // class net/minecraft/util/ChatComponentText
+     615: dup
+     616: ldc_w         #367                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de Richesse, mais Ó quoi cela sert-il ?
+     619: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     622: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     625: goto          841
+     628: new           #88                 // class net/minecraft/item/ItemStack
+     631: dup
+     632: getstatic     #370                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_POWER:Lnet/minecraft/item/Item;
+     635: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     638: astore        15
+     640: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     643: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     646: dup
+     647: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     650: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     653: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     656: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     659: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     662: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     665: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     668: aload_3
+     669: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     672: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     675: aload_3
+     676: new           #264                // class net/minecraft/util/ChatComponentText
+     679: dup
+     680: ldc_w         #375                // String º8[º6Paladiumº8] º7Tu as reu un super item, une LengendaryStone de Puissance, mais Ó quoi cela sert-il ?
+     683: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     686: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     689: goto          841
+     692: new           #88                 // class net/minecraft/item/ItemStack
+     695: dup
+     696: getstatic     #378                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_JOBS:Lnet/minecraft/item/Item;
+     699: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     702: astore        15
+     704: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     707: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     710: dup
+     711: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     714: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     717: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     720: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     723: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     726: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     729: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     732: aload_3
+     733: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     736: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     739: aload_3
+     740: new           #264                // class net/minecraft/util/ChatComponentText
+     743: dup
+     744: ldc_w         #383                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de MÚtier, mais Ó quoi cela sert-il ?
+     747: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     750: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     753: goto          841
+     756: new           #88                 // class net/minecraft/item/ItemStack
+     759: dup
+     760: getstatic     #386                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_CHAOS:Lnet/minecraft/item/Item;
+     763: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     766: astore        15
+     768: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     771: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     774: dup
+     775: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     778: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     781: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     784: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     787: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     790: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     793: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     796: aload_3
+     797: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     800: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     803: aload_3
+     804: new           #264                // class net/minecraft/util/ChatComponentText
+     807: dup
+     808: ldc_w         #388                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de Chaos, mais Ó quoi cela sert-il ?
+     811: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     814: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     817: goto          841
+     820: new           #88                 // class net/minecraft/item/ItemStack
+     823: dup
+     824: getstatic     #393                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+     827: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     830: astore        15
+     832: aload         15
+     834: ldc_w         #395                // String º4ERROR PLZ CONTACT ADMINISTRATOR
+     837: invokevirtual #399                // Method net/minecraft/item/ItemStack.func_151001_c:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+     840: pop
+     841: aload_1
+     842: dup
+     843: getfield      #402                // Field net/minecraft/item/ItemStack.field_77994_a:I
+     846: iconst_1
+     847: isub
+     848: putfield      #402                // Field net/minecraft/item/ItemStack.field_77994_a:I
+     851: aload         15
+     853: ifnull        867
+     856: aload_3
+     857: aload         15
+     859: invokedynamic #419,  0            // InvokeDynamic #0:run:(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;)Ljava/lang/Runnable;
+     864: invokestatic  #425                // Method fr/paladium/palaforgeutils/lib/scheduler/MinecraftThread.execute:(Ljava/lang/Runnable;)V
+     867: aload_1
+     868: areturn
+     869: aload_2
+     870: getfield      #429                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+     873: astore        16
+     875: aload         16
+     877: ldc_w         #430                // int 50000
+     880: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     883: sipush        -25000
+     886: iadd
+     887: i2d
+     888: dstore        17
+     890: aload         16
+     892: ldc_w         #430                // int 50000
+     895: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     898: sipush        -25000
+     901: iadd
+     902: i2d
+     903: dstore        19
+     905: aload_2
+     906: dload         17
+     908: d2i
+     909: dload         19
+     911: d2i
+     912: invokestatic  #440                // Method getIntTopBlock:(Lnet/minecraft/world/World;II)I
+     915: i2d
+     916: dstore        21
+     918: iconst_0
+     919: istore        23
+     921: aload_3
+     922: dload         17
+     924: d2i
+     925: dload         21
+     927: d2i
+     928: dload         19
+     930: d2i
+     931: invokestatic  #446                // Method fr/paladium/palamod/modules/luckyblock/utils/EventUtils.canInteract:(Lnet/minecraft/entity/player/EntityPlayer;III)Z
+     934: ifne          1010
+     937: iload         23
+     939: bipush        10
+     941: if_icmplt     961
+     944: aload_3
+     945: new           #264                // class net/minecraft/util/ChatComponentText
+     948: dup
+     949: ldc_w         #448                // String º8[º6Paladiumº8] º7Une chose Útrange est arrivÚe, la tÚlÚportation n'a pas fonctionnÚ !
+     952: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     955: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     958: goto          1830
+     961: aload         16
+     963: ldc_w         #430                // int 50000
+     966: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     969: sipush        -25000
+     972: iadd
+     973: i2d
+     974: dstore        17
+     976: aload         16
+     978: ldc_w         #430                // int 50000
+     981: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     984: sipush        -25000
+     987: iadd
+     988: i2d
+     989: dstore        19
+     991: aload_2
+     992: dload         17
+     994: d2i
+     995: dload         19
+     997: d2i
+     998: invokestatic  #440                // Method getIntTopBlock:(Lnet/minecraft/world/World;II)I
+    1001: i2d
+    1002: dstore        21
+    1004: iinc          23, 1
+    1007: goto          921
+    1010: goto          1015
+    1013: astore        23
+    1015: aload_3
+    1016: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+    1019: invokestatic  #458                // Method org/bukkit/Bukkit.getPlayer:(Ljava/util/UUID;)Lorg/bukkit/entity/Player;
+    1022: astore        23
+    1024: aload         23
+    1026: ifnull        1082
+    1029: aload         23
+    1031: invokeinterface #463,  1          // InterfaceMethod org/bukkit/entity/Player.isOnline:()Z
+    1036: ifeq          1082
+    1039: aload         23
+    1041: invokeinterface #467,  1          // InterfaceMethod org/bukkit/entity/Player.getWorld:()Lorg/bukkit/World;
+    1046: astore        24
+    1048: new           #469                // class org/bukkit/Location
+    1051: dup
+    1052: aload         24
+    1054: dload         17
+    1056: dload         21
+    1058: ldc2_w        #470                // double 2.0d
+    1061: dadd
+    1062: dload         19
+    1064: invokespecial #474                // Method org/bukkit/Location."<init>":(Lorg/bukkit/World;DDD)V
+    1067: astore        25
+    1069: aload         23
+    1071: aload         25
+    1073: getstatic     #478                // Field org/bukkit/event/player/PlayerTeleportEvent$TeleportCause.PLUGIN:Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;
+    1076: invokeinterface #482,  3          // InterfaceMethod org/bukkit/entity/Player.teleport:(Lorg/bukkit/Location;Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;)Z
+    1081: pop
+    1082: goto          1101
+    1085: astore        23
+    1087: aload_3
+    1088: dload         17
+    1090: dload         21
+    1092: ldc2_w        #470                // double 2.0d
+    1095: dadd
+    1096: dload         19
+    1098: invokevirtual #486                // Method net/minecraft/entity/player/EntityPlayer.func_70634_a:(DDD)V
+    1101: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1104: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1107: dup
+    1108: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1111: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1114: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1117: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1120: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1123: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1126: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1129: aload_3
+    1130: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1133: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1136: aload_3
+    1137: new           #264                // class net/minecraft/util/ChatComponentText
+    1140: dup
+    1141: ldc_w         #488                // String º8[º6Paladiumº8] º7Une chose Útrange est arrivÚe, tu as ÚtÚ tÚlÚportÚ(e) Ó un autre endroit !
+    1144: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1147: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1150: goto          1830
+    1153: aload_3
+    1154: getfield      #491                // Field net/minecraft/entity/player/EntityPlayer.field_70165_t:D
+    1157: dstore        23
+    1159: aload_3
+    1160: getfield      #494                // Field net/minecraft/entity/player/EntityPlayer.field_70163_u:D
+    1163: dstore        25
+    1165: aload_3
+    1166: getfield      #497                // Field net/minecraft/entity/player/EntityPlayer.field_70161_v:D
+    1169: dstore        27
+    1171: ldc2_w        #498                // double 3.0d
+    1174: dstore        29
+    1176: dload         23
+    1178: ldc2_w        #498                // double 3.0d
+    1181: dsub
+    1182: dload         25
+    1184: ldc2_w        #498                // double 3.0d
+    1187: dsub
+    1188: dload         27
+    1190: ldc2_w        #498                // double 3.0d
+    1193: dsub
+    1194: dload         23
+    1196: ldc2_w        #498                // double 3.0d
+    1199: dadd
+    1200: dload         25
+    1202: ldc2_w        #498                // double 3.0d
+    1205: dadd
+    1206: dload         27
+    1208: ldc2_w        #498                // double 3.0d
+    1211: dadd
+    1212: invokestatic  #505                // Method net/minecraft/util/AxisAlignedBB.func_72330_a:(DDDDDD)Lnet/minecraft/util/AxisAlignedBB;
+    1215: astore        31
+    1217: aload_3
+    1218: getfield      #509                // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+    1221: ldc           #246                // class net/minecraft/entity/player/EntityPlayer
+    1223: aload         31
+    1225: invokevirtual #513                // Method net/minecraft/world/World.func_72872_a:(Ljava/lang/Class;Lnet/minecraft/util/AxisAlignedBB;)Ljava/util/List;
+    1228: invokeinterface #519,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+    1233: astore        32
+    1235: aload         32
+    1237: invokeinterface #524,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1242: ifeq          1313
+    1245: aload         32
+    1247: invokeinterface #528,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1252: astore        33
+    1254: aload         33
+    1256: instanceof    #246                // class net/minecraft/entity/player/EntityPlayer
+    1259: ifne          1265
+    1262: goto          1235
+    1265: aload         33
+    1267: checkcast     #246                // class net/minecraft/entity/player/EntityPlayer
+    1270: astore        34
+    1272: aload         34
+    1274: new           #532                // class net/minecraft/potion/PotionEffect
+    1277: dup
+    1278: getstatic     #538                // Field net/minecraft/potion/Potion.field_76441_p:Lnet/minecraft/potion/Potion;
+    1281: invokevirtual #541                // Method net/minecraft/potion/Potion.func_76396_c:()I
+    1284: sipush        2400
+    1287: iconst_1
+    1288: iconst_0
+    1289: invokespecial #544                // Method net/minecraft/potion/PotionEffect."<init>":(IIIZ)V
+    1292: invokevirtual #548                // Method net/minecraft/entity/player/EntityPlayer.func_70690_d:(Lnet/minecraft/potion/PotionEffect;)V
+    1295: aload         34
+    1297: new           #264                // class net/minecraft/util/ChatComponentText
+    1300: dup
+    1301: ldc_w         #550                // String º8[º6Paladiumº8] º7Une potion trange est tombÚ sur toi, tu es maintenant invisible pendant 2 minutes !
+    1304: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1307: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1310: goto          1235
+    1313: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1316: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1319: dup
+    1320: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1323: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1326: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1329: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1332: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1335: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1338: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1341: aload_3
+    1342: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1345: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1348: goto          1830
+    1351: invokestatic  #309                // Method java/lang/Math.random:()D
+    1354: ldc2_w        #551                // double 24.0d
+    1357: dmul
+    1358: ldc2_w        #470                // double 2.0d
+    1361: dadd
+    1362: d2i
+    1363: istore        32
+    1365: invokestatic  #309                // Method java/lang/Math.random:()D
+    1368: ldc2_w        #553                // double 100.0d
+    1371: dmul
+    1372: dconst_1
+    1373: dadd
+    1374: d2i
+    1375: istore        33
+    1377: iload         33
+    1379: bipush        15
+    1381: if_icmpgt     1401
+    1384: new           #88                 // class net/minecraft/item/ItemStack
+    1387: dup
+    1388: getstatic     #560                // Field net/minecraft/init/Blocks.field_150402_ci:Lnet/minecraft/block/Block;
+    1391: iload         32
+    1393: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1396: astore        34
+    1398: goto          1547
+    1401: iload         33
+    1403: bipush        30
+    1405: if_icmpgt     1425
+    1408: new           #88                 // class net/minecraft/item/ItemStack
+    1411: dup
+    1412: getstatic     #566                // Field net/minecraft/init/Blocks.field_150339_S:Lnet/minecraft/block/Block;
+    1415: iload         32
+    1417: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1420: astore        34
+    1422: goto          1547
+    1425: iload         33
+    1427: bipush        45
+    1429: if_icmpgt     1449
+    1432: new           #88                 // class net/minecraft/item/ItemStack
+    1435: dup
+    1436: getstatic     #569                // Field net/minecraft/init/Blocks.field_150340_R:Lnet/minecraft/block/Block;
+    1439: iload         32
+    1441: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1444: astore        34
+    1446: goto          1547
+    1449: iload         33
+    1451: bipush        60
+    1453: if_icmpgt     1473
+    1456: new           #88                 // class net/minecraft/item/ItemStack
+    1459: dup
+    1460: getstatic     #572                // Field net/minecraft/init/Blocks.field_150484_ah:Lnet/minecraft/block/Block;
+    1463: iload         32
+    1465: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1468: astore        34
+    1470: goto          1547
+    1473: iload         33
+    1475: bipush        75
+    1477: if_icmpgt     1497
+    1480: new           #88                 // class net/minecraft/item/ItemStack
+    1483: dup
+    1484: getstatic     #577                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_AMETHYST:Lnet/minecraft/block/Block;
+    1487: iload         32
+    1489: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1492: astore        34
+    1494: goto          1547
+    1497: iload         33
+    1499: bipush        90
+    1501: if_icmpgt     1521
+    1504: new           #88                 // class net/minecraft/item/ItemStack
+    1507: dup
+    1508: getstatic     #580                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_TITANE:Lnet/minecraft/block/Block;
+    1511: iload         32
+    1513: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1516: astore        34
+    1518: goto          1547
+    1521: new           #88                 // class net/minecraft/item/ItemStack
+    1524: dup
+    1525: getstatic     #583                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_PALADIUM:Lnet/minecraft/block/Block;
+    1528: iload         32
+    1530: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1533: astore        34
+    1535: getstatic     #589                // Field fr/paladium/palamod/modules/paladynamique/PPalaDynamique.instance:Lfr/paladium/palamod/modules/paladynamique/PPalaDynamique;
+    1538: ldc_w         #591                // String LEGENDARY_STONE
+    1541: iload         32
+    1543: i2d
+    1544: invokevirtual #595                // Method fr/paladium/palamod/modules/paladynamique/PPalaDynamique.addGenerated:(Ljava/lang/String;D)V
+    1547: aload_3
+    1548: aload         34
+    1550: iconst_0
+    1551: invokevirtual #599                // Method net/minecraft/entity/player/EntityPlayer.func_71019_a:(Lnet/minecraft/item/ItemStack;Z)Lnet/minecraft/entity/item/EntityItem;
+    1554: astore        35
+    1556: aload         35
+    1558: ifnull        1567
+    1561: aload         35
+    1563: iconst_0
+    1564: putfield      #604                // Field net/minecraft/entity/item/EntityItem.field_145804_b:I
+    1567: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1570: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1573: dup
+    1574: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1577: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1580: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1583: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1586: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1589: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1592: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1595: aload_3
+    1596: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1599: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1602: aload_3
+    1603: new           #264                // class net/minecraft/util/ChatComponentText
+    1606: dup
+    1607: ldc_w         #606                // String º8[º6Paladiumº8] º7La fortune est tombÚe sur toi !
+    1610: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1613: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1616: goto          1830
+    1619: getstatic     #608                // Field UUID_PROTECT_POWER:Ljava/util/HashMap;
+    1622: aload_3
+    1623: invokestatic  #613                // Method fr/paladium/palamod/util/FastUUID.toString:(Lnet/minecraft/entity/Entity;)Ljava/lang/String;
+    1626: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+    1629: invokestatic  #619                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+    1632: invokevirtual #625                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1635: pop
+    1636: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1639: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1642: dup
+    1643: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1646: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1649: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1652: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1655: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1658: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1661: aload_0
+    1662: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1665: invokespecial #628                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFFLfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)V
+    1668: aload_3
+    1669: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1672: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1675: aload_3
+    1676: new           #264                // class net/minecraft/util/ChatComponentText
+    1679: dup
+    1680: ldc_w         #630                // String º8[º6Paladiumº8] º7Tu as reþu un grand pouvoir, Tu es immunisÚ de la Sulfuric water pendant 5 Min.
+    1683: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1686: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1689: goto          1830
+    1692: aload_3
+    1693: invokestatic  #635                // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Ljava/util/Optional;
+    1696: invokedynamic #647,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+    1701: invokevirtual #653                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+    1704: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1707: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1710: dup
+    1711: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1714: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1717: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1720: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1723: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1726: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1729: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1732: aload_3
+    1733: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1736: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1739: aload_3
+    1740: new           #264                // class net/minecraft/util/ChatComponentText
+    1743: dup
+    1744: ldc_w         #655                // String º8[º6Paladiumº8] º7Tu gagnes 10 % d'expÚrience de mÚtier en plus pendant 1 heure !
+    1747: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1750: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1753: goto          1830
+    1756: new           #657                // class java/lang/Thread
+    1759: dup
+    1760: aload_2
+    1761: aload_3
+    1762: invokedynamic #665,  0            // InvokeDynamic #2:run:(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Ljava/lang/Runnable;
+    1767: invokespecial #667                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+    1770: astore        36
+    1772: aload         36
+    1774: invokevirtual #670                // Method java/lang/Thread.start:()V
+    1777: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1780: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1783: dup
+    1784: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1787: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1790: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1793: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1796: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1799: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1802: aload_0
+    1803: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1806: invokespecial #628                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFFLfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)V
+    1809: aload_3
+    1810: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1813: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1816: aload_3
+    1817: new           #264                // class net/minecraft/util/ChatComponentText
+    1820: dup
+    1821: ldc_w         #672                // String º8[º6Paladiumº8] º7Tu viens de lancer le chaos autour de toi !
+    1824: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1827: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1830: aload_0
+    1831: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1834: invokevirtual #305                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getId:()I
+    1837: bipush        6
+    1839: if_icmpeq     1853
+    1842: aload_0
+    1843: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1846: invokevirtual #305                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.getId:()I
+    1849: iconst_1
+    1850: if_icmpne     1886
+    1853: aload_3
+    1854: invokevirtual #675                // Method net/minecraft/entity/player/EntityPlayer.getEntityData:()Lnet/minecraft/nbt/NBTTagCompound;
+    1857: new           #45                 // class java/lang/StringBuilder
+    1860: dup
+    1861: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+    1864: ldc_w         #677                // String legendary_
+    1867: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1870: aload_0
+    1871: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1874: invokevirtual #680                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    1877: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1880: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+    1883: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+    1886: aload_1
+    1887: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+    1890: astore        14
+    1892: aload         14
+    1894: aload         6
+    1896: invokevirtual #683                // Method net/minecraft/nbt/NBTTagCompound.func_82580_o:(Ljava/lang/String;)V
+    1899: aload         14
+    1901: aload         6
+    1903: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+    1906: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+    1909: aload_1
+    1910: aload         14
+    1912: invokevirtual #120                // Method net/minecraft/item/ItemStack.func_77982_d:(Lnet/minecraft/nbt/NBTTagCompound;)V
+    1915: aload_1
+    1916: areturn
+    Exception table:
+       from    to  target type
+         918   958  1013   Class java/lang/Exception
+         961  1010  1013   Class java/lang/Exception
+        1015  1082  1085   Class java/lang/Exception
+
+  public boolean func_77636_d(net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+       4: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+       7: if_acmpne     16
+      10: ldc2_w        #247                // long 600000l
+      13: goto          19
+      16: ldc2_w        #249                // long 3600000l
+      19: lstore_2
+      20: ldc2_w        #221                // long 86400000l
+      23: lstore        4
+      25: aload_0
+      26: invokestatic  #731                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      29: getfield      #735                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityClientPlayerMP;
+      32: invokespecial #256                // Method getTime:(Lnet/minecraft/entity/player/EntityPlayer;)J
+      35: lstore        6
+      37: aload_1
+      38: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+      41: ifeq          68
+      44: aload_1
+      45: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      48: ldc           #33                 // String LAST_USE
+      50: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      53: ifeq          68
+      56: aload_1
+      57: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      60: ldc           #33                 // String LAST_USE
+      62: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+      65: goto          69
+      68: lconst_0
+      69: lstore        8
+      71: lload         6
+      73: lload_2
+      74: ladd
+      75: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+      78: lcmp
+      79: ifgt          99
+      82: lload         8
+      84: ldc2_w        #221                // long 86400000l
+      87: ladd
+      88: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+      91: lcmp
+      92: ifgt          99
+      95: iconst_1
+      96: goto          100
+      99: iconst_0
+     100: ireturn
+
+  public void func_77624_a(net.minecraft.item.ItemStack, net.minecraft.entity.player.EntityPlayer, java.util.List, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: iload         4
+       6: invokespecial #739                // Method fr/paladium/palamod/common/items/BaseItem.func_77624_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Ljava/util/List;Z)V
+       9: getstatic     #101                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.RANDOM:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      12: aload_0
+      13: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      16: invokevirtual #743                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.equals:(Ljava/lang/Object;)Z
+      19: ifeq          35
+      22: aload_3
+      23: ldc_w         #745                // String º7Surprise, Que va-t-il y avoir dedans ?
+      26: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      31: pop
+      32: goto          307
+      35: aload_0
+      36: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      39: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      42: if_acmpne     55
+      45: aload_0
+      46: ldc2_w        #247                // long 600000l
+      49: invokespecial #750                // Method applyClientPetSkill:(J)J
+      52: goto          62
+      55: aload_0
+      56: ldc2_w        #249                // long 3600000l
+      59: invokespecial #750                // Method applyClientPetSkill:(J)J
+      62: lstore        5
+      64: aload_0
+      65: ldc2_w        #221                // long 86400000l
+      68: invokespecial #750                // Method applyClientPetSkill:(J)J
+      71: lstore        7
+      73: aload_0
+      74: aload_2
+      75: invokespecial #256                // Method getTime:(Lnet/minecraft/entity/player/EntityPlayer;)J
+      78: lstore        9
+      80: aload_1
+      81: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+      84: ifeq          111
+      87: aload_1
+      88: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      91: ldc           #33                 // String LAST_USE
+      93: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      96: ifeq          111
+      99: aload_1
+     100: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+     103: ldc           #33                 // String LAST_USE
+     105: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+     108: goto          112
+     111: lconst_0
+     112: lstore        11
+     114: lload         9
+     116: lload         5
+     118: ladd
+     119: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     122: lcmp
+     123: ifgt          151
+     126: lload         11
+     128: lload         7
+     130: ladd
+     131: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     134: lcmp
+     135: ifgt          151
+     138: aload_3
+     139: ldc_w         #752                // String º7Pret a l'utilisation !
+     142: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     147: pop
+     148: goto          307
+     151: lload         9
+     153: lload         5
+     155: ladd
+     156: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     159: lsub
+     160: invokestatic  #619                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     163: astore        13
+     165: lload         11
+     167: lload         7
+     169: ladd
+     170: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+     173: lsub
+     174: invokestatic  #619                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     177: astore        14
+     179: aload         13
+     181: invokevirtual #755                // Method java/lang/Long.longValue:()J
+     184: lconst_0
+     185: lcmp
+     186: ifle          233
+     189: aload_3
+     190: new           #45                 // class java/lang/StringBuilder
+     193: dup
+     194: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+     197: ldc_w         #757                // String º7Tu dois encore attendre
+     200: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     203: aload         13
+     205: invokevirtual #755                // Method java/lang/Long.longValue:()J
+     208: invokestatic  #272                // Method fr/paladium/palaforgeutils/lib/task/DurationConverter.fromMillisToString:(J)Ljava/lang/String;
+     211: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     214: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     217: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     222: pop
+     223: aload_3
+     224: ldc_w         #759                // String º7avant de pouvoir l'utiliser ce type de legendary stone.
+     227: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     232: pop
+     233: aload         14
+     235: invokevirtual #755                // Method java/lang/Long.longValue:()J
+     238: lconst_0
+     239: lcmp
+     240: ifle          307
+     243: aload         13
+     245: invokevirtual #755                // Method java/lang/Long.longValue:()J
+     248: lconst_0
+     249: lcmp
+     250: ifle          263
+     253: aload_3
+     254: ldc_w         #761                // String
+     257: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     262: pop
+     263: aload_3
+     264: new           #45                 // class java/lang/StringBuilder
+     267: dup
+     268: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+     271: ldc_w         #757                // String º7Tu dois encore attendre
+     274: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     277: aload         14
+     279: invokevirtual #755                // Method java/lang/Long.longValue:()J
+     282: invokestatic  #272                // Method fr/paladium/palaforgeutils/lib/task/DurationConverter.fromMillisToString:(J)Ljava/lang/String;
+     285: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     288: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     291: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     296: pop
+     297: aload_3
+     298: ldc_w         #763                // String º7avant de pouvoir utiliser cette legendary stone.
+     301: invokeinterface #748,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     306: pop
+     307: return
+
+  private long getTime(net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: new           #45                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc_w         #677                // String legendary_
+      10: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_0
+      14: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+      17: invokevirtual #680                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      20: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      23: astore_2
+      24: aload_1
+      25: invokevirtual #675                // Method net/minecraft/entity/player/EntityPlayer.getEntityData:()Lnet/minecraft/nbt/NBTTagCompound;
+      28: aload_2
+      29: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      32: ifeq          46
+      35: aload_1
+      36: invokevirtual #675                // Method net/minecraft/entity/player/EntityPlayer.getEntityData:()Lnet/minecraft/nbt/NBTTagCompound;
+      39: aload_2
+      40: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+      43: goto          47
+      46: lconst_0
+      47: lreturn
+
+  public void func_77663_a(net.minecraft.item.ItemStack, net.minecraft.world.World, net.minecraft.entity.Entity, int, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: iload         4
+       6: iload         5
+       8: invokespecial #775                // Method fr/paladium/palamod/common/items/BaseItem.func_77663_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;IZ)V
+      11: aload_1
+      12: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+      15: ifeq          31
+      18: aload_1
+      19: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+      22: ldc_w         #777                // String SECURITY
+      25: invokevirtual #238                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      28: ifne          321
+      31: aload_2
+      32: getfield      #214                // Field net/minecraft/world/World.field_72995_K:Z
+      35: ifne          321
+      38: new           #111                // class net/minecraft/nbt/NBTTagCompound
+      41: dup
+      42: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+      45: astore        6
+      47: new           #111                // class net/minecraft/nbt/NBTTagCompound
+      50: dup
+      51: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+      54: astore        7
+      56: aload         7
+      58: ldc_w         #779                // String SECU_ITEM_UUID
+      61: invokestatic  #784                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+      64: invokestatic  #787                // Method fr/paladium/palamod/util/FastUUID.toString:(Ljava/util/UUID;)Ljava/lang/String;
+      67: invokevirtual #791                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+      70: aload         7
+      72: ldc_w         #793                // String SECU_ITEM_CREATE
+      75: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+      78: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+      81: new           #111                // class net/minecraft/nbt/NBTTagCompound
+      84: dup
+      85: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+      88: astore        8
+      90: aload         8
+      92: ldc_w         #795                // String UUID
+      95: aload_3
+      96: invokestatic  #613                // Method fr/paladium/palamod/util/FastUUID.toString:(Lnet/minecraft/entity/Entity;)Ljava/lang/String;
+      99: invokevirtual #791                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+     102: aload         8
+     104: ldc_w         #797                // String HAND
+     107: iload         5
+     109: invokevirtual #801                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+     112: aload         8
+     114: ldc_w         #803                // String SLOT
+     117: iload         4
+     119: invokevirtual #807                // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+     122: aload         8
+     124: ldc_w         #809                // String CLASS
+     127: aload_3
+     128: invokevirtual #813                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     131: invokevirtual #818                // Method java/lang/Class.getName:()Ljava/lang/String;
+     134: invokevirtual #791                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+     137: new           #111                // class net/minecraft/nbt/NBTTagCompound
+     140: dup
+     141: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+     144: astore        9
+     146: aload         9
+     148: ldc_w         #820                // String X
+     151: aload_3
+     152: getfield      #823                // Field net/minecraft/entity/Entity.field_70165_t:D
+     155: invokevirtual #826                // Method net/minecraft/nbt/NBTTagCompound.func_74780_a:(Ljava/lang/String;D)V
+     158: aload         9
+     160: ldc_w         #828                // String Y
+     163: aload_3
+     164: getfield      #829                // Field net/minecraft/entity/Entity.field_70163_u:D
+     167: invokevirtual #826                // Method net/minecraft/nbt/NBTTagCompound.func_74780_a:(Ljava/lang/String;D)V
+     170: aload         9
+     172: ldc_w         #830                // String Z
+     175: aload_3
+     176: getfield      #831                // Field net/minecraft/entity/Entity.field_70161_v:D
+     179: invokevirtual #826                // Method net/minecraft/nbt/NBTTagCompound.func_74780_a:(Ljava/lang/String;D)V
+     182: aload         9
+     184: ldc_w         #833                // String WORLD
+     187: invokestatic  #839                // Method java/net/InetAddress.getLocalHost:()Ljava/net/InetAddress;
+     190: invokevirtual #842                // Method java/net/InetAddress.getHostAddress:()Ljava/lang/String;
+     193: invokevirtual #791                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+     196: aload         8
+     198: ldc_w         #844                // String POS
+     201: aload         9
+     203: invokevirtual #848                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     206: aload         6
+     208: ldc_w         #850                // String ITEM
+     211: aload         7
+     213: invokevirtual #848                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     216: aload         6
+     218: ldc_w         #852                // String PLAYER
+     221: aload         8
+     223: invokevirtual #848                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     226: aload         6
+     228: ldc_w         #854                // String VM_NAME
+     231: invokestatic  #839                // Method java/net/InetAddress.getLocalHost:()Ljava/net/InetAddress;
+     234: invokevirtual #842                // Method java/net/InetAddress.getHostAddress:()Ljava/lang/String;
+     237: invokevirtual #791                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+     240: goto          275
+     243: astore        9
+     245: getstatic     #858                // Field java/lang/System.out:Ljava/io/PrintStream;
+     248: new           #45                 // class java/lang/StringBuilder
+     251: dup
+     252: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+     255: ldc_w         #860                // String Error nameVM message:
+     258: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     261: aload         9
+     263: invokevirtual #863                // Method java/net/UnknownHostException.getMessage:()Ljava/lang/String;
+     266: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     269: invokevirtual #61                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     272: invokevirtual #868                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     275: new           #111                // class net/minecraft/nbt/NBTTagCompound
+     278: dup
+     279: invokespecial #116                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+     282: astore        9
+     284: aload_1
+     285: invokevirtual #105                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+     288: ifeq          297
+     291: aload_1
+     292: invokevirtual #109                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+     295: astore        9
+     297: aload         9
+     299: ldc_w         #777                // String SECURITY
+     302: aload         6
+     304: invokevirtual #848                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     307: aload         9
+     309: ldc           #33                 // String LAST_USE
+     311: lconst_0
+     312: invokevirtual #132                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+     315: aload_1
+     316: aload         9
+     318: invokevirtual #120                // Method net/minecraft/item/ItemStack.func_77982_d:(Lnet/minecraft/nbt/NBTTagCompound;)V
+     321: return
+    Exception table:
+       from    to  target type
+         137   240   243   Class java/net/UnknownHostException
+
+  public static int getIntTopBlock(net.minecraft.world.World, int, int);
+    Code:
+       0: bipush        63
+       2: istore_3
+       3: aload_0
+       4: iload_1
+       5: iload_3
+       6: iconst_1
+       7: iadd
+       8: iload_2
+       9: invokevirtual #880                // Method net/minecraft/world/World.func_147437_c:(III)Z
+      12: ifne          28
+      15: iload_3
+      16: sipush        256
+      19: if_icmpge     28
+      22: iinc          3, 1
+      25: goto          3
+      28: iload_3
+      29: ireturn
+
+  public fr.paladium.palamod.modules.paladium.common.items.LegendaryStone$Effect getEffect();
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field effect:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+       4: areturn
+
+  public java.lang.String getUrl(net.minecraft.item.ItemStack);
+    Code:
+       0: ldc_w         #885                // String https://wiki.paladium-pvp.fr/items-et-machines/items-du-palamod/les-legendary-stones#1.-quest-ce-quune-legendary-stone-et-comment-en-obtenir
+       3: areturn
+
+  public static void performEffects(int, net.minecraft.entity.player.EntityPlayer, net.minecraft.world.World);
+    Code:
+       0: iload_0
+       1: tableswitch   { // 0 to 6
+                     0: 44
+                     1: 521
+                     2: 775
+                     3: 849
+                     4: 1152
+                     5: 1224
+                     6: 1288
+               default: 1361
+          }
+      44: invokestatic  #309                // Method java/lang/Math.random:()D
+      47: ldc2_w        #310                // double 6.0d
+      50: dmul
+      51: dconst_1
+      52: dadd
+      53: d2i
+      54: istore_3
+      55: iload_3
+      56: tableswitch   { // 1 to 6
+                     1: 96
+                     2: 160
+                     3: 224
+                     4: 288
+                     5: 352
+                     6: 416
+               default: 480
+          }
+      96: new           #88                 // class net/minecraft/item/ItemStack
+      99: dup
+     100: getstatic     #317                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_TELEPORTATION:Lnet/minecraft/item/Item;
+     103: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     106: astore        4
+     108: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     111: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     114: dup
+     115: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     118: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     121: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     124: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     127: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     130: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     133: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     136: aload_1
+     137: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     140: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     143: aload_1
+     144: new           #264                // class net/minecraft/util/ChatComponentText
+     147: dup
+     148: ldc_w         #351                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de TÚlÚportation, mais Ó quoi cela sert-il ?
+     151: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     154: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     157: goto          501
+     160: new           #88                 // class net/minecraft/item/ItemStack
+     163: dup
+     164: getstatic     #354                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_INVISIBILITY:Lnet/minecraft/item/Item;
+     167: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     170: astore        4
+     172: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     175: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     178: dup
+     179: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     182: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     185: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     188: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     191: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     194: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     197: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     200: aload_1
+     201: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     204: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     207: aload_1
+     208: new           #264                // class net/minecraft/util/ChatComponentText
+     211: dup
+     212: ldc_w         #359                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone d'InvisibilitÚ, mais Ó quoi cela sert-il ?
+     215: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     218: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     221: goto          501
+     224: new           #88                 // class net/minecraft/item/ItemStack
+     227: dup
+     228: getstatic     #362                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_FORTUNE:Lnet/minecraft/item/Item;
+     231: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     234: astore        4
+     236: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     239: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     242: dup
+     243: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     246: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     249: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     252: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     255: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     258: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     261: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     264: aload_1
+     265: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     268: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     271: aload_1
+     272: new           #264                // class net/minecraft/util/ChatComponentText
+     275: dup
+     276: ldc_w         #367                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de Richesse, mais Ó quoi cela sert-il ?
+     279: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     282: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     285: goto          501
+     288: new           #88                 // class net/minecraft/item/ItemStack
+     291: dup
+     292: getstatic     #370                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_POWER:Lnet/minecraft/item/Item;
+     295: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     298: astore        4
+     300: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     303: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     306: dup
+     307: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     310: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     313: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     316: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     319: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     322: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     325: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     328: aload_1
+     329: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     332: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     335: aload_1
+     336: new           #264                // class net/minecraft/util/ChatComponentText
+     339: dup
+     340: ldc_w         #890                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de Puissance, mais Ó quoi cela sert-il ?
+     343: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     346: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     349: goto          501
+     352: new           #88                 // class net/minecraft/item/ItemStack
+     355: dup
+     356: getstatic     #378                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_JOBS:Lnet/minecraft/item/Item;
+     359: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     362: astore        4
+     364: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     367: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     370: dup
+     371: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     374: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     377: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     380: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     383: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     386: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     389: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     392: aload_1
+     393: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     396: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     399: aload_1
+     400: new           #264                // class net/minecraft/util/ChatComponentText
+     403: dup
+     404: ldc_w         #383                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de MÚtier, mais Ó quoi cela sert-il ?
+     407: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     410: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     413: goto          501
+     416: new           #88                 // class net/minecraft/item/ItemStack
+     419: dup
+     420: getstatic     #386                // Field fr/paladium/palamod/api/ItemsRegister.LEGENDARYSTONE_CHAOS:Lnet/minecraft/item/Item;
+     423: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     426: astore        4
+     428: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     431: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     434: dup
+     435: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     438: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     441: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     444: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     447: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     450: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     453: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     456: aload_1
+     457: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     460: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     463: aload_1
+     464: new           #264                // class net/minecraft/util/ChatComponentText
+     467: dup
+     468: ldc_w         #388                // String º8[º6Paladiumº8] º7Tu as reþu un super item, une LengendaryStone de Chaos, mais Ó quoi cela sert-il ?
+     471: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     474: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     477: goto          501
+     480: new           #88                 // class net/minecraft/item/ItemStack
+     483: dup
+     484: getstatic     #393                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+     487: invokespecial #320                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+     490: astore        4
+     492: aload         4
+     494: ldc_w         #395                // String º4ERROR PLZ CONTACT ADMINISTRATOR
+     497: invokevirtual #399                // Method net/minecraft/item/ItemStack.func_151001_c:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+     500: pop
+     501: aload_1
+     502: aload         4
+     504: iconst_0
+     505: invokevirtual #599                // Method net/minecraft/entity/player/EntityPlayer.func_71019_a:(Lnet/minecraft/item/ItemStack;Z)Lnet/minecraft/entity/item/EntityItem;
+     508: astore        5
+     510: aload         5
+     512: ifnull        521
+     515: aload         5
+     517: iconst_0
+     518: putfield      #604                // Field net/minecraft/entity/item/EntityItem.field_145804_b:I
+     521: aload_2
+     522: getfield      #429                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+     525: astore        6
+     527: aload         6
+     529: ldc_w         #430                // int 50000
+     532: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     535: sipush        -25000
+     538: iadd
+     539: i2d
+     540: dstore        7
+     542: aload         6
+     544: ldc_w         #430                // int 50000
+     547: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     550: sipush        -25000
+     553: iadd
+     554: i2d
+     555: dstore        9
+     557: aload_2
+     558: dload         7
+     560: d2i
+     561: dload         9
+     563: d2i
+     564: invokestatic  #440                // Method getIntTopBlock:(Lnet/minecraft/world/World;II)I
+     567: i2d
+     568: dstore        11
+     570: aload_1
+     571: dload         7
+     573: d2i
+     574: dload         11
+     576: d2i
+     577: dload         9
+     579: d2i
+     580: invokestatic  #446                // Method fr/paladium/palamod/modules/luckyblock/utils/EventUtils.canInteract:(Lnet/minecraft/entity/player/EntityPlayer;III)Z
+     583: ifne          632
+     586: aload         6
+     588: ldc_w         #430                // int 50000
+     591: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     594: sipush        -25000
+     597: iadd
+     598: i2d
+     599: dstore        7
+     601: aload         6
+     603: ldc_w         #430                // int 50000
+     606: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     609: sipush        -25000
+     612: iadd
+     613: i2d
+     614: dstore        9
+     616: aload_2
+     617: dload         7
+     619: d2i
+     620: dload         9
+     622: d2i
+     623: invokestatic  #440                // Method getIntTopBlock:(Lnet/minecraft/world/World;II)I
+     626: i2d
+     627: dstore        11
+     629: goto          570
+     632: goto          637
+     635: astore        13
+     637: aload_1
+     638: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+     641: invokestatic  #458                // Method org/bukkit/Bukkit.getPlayer:(Ljava/util/UUID;)Lorg/bukkit/entity/Player;
+     644: astore        13
+     646: aload         13
+     648: ifnull        704
+     651: aload         13
+     653: invokeinterface #463,  1          // InterfaceMethod org/bukkit/entity/Player.isOnline:()Z
+     658: ifeq          704
+     661: aload         13
+     663: invokeinterface #467,  1          // InterfaceMethod org/bukkit/entity/Player.getWorld:()Lorg/bukkit/World;
+     668: astore        14
+     670: new           #469                // class org/bukkit/Location
+     673: dup
+     674: aload         14
+     676: dload         7
+     678: dload         11
+     680: ldc2_w        #470                // double 2.0d
+     683: dadd
+     684: dload         9
+     686: invokespecial #474                // Method org/bukkit/Location."<init>":(Lorg/bukkit/World;DDD)V
+     689: astore        15
+     691: aload         13
+     693: aload         15
+     695: getstatic     #478                // Field org/bukkit/event/player/PlayerTeleportEvent$TeleportCause.PLUGIN:Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;
+     698: invokeinterface #482,  3          // InterfaceMethod org/bukkit/entity/Player.teleport:(Lorg/bukkit/Location;Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;)Z
+     703: pop
+     704: goto          723
+     707: astore        13
+     709: aload_1
+     710: dload         7
+     712: dload         11
+     714: ldc2_w        #470                // double 2.0d
+     717: dadd
+     718: dload         9
+     720: invokevirtual #486                // Method net/minecraft/entity/player/EntityPlayer.func_70634_a:(DDD)V
+     723: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     726: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     729: dup
+     730: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     733: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     736: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     739: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     742: getstatic     #241                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.TELEPORTATION:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     745: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     748: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     751: aload_1
+     752: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     755: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     758: aload_1
+     759: new           #264                // class net/minecraft/util/ChatComponentText
+     762: dup
+     763: ldc_w         #488                // String º8[º6Paladiumº8] º7Une chose Útrange est arrivÚe, tu as ÚtÚ tÚlÚportÚ(e) Ó un autre endroit !
+     766: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     769: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     772: goto          1361
+     775: aload_1
+     776: new           #532                // class net/minecraft/potion/PotionEffect
+     779: dup
+     780: getstatic     #538                // Field net/minecraft/potion/Potion.field_76441_p:Lnet/minecraft/potion/Potion;
+     783: invokevirtual #541                // Method net/minecraft/potion/Potion.func_76396_c:()I
+     786: sipush        1200
+     789: iconst_1
+     790: iconst_0
+     791: invokespecial #544                // Method net/minecraft/potion/PotionEffect."<init>":(IIIZ)V
+     794: invokevirtual #548                // Method net/minecraft/entity/player/EntityPlayer.func_70690_d:(Lnet/minecraft/potion/PotionEffect;)V
+     797: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+     800: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+     803: dup
+     804: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     807: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     810: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     813: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     816: getstatic     #357                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.INVISIBILITY:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+     819: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+     822: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+     825: aload_1
+     826: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+     829: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     832: aload_1
+     833: new           #264                // class net/minecraft/util/ChatComponentText
+     836: dup
+     837: ldc_w         #892                // String º8[º6Paladiumº8] º7Tu as ÚtÚ touchÚ(e) par une mystÚrieuse potion... Tu es maintenant invisible pendant 2 minutes !
+     840: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+     843: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+     846: goto          1361
+     849: invokestatic  #309                // Method java/lang/Math.random:()D
+     852: ldc2_w        #551                // double 24.0d
+     855: dmul
+     856: ldc2_w        #470                // double 2.0d
+     859: dadd
+     860: d2i
+     861: istore        13
+     863: invokestatic  #309                // Method java/lang/Math.random:()D
+     866: ldc2_w        #553                // double 100.0d
+     869: dmul
+     870: dconst_1
+     871: dadd
+     872: d2i
+     873: istore        14
+     875: iload         14
+     877: bipush        15
+     879: if_icmpgt     899
+     882: new           #88                 // class net/minecraft/item/ItemStack
+     885: dup
+     886: getstatic     #560                // Field net/minecraft/init/Blocks.field_150402_ci:Lnet/minecraft/block/Block;
+     889: iload         13
+     891: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+     894: astore        15
+     896: goto          1080
+     899: iload         14
+     901: bipush        15
+     903: if_icmple     930
+     906: iload         14
+     908: bipush        30
+     910: if_icmpgt     930
+     913: new           #88                 // class net/minecraft/item/ItemStack
+     916: dup
+     917: getstatic     #566                // Field net/minecraft/init/Blocks.field_150339_S:Lnet/minecraft/block/Block;
+     920: iload         13
+     922: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+     925: astore        15
+     927: goto          1080
+     930: iload         14
+     932: bipush        30
+     934: if_icmple     961
+     937: iload         14
+     939: bipush        45
+     941: if_icmpgt     961
+     944: new           #88                 // class net/minecraft/item/ItemStack
+     947: dup
+     948: getstatic     #569                // Field net/minecraft/init/Blocks.field_150340_R:Lnet/minecraft/block/Block;
+     951: iload         13
+     953: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+     956: astore        15
+     958: goto          1080
+     961: iload         14
+     963: bipush        45
+     965: if_icmple     992
+     968: iload         14
+     970: bipush        60
+     972: if_icmpgt     992
+     975: new           #88                 // class net/minecraft/item/ItemStack
+     978: dup
+     979: getstatic     #572                // Field net/minecraft/init/Blocks.field_150484_ah:Lnet/minecraft/block/Block;
+     982: iload         13
+     984: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+     987: astore        15
+     989: goto          1080
+     992: iload         14
+     994: bipush        60
+     996: if_icmple     1023
+     999: iload         14
+    1001: bipush        75
+    1003: if_icmpgt     1023
+    1006: new           #88                 // class net/minecraft/item/ItemStack
+    1009: dup
+    1010: getstatic     #577                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_AMETHYST:Lnet/minecraft/block/Block;
+    1013: iload         13
+    1015: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1018: astore        15
+    1020: goto          1080
+    1023: iload         14
+    1025: bipush        75
+    1027: if_icmple     1054
+    1030: iload         14
+    1032: bipush        90
+    1034: if_icmpgt     1054
+    1037: new           #88                 // class net/minecraft/item/ItemStack
+    1040: dup
+    1041: getstatic     #580                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_TITANE:Lnet/minecraft/block/Block;
+    1044: iload         13
+    1046: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1049: astore        15
+    1051: goto          1080
+    1054: new           #88                 // class net/minecraft/item/ItemStack
+    1057: dup
+    1058: getstatic     #583                // Field fr/paladium/palamod/api/BlocksRegister.BLOCK_PALADIUM:Lnet/minecraft/block/Block;
+    1061: iload         13
+    1063: invokespecial #563                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+    1066: astore        15
+    1068: getstatic     #589                // Field fr/paladium/palamod/modules/paladynamique/PPalaDynamique.instance:Lfr/paladium/palamod/modules/paladynamique/PPalaDynamique;
+    1071: ldc_w         #591                // String LEGENDARY_STONE
+    1074: iload         13
+    1076: i2d
+    1077: invokevirtual #595                // Method fr/paladium/palamod/modules/paladynamique/PPalaDynamique.addGenerated:(Ljava/lang/String;D)V
+    1080: aload_1
+    1081: aload         15
+    1083: iconst_0
+    1084: invokevirtual #599                // Method net/minecraft/entity/player/EntityPlayer.func_71019_a:(Lnet/minecraft/item/ItemStack;Z)Lnet/minecraft/entity/item/EntityItem;
+    1087: astore        16
+    1089: aload         16
+    1091: ifnull        1100
+    1094: aload         16
+    1096: iconst_0
+    1097: putfield      #604                // Field net/minecraft/entity/item/EntityItem.field_145804_b:I
+    1100: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1103: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1106: dup
+    1107: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1110: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1113: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1116: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1119: getstatic     #365                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.FORTUNE:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1122: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1125: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1128: aload_1
+    1129: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1132: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1135: aload_1
+    1136: new           #264                // class net/minecraft/util/ChatComponentText
+    1139: dup
+    1140: ldc_w         #894                // String º8[º6Paladiumº8] º7Une fortune est tombÚe sur toi :o
+    1143: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1146: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1149: goto          1361
+    1152: getstatic     #608                // Field UUID_PROTECT_POWER:Ljava/util/HashMap;
+    1155: aload_1
+    1156: invokestatic  #613                // Method fr/paladium/palamod/util/FastUUID.toString:(Lnet/minecraft/entity/Entity;)Ljava/lang/String;
+    1159: invokestatic  #262                // Method java/lang/System.currentTimeMillis:()J
+    1162: invokestatic  #619                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+    1165: invokevirtual #625                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1168: pop
+    1169: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1172: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1175: dup
+    1176: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1179: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1182: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1185: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1188: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1191: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1194: getstatic     #373                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.POWER:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1197: invokespecial #628                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFFLfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)V
+    1200: aload_1
+    1201: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1204: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1207: aload_1
+    1208: new           #264                // class net/minecraft/util/ChatComponentText
+    1211: dup
+    1212: ldc_w         #896                // String º8[º6Paladiumº8] º7Tu as reþu un grand pouvoir. Tu es immunisÚ(e) Ó la sulfuric water pendant 5 minutes !
+    1215: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1218: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1221: goto          1361
+    1224: aload_1
+    1225: invokestatic  #635                // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Ljava/util/Optional;
+    1228: invokedynamic #901,  0            // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+    1233: invokevirtual #653                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+    1236: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1239: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1242: dup
+    1243: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1246: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1249: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1252: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1255: getstatic     #381                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.JOBS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1258: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1261: invokespecial #341                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFF)V
+    1264: aload_1
+    1265: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1268: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1271: aload_1
+    1272: new           #264                // class net/minecraft/util/ChatComponentText
+    1275: dup
+    1276: ldc_w         #655                // String º8[º6Paladiumº8] º7Tu gagnes 10 % d'expÚrience de mÚtier en plus pendant 1 heure !
+    1279: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1282: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1285: goto          1361
+    1288: new           #657                // class java/lang/Thread
+    1291: dup
+    1292: aload_2
+    1293: aload_1
+    1294: invokedynamic #906,  0            // InvokeDynamic #4:run:(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Ljava/lang/Runnable;
+    1299: invokespecial #667                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+    1302: astore        17
+    1304: aload         17
+    1306: invokevirtual #670                // Method java/lang/Thread.start:()V
+    1309: invokestatic  #326                // Method fr/paladium/palamod/PalaMod.getNetwork:()Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+    1312: new           #328                // class fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect
+    1315: dup
+    1316: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1319: invokestatic  #332                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$000:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1322: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1325: invokestatic  #335                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$100:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1328: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1331: invokestatic  #338                // Method fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.access$200:(Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)F
+    1334: getstatic     #244                // Field fr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect.CHAOS:Lfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;
+    1337: invokespecial #628                // Method fr/paladium/palamod/modules/paladium/network/PacketLegendaryEffect."<init>":(FFFLfr/paladium/palamod/modules/paladium/common/items/LegendaryStone$Effect;)V
+    1340: aload_1
+    1341: checkcast     #343                // class net/minecraft/entity/player/EntityPlayerMP
+    1344: invokevirtual #349                // Method cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendTo:(Lcpw/mods/fml/common/network/simpleimpl/IMessage;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1347: aload_1
+    1348: new           #264                // class net/minecraft/util/ChatComponentText
+    1351: dup
+    1352: ldc_w         #672                // String º8[º6Paladiumº8] º7Tu viens de lancer le chaos autour de toi !
+    1355: invokespecial #275                // Method net/minecraft/util/ChatComponentText."<init>":(Ljava/lang/String;)V
+    1358: invokevirtual #279                // Method net/minecraft/entity/player/EntityPlayer.func_146105_b:(Lnet/minecraft/util/IChatComponent;)V
+    1361: return
+    Exception table:
+       from    to  target type
+         570   632   635   Class java/lang/Exception
+         637   704   707   Class java/lang/Exception
+
+  private static void lambda$performEffects$4(net.minecraft.world.World, net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #429                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+       4: astore_2
+       5: aload_1
+       6: getfield      #509                // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+       9: getfield      #911                // Field net/minecraft/world/World.field_73010_i:Ljava/util/List;
+      12: invokeinterface #519,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore_3
+      18: aload_3
+      19: invokeinterface #524,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          163
+      27: aload_3
+      28: invokeinterface #528,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: astore        4
+      35: aload         4
+      37: checkcast     #246                // class net/minecraft/entity/player/EntityPlayer
+      40: astore        5
+      42: aload         5
+      44: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+      47: aload_1
+      48: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+      51: invokevirtual #912                // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+      54: ifne          160
+      57: aload         5
+      59: aload_1
+      60: invokevirtual #916                // Method net/minecraft/entity/player/EntityPlayer.func_70032_d:(Lnet/minecraft/entity/Entity;)F
+      63: invokestatic  #921                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      66: astore        6
+      68: aload         6
+      70: invokevirtual #925                // Method java/lang/Float.floatValue:()F
+      73: ldc_w         #926                // float 10.0f
+      76: fcmpg
+      77: ifgt          160
+      80: iconst_1
+      81: istore        7
+      83: iload         7
+      85: bipush        20
+      87: if_icmpgt     160
+      90: aload_2
+      91: bipush        36
+      93: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+      96: istore        8
+      98: aload_2
+      99: bipush        36
+     101: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     104: istore        9
+     106: aload         5
+     108: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     111: iload         8
+     113: invokevirtual #936                // Method net/minecraft/entity/player/InventoryPlayer.func_70301_a:(I)Lnet/minecraft/item/ItemStack;
+     116: astore        10
+     118: aload         5
+     120: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     123: iload         9
+     125: invokevirtual #936                // Method net/minecraft/entity/player/InventoryPlayer.func_70301_a:(I)Lnet/minecraft/item/ItemStack;
+     128: astore        11
+     130: aload         5
+     132: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     135: iload         8
+     137: aload         11
+     139: invokevirtual #940                // Method net/minecraft/entity/player/InventoryPlayer.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+     142: aload         5
+     144: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     147: iload         9
+     149: aload         10
+     151: invokevirtual #940                // Method net/minecraft/entity/player/InventoryPlayer.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+     154: iinc          7, 1
+     157: goto          83
+     160: goto          18
+     163: return
+
+  private static void lambda$performEffects$3(fr.paladium.jobs.api.common.player.IJobsPlayer);
+    Code:
+       0: aload_0
+       1: ldc_w         #951                // String legendary_stone_jobs
+       4: getstatic     #957                // Field fr/paladium/jobs/api/server/modifier/JobModifierOperation.ADDITIVE:Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;
+       7: ldc2_w        #958                // double 0.1d
+      10: invokestatic  #965                // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.create:(Ljava/lang/String;Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;D)Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;
+      13: ldc_w         #967                // String Pierre lÚgendaire des mÚtiers
+      16: invokevirtual #970                // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.name:(Ljava/lang/String;)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      19: invokestatic  #975                // Method fr/paladium/palaforgeutils/lib/time/UniversalTimeUtils.now:()J
+      22: ldc2_w        #249                // long 3600000l
+      25: ladd
+      26: invokevirtual #981                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.expiration:(J)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      29: checkcast     #961                // class fr/paladium/jobs/api/server/modifier/FixedJobModifier
+      32: invokeinterface #985,  2          // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.addModifier:(Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;)Ljava/util/concurrent/CompletableFuture;
+      37: pop
+      38: return
+
+  private static void lambda$onItemRightClick$2(net.minecraft.world.World, net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #429                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+       4: astore_2
+       5: aload_1
+       6: getfield      #509                // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+       9: getfield      #911                // Field net/minecraft/world/World.field_73010_i:Ljava/util/List;
+      12: invokeinterface #519,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore_3
+      18: aload_3
+      19: invokeinterface #524,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          163
+      27: aload_3
+      28: invokeinterface #528,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: astore        4
+      35: aload         4
+      37: checkcast     #246                // class net/minecraft/entity/player/EntityPlayer
+      40: astore        5
+      42: aload         5
+      44: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+      47: aload_1
+      48: invokevirtual #452                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+      51: invokevirtual #912                // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+      54: ifne          160
+      57: aload         5
+      59: aload_1
+      60: invokevirtual #916                // Method net/minecraft/entity/player/EntityPlayer.func_70032_d:(Lnet/minecraft/entity/Entity;)F
+      63: invokestatic  #921                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      66: astore        6
+      68: aload         6
+      70: invokevirtual #925                // Method java/lang/Float.floatValue:()F
+      73: ldc_w         #926                // float 10.0f
+      76: fcmpg
+      77: ifgt          160
+      80: iconst_1
+      81: istore        7
+      83: iload         7
+      85: bipush        20
+      87: if_icmpgt     160
+      90: aload_2
+      91: bipush        36
+      93: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+      96: istore        8
+      98: aload_2
+      99: bipush        36
+     101: invokevirtual #436                // Method java/util/Random.nextInt:(I)I
+     104: istore        9
+     106: aload         5
+     108: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     111: iload         8
+     113: invokevirtual #936                // Method net/minecraft/entity/player/InventoryPlayer.func_70301_a:(I)Lnet/minecraft/item/ItemStack;
+     116: astore        10
+     118: aload         5
+     120: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     123: iload         9
+     125: invokevirtual #936                // Method net/minecraft/entity/player/InventoryPlayer.func_70301_a:(I)Lnet/minecraft/item/ItemStack;
+     128: astore        11
+     130: aload         5
+     132: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     135: iload         8
+     137: aload         11
+     139: invokevirtual #940                // Method net/minecraft/entity/player/InventoryPlayer.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+     142: aload         5
+     144: getfield      #930                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+     147: iload         9
+     149: aload         10
+     151: invokevirtual #940                // Method net/minecraft/entity/player/InventoryPlayer.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+     154: iinc          7, 1
+     157: goto          83
+     160: goto          18
+     163: return
+
+  private static void lambda$onItemRightClick$1(fr.paladium.jobs.api.common.player.IJobsPlayer);
+    Code:
+       0: aload_0
+       1: ldc_w         #951                // String legendary_stone_jobs
+       4: getstatic     #957                // Field fr/paladium/jobs/api/server/modifier/JobModifierOperation.ADDITIVE:Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;
+       7: ldc2_w        #958                // double 0.1d
+      10: invokestatic  #965                // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.create:(Ljava/lang/String;Lfr/paladium/jobs/api/server/modifier/JobModifierOperation;D)Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;
+      13: ldc_w         #967                // String Pierre lÚgendaire des mÚtiers
+      16: invokevirtual #970                // Method fr/paladium/jobs/api/server/modifier/FixedJobModifier.name:(Ljava/lang/String;)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      19: invokestatic  #975                // Method fr/paladium/palaforgeutils/lib/time/UniversalTimeUtils.now:()J
+      22: ldc2_w        #249                // long 3600000l
+      25: ladd
+      26: invokevirtual #981                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.expiration:(J)Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      29: checkcast     #961                // class fr/paladium/jobs/api/server/modifier/FixedJobModifier
+      32: invokeinterface #985,  2          // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.addModifier:(Lfr/paladium/jobs/api/server/modifier/FixedJobModifier;)Ljava/util/concurrent/CompletableFuture;
+      37: pop
+      38: return
+
+  private static void lambda$onItemRightClick$0(net.minecraft.entity.player.EntityPlayer, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #992                // Method fr/paladium/palaforgeutils/lib/inventory/InventoryUtils.giveOrDropitems:(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;)V
+       5: return
+
+  static {};
+    Code:
+       0: new           #621                // class java/util/HashMap
+       3: dup
+       4: invokespecial #994                // Method java/util/HashMap."<init>":()V
+       7: putstatic     #608                // Field UUID_PROTECT_POWER:Ljava/util/HashMap;
+      10: return
+}

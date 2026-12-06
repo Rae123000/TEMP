@@ -1,0 +1,1066 @@
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $archive = "$env:APPDATA\.minecraft\versions\1.7.10TRYPALA\mods\PalaMod-11.0.0.pala"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $temp = "$env:TEMP\PalaMod1100-analysis"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> New-Item -ItemType Directory -Force -Path $temp | Out-Null
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $entry = $zip.GetEntry("fr/paladium/palamod/PalaMod.class")
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> [System.IO.Compression.ZipFileExtensions]::ExtractToFile(
+>>     $entry,
+>>     "$temp\PalaMod.class",
+>>     $true
+>> )
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip.Dispose()
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Write-Host "`n=== CLASSE PRINCIPALE PALAMOD ===" -ForegroundColor Cyan
+
+=== CLASSE PRINCIPALE PALAMOD ===
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> & $javap -p -c "$temp\PalaMod.class"
+Compiled from "PalaMod.java"
+public class fr.paladium.palamod.PalaMod {
+  public static fr.paladium.palamod.PalaMod instance;
+
+  public static fr.paladium.palamod.common.PProxyCommon proxy;
+
+  public static fr.paladium.palamod.pulsar.PulseManager pulsar;
+
+  public static fr.paladium.palamod.kiwi.Kiwi kiwi;
+
+  public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper network;
+
+  public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper netHandler;
+
+  public static java.io.File conf;
+
+  public fr.paladium.palamod.PalaMod();
+    Code:
+       0: aload_0
+       1: invokespecial #59                 // Method java/lang/Object."<init>":()V
+       4: invokestatic  #64                 // Method cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+       7: invokevirtual #68                 // Method cpw/mods/fml/common/FMLCommonHandler.getSide:()Lcpw/mods/fml/relauncher/Side;
+      10: invokevirtual #74                 // Method cpw/mods/fml/relauncher/Side.isClient:()Z
+      13: ifeq          31
+      16: getstatic     #78                 // Field fr/paladium/palamod/Constants$Environment.RELEASE:Lfr/paladium/palamod/Constants$Environment;
+      19: getstatic     #81                 // Field fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+      22: invokevirtual #85                 // Method fr/paladium/palamod/Constants$Environment.equals:(Ljava/lang/Object;)Z
+      25: ifeq          31
+      28: invokestatic  #90                 // Method fr/paladium/palamod/util/PlayerUtil.fix:()V
+      31: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+      34: new           #96                 // class java/lang/StringBuilder
+      37: dup
+      38: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+      41: ldc           #99                 // String Paladium V9 to be started! :3 [
+      43: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      46: getstatic     #81                 // Field fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+      49: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      52: ldc           #108                // String ]
+      54: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      60: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      65: return
+
+  public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #130                // Method cpw/mods/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+       4: putstatic     #132                // Field conf:Ljava/io/File;
+       7: ldc           #134                // String crypto.policy
+       9: ldc           #136                // String unlimited
+      11: invokestatic  #142                // Method java/security/Security.setProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      14: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+      17: ldc           #144                // String Entering preinitialization phase..
+      19: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      24: aload_1
+      25: invokevirtual #145                // Method cpw/mods/fml/common/event/FMLPreInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+      28: invokestatic  #151                // Method fr/paladium/palamod/client/utils/Utils.setSide:(Lcpw/mods/fml/relauncher/Side;)V
+      31: getstatic     #81                 // Field fr/paladium/palamod/Constants.MOD_ENV:Lfr/paladium/palamod/Constants$Environment;
+      34: getstatic     #78                 // Field fr/paladium/palamod/Constants$Environment.RELEASE:Lfr/paladium/palamod/Constants$Environment;
+      37: if_acmpne     135
+      40: new           #153                // class java/io/File
+      43: dup
+      44: new           #153                // class java/io/File
+      47: dup
+      48: getstatic     #132                // Field conf:Ljava/io/File;
+      51: ldc           #154                // String palamod
+      53: invokespecial #157                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      56: ldc           #159                // String mod_version.dat
+      58: invokespecial #157                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      61: astore_2
+      62: aload_2
+      63: invokevirtual #162                // Method java/io/File.exists:()Z
+      66: ifne          79
+      69: new           #164                // class java/lang/RuntimeException
+      72: dup
+      73: ldc           #166                // String Unable to find mod_version file! Please reinstall the mod.
+      75: invokespecial #168                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      78: athrow
+      79: new           #170                // class java/lang/String
+      82: dup
+      83: aload_2
+      84: invokevirtual #174                // Method java/io/File.toPath:()Ljava/nio/file/Path;
+      87: invokestatic  #180                // Method java/nio/file/Files.readAllBytes:(Ljava/nio/file/Path;)[B
+      90: getstatic     #186                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      93: invokespecial #189                // Method java/lang/String."<init>":([BLjava/nio/charset/Charset;)V
+      96: invokevirtual #192                // Method java/lang/String.trim:()Ljava/lang/String;
+      99: putstatic     #196                // Field fr/paladium/palamod/Constants.CDN_VERSION:Ljava/lang/String;
+     102: goto          135
+     105: astore_3
+     106: aload_2
+     107: invokevirtual #199                // Method java/io/File.delete:()Z
+     110: ifne          124
+     113: new           #164                // class java/lang/RuntimeException
+     116: dup
+     117: ldc           #201                // String Unable to delete mod_version file! Please reinstall the mod.
+     119: aload_3
+     120: invokespecial #204                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     123: athrow
+     124: new           #164                // class java/lang/RuntimeException
+     127: dup
+     128: ldc           #206                // String Unable to read mod_version file! Please reinstall the mod.
+     130: aload_3
+     131: invokespecial #204                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     134: athrow
+     135: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+     138: aload_1
+     139: invokevirtual #212                // Method fr/paladium/palamod/kiwi/Kiwi.preInit:(Lcpw/mods/fml/common/event/FMLPreInitializationEvent;)V
+     142: return
+    Exception table:
+       from    to  target type
+          79   102   105   Class java/io/IOException
+
+  public void init(cpw.mods.fml.common.event.FMLInitializationEvent);
+    Code:
+       0: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #221                // String Entering initialization phase..
+       5: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      10: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+      13: aload_1
+      14: invokevirtual #223                // Method fr/paladium/palamod/kiwi/Kiwi.init:(Lcpw/mods/fml/common/event/FMLInitializationEvent;)V
+      17: invokestatic  #228                // Method fr/paladium/palamod/modules/techtree/FactionTechTreeManager.register:()V
+      20: return
+
+  public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent);
+    Code:
+       0: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #233                // String Entering postinitialization phase..
+       5: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      10: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+      13: aload_1
+      14: invokevirtual #235                // Method fr/paladium/palamod/kiwi/Kiwi.postInit:(Lcpw/mods/fml/common/event/FMLPostInitializationEvent;)V
+      17: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+      20: new           #96                 // class java/lang/StringBuilder
+      23: dup
+      24: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+      27: ldc           #237                // String Successfully loaded
+      29: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      32: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+      35: invokevirtual #245                // Method fr/paladium/palamod/pulsar/PulseManager.getSize:()I
+      38: invokevirtual #248                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      41: ldc           #250                // String  modules!
+      43: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      46: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      49: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      54: getstatic     #256                // Field fr/paladium/palamod/util/TPSTracker.INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+      57: ldc2_w        #257                // long 20l
+      60: ldc2_w        #257                // long 20l
+      63: invokevirtual #262                // Method fr/paladium/palamod/util/TPSTracker.runTaskTimer:(JJ)Lfr/paladium/palamod/scheduler/PaladiumTask;
+      66: pop
+      67: invokestatic  #64                 // Method cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+      70: invokevirtual #68                 // Method cpw/mods/fml/common/FMLCommonHandler.getSide:()Lcpw/mods/fml/relauncher/Side;
+      73: invokevirtual #265                // Method cpw/mods/fml/relauncher/Side.isServer:()Z
+      76: ifeq          125
+      79: getstatic     #270                // Field fr/paladium/palamod/metrics/prometheus/PrometheusController.INSTANCE:Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+      82: invokevirtual #273                // Method fr/paladium/palamod/metrics/prometheus/PrometheusController.start:()V
+      85: invokestatic  #64                 // Method cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+      88: invokevirtual #277                // Method cpw/mods/fml/common/FMLCommonHandler.bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+      91: new           #279                // class fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+      94: dup
+      95: invokespecial #280                // Method fr/paladium/palamod/metrics/prometheus/MetricEventHandler."<init>":()V
+      98: invokevirtual #285                // Method cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+     101: getstatic     #291                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+     104: new           #279                // class fr/paladium/palamod/metrics/prometheus/MetricEventHandler
+     107: dup
+     108: invokespecial #280                // Method fr/paladium/palamod/metrics/prometheus/MetricEventHandler."<init>":()V
+     111: invokevirtual #285                // Method cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+     114: new           #293                // class fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl
+     117: dup
+     118: getstatic     #132                // Field conf:Ljava/io/File;
+     121: invokespecial #296                // Method fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl."<init>":(Ljava/io/File;)V
+     124: pop
+     125: invokestatic  #64                 // Method cpw/mods/fml/common/FMLCommonHandler.instance:()Lcpw/mods/fml/common/FMLCommonHandler;
+     128: invokevirtual #277                // Method cpw/mods/fml/common/FMLCommonHandler.bus:()Lcpw/mods/fml/common/eventhandler/EventBus;
+     131: new           #298                // class fr/paladium/palamod/event/ServerHandler
+     134: dup
+     135: invokespecial #299                // Method fr/paladium/palamod/event/ServerHandler."<init>":()V
+     138: invokevirtual #285                // Method cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+     141: getstatic     #291                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+     144: new           #298                // class fr/paladium/palamod/event/ServerHandler
+     147: dup
+     148: invokespecial #299                // Method fr/paladium/palamod/event/ServerHandler."<init>":()V
+     151: invokevirtual #285                // Method cpw/mods/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+     154: aload_1
+     155: invokevirtual #302                // Method cpw/mods/fml/common/event/FMLPostInitializationEvent.getSide:()Lcpw/mods/fml/relauncher/Side;
+     158: invokevirtual #74                 // Method cpw/mods/fml/relauncher/Side.isClient:()Z
+     161: ifeq          183
+     164: getstatic     #307                // Field fr/paladium/palamod/scheduler/PaladiumScheduler.INSTANCE:Lfr/paladium/palamod/scheduler/PaladiumScheduler;
+     167: aload_0
+     168: invokedynamic #323,  0            // InvokeDynamic #0:run:(Lfr/paladium/palamod/PalaMod;)Ljava/lang/Runnable;
+     173: ldc2_w        #257                // long 20l
+     176: invokevirtual #327                // Method fr/paladium/palamod/scheduler/PaladiumScheduler.runTaskLater:(Ljava/lang/Runnable;J)Lfr/paladium/palamod/scheduler/PaladiumTask;
+     179: pop
+     180: goto          187
+     183: aload_0
+     184: invokespecial #318                // Method fixStatandAchivment:()V
+     187: invokestatic  #330                // Method fr/paladium/palamod/modules/achievements/AchievementsManager.register:()V
+     190: invokestatic  #334                // Method fr/paladium/palamod/modules/mount/MountManager.init:()V
+     193: invokestatic  #337                // Method fr/paladium/palamod/modules/ranking/RankingManager.init:()V
+     196: invokestatic  #340                // Method fr/paladium/palamod/modules/ablueprint/BluePrintRegistry.init:()V
+     199: invokestatic  #346                // Method fr/paladium/palamod/modules/automation/AutomationManager.getInstance:()Lfr/paladium/palamod/modules/automation/AutomationManager;
+     202: invokevirtual #349                // Method fr/paladium/palamod/modules/automation/AutomationManager.registerCrafts:()V
+     205: invokestatic  #352                // Method fr/paladium/palamod/modules/rank/RankListener.register:()V
+     208: return
+
+  private void fixStatandAchivment();
+    Code:
+       0: ldc_w         #365                // class net/minecraft/stats/StatList
+       3: astore_1
+       4: aload_1
+       5: ldc_w         #367                // String oneShotStats
+       8: invokestatic  #371                // Method getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      11: astore_2
+      12: aload_2
+      13: iconst_1
+      14: invokevirtual #377                // Method java/lang/reflect/Field.setAccessible:(Z)V
+      17: aload_2
+      18: aconst_null
+      19: invokevirtual #381                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      22: checkcast     #383                // class java/util/Map
+      25: astore_3
+      26: aload_3
+      27: invokeinterface #386,  1          // InterfaceMethod java/util/Map.clear:()V
+      32: goto          70
+      35: astore_2
+      36: aload_1
+      37: ldc_w         #390                // String field_75942_a
+      40: invokestatic  #371                // Method getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      43: astore_3
+      44: aload_3
+      45: iconst_1
+      46: invokevirtual #377                // Method java/lang/reflect/Field.setAccessible:(Z)V
+      49: aload_3
+      50: aconst_null
+      51: invokevirtual #381                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      54: checkcast     #383                // class java/util/Map
+      57: astore        4
+      59: aload         4
+      61: invokeinterface #386,  1          // InterfaceMethod java/util/Map.clear:()V
+      66: goto          70
+      69: astore_3
+      70: getstatic     #394                // Field net/minecraft/stats/StatList.field_75941_c:Ljava/util/List;
+      73: invokeinterface #397,  1          // InterfaceMethod java/util/List.clear:()V
+      78: getstatic     #400                // Field net/minecraft/stats/StatList.field_75939_e:Ljava/util/List;
+      81: invokeinterface #397,  1          // InterfaceMethod java/util/List.clear:()V
+      86: getstatic     #403                // Field net/minecraft/stats/StatList.field_75938_d:Ljava/util/List;
+      89: invokeinterface #397,  1          // InterfaceMethod java/util/List.clear:()V
+      94: getstatic     #408                // Field net/minecraft/stats/AchievementList.field_76007_e:Ljava/util/List;
+      97: invokeinterface #397,  1          // InterfaceMethod java/util/List.clear:()V
+     102: new           #410                // class net/minecraft/stats/StatBasic
+     105: dup
+     106: ldc_w         #412                // String stat.leaveGame
+     109: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     112: dup
+     113: ldc_w         #412                // String stat.leaveGame
+     116: iconst_0
+     117: anewarray     #4                  // class java/lang/Object
+     120: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     123: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     126: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     129: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     132: putstatic     #433                // Field net/minecraft/stats/StatList.field_75947_j:Lnet/minecraft/stats/StatBase;
+     135: new           #410                // class net/minecraft/stats/StatBasic
+     138: dup
+     139: ldc_w         #435                // String stat.playOneMinute
+     142: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     145: dup
+     146: ldc_w         #435                // String stat.playOneMinute
+     149: iconst_0
+     150: anewarray     #4                  // class java/lang/Object
+     153: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     156: getstatic     #439                // Field net/minecraft/stats/StatBase.field_75981_i:Lnet/minecraft/stats/IStatType;
+     159: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     162: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     165: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     168: putstatic     #445                // Field net/minecraft/stats/StatList.field_75948_k:Lnet/minecraft/stats/StatBase;
+     171: new           #410                // class net/minecraft/stats/StatBasic
+     174: dup
+     175: ldc_w         #447                // String stat.walkOneCm
+     178: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     181: dup
+     182: ldc_w         #447                // String stat.walkOneCm
+     185: iconst_0
+     186: anewarray     #4                  // class java/lang/Object
+     189: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     192: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     195: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     198: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     201: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     204: putstatic     #453                // Field net/minecraft/stats/StatList.field_75945_l:Lnet/minecraft/stats/StatBase;
+     207: new           #410                // class net/minecraft/stats/StatBasic
+     210: dup
+     211: ldc_w         #455                // String stat.swimOneCm
+     214: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     217: dup
+     218: ldc_w         #455                // String stat.swimOneCm
+     221: iconst_0
+     222: anewarray     #4                  // class java/lang/Object
+     225: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     228: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     231: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     234: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     237: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     240: putstatic     #458                // Field net/minecraft/stats/StatList.field_75946_m:Lnet/minecraft/stats/StatBase;
+     243: new           #410                // class net/minecraft/stats/StatBasic
+     246: dup
+     247: ldc_w         #460                // String stat.fallOneCm
+     250: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     253: dup
+     254: ldc_w         #460                // String stat.fallOneCm
+     257: iconst_0
+     258: anewarray     #4                  // class java/lang/Object
+     261: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     264: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     267: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     270: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     273: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     276: putstatic     #463                // Field net/minecraft/stats/StatList.field_75943_n:Lnet/minecraft/stats/StatBase;
+     279: new           #410                // class net/minecraft/stats/StatBasic
+     282: dup
+     283: ldc_w         #465                // String stat.climbOneCm
+     286: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     289: dup
+     290: ldc_w         #465                // String stat.climbOneCm
+     293: iconst_0
+     294: anewarray     #4                  // class java/lang/Object
+     297: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     300: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     303: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     306: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     309: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     312: putstatic     #468                // Field net/minecraft/stats/StatList.field_75944_o:Lnet/minecraft/stats/StatBase;
+     315: new           #410                // class net/minecraft/stats/StatBasic
+     318: dup
+     319: ldc_w         #470                // String stat.flyOneCm
+     322: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     325: dup
+     326: ldc_w         #470                // String stat.flyOneCm
+     329: iconst_0
+     330: anewarray     #4                  // class java/lang/Object
+     333: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     336: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     339: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     342: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     345: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     348: putstatic     #473                // Field net/minecraft/stats/StatList.field_75958_p:Lnet/minecraft/stats/StatBase;
+     351: new           #410                // class net/minecraft/stats/StatBasic
+     354: dup
+     355: ldc_w         #475                // String stat.diveOneCm
+     358: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     361: dup
+     362: ldc_w         #475                // String stat.diveOneCm
+     365: iconst_0
+     366: anewarray     #4                  // class java/lang/Object
+     369: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     372: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     375: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     378: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     381: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     384: putstatic     #478                // Field net/minecraft/stats/StatList.field_75957_q:Lnet/minecraft/stats/StatBase;
+     387: new           #410                // class net/minecraft/stats/StatBasic
+     390: dup
+     391: ldc_w         #480                // String stat.minecartOneCm
+     394: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     397: dup
+     398: ldc_w         #480                // String stat.minecartOneCm
+     401: iconst_0
+     402: anewarray     #4                  // class java/lang/Object
+     405: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     408: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     411: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     414: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     417: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     420: putstatic     #483                // Field net/minecraft/stats/StatList.field_75956_r:Lnet/minecraft/stats/StatBase;
+     423: new           #410                // class net/minecraft/stats/StatBasic
+     426: dup
+     427: ldc_w         #485                // String stat.boatOneCm
+     430: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     433: dup
+     434: ldc_w         #485                // String stat.boatOneCm
+     437: iconst_0
+     438: anewarray     #4                  // class java/lang/Object
+     441: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     444: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     447: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     450: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     453: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     456: putstatic     #488                // Field net/minecraft/stats/StatList.field_75955_s:Lnet/minecraft/stats/StatBase;
+     459: new           #410                // class net/minecraft/stats/StatBasic
+     462: dup
+     463: ldc_w         #490                // String stat.pigOneCm
+     466: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     469: dup
+     470: ldc_w         #490                // String stat.pigOneCm
+     473: iconst_0
+     474: anewarray     #4                  // class java/lang/Object
+     477: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     480: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     483: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     486: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     489: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     492: putstatic     #493                // Field net/minecraft/stats/StatList.field_75954_t:Lnet/minecraft/stats/StatBase;
+     495: new           #410                // class net/minecraft/stats/StatBasic
+     498: dup
+     499: ldc_w         #495                // String stat.horseOneCm
+     502: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     505: dup
+     506: ldc_w         #495                // String stat.horseOneCm
+     509: iconst_0
+     510: anewarray     #4                  // class java/lang/Object
+     513: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     516: getstatic     #450                // Field net/minecraft/stats/StatBase.field_75979_j:Lnet/minecraft/stats/IStatType;
+     519: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     522: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     525: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     528: putstatic     #498                // Field net/minecraft/stats/StatList.field_151185_q:Lnet/minecraft/stats/StatBase;
+     531: new           #410                // class net/minecraft/stats/StatBasic
+     534: dup
+     535: ldc_w         #500                // String stat.jump
+     538: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     541: dup
+     542: ldc_w         #500                // String stat.jump
+     545: iconst_0
+     546: anewarray     #4                  // class java/lang/Object
+     549: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     552: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     555: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     558: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     561: putstatic     #503                // Field net/minecraft/stats/StatList.field_75953_u:Lnet/minecraft/stats/StatBase;
+     564: new           #410                // class net/minecraft/stats/StatBasic
+     567: dup
+     568: ldc_w         #505                // String stat.drop
+     571: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     574: dup
+     575: ldc_w         #505                // String stat.drop
+     578: iconst_0
+     579: anewarray     #4                  // class java/lang/Object
+     582: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     585: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     588: invokevirtual #424                // Method net/minecraft/stats/StatBasic.func_75966_h:()Lnet/minecraft/stats/StatBase;
+     591: invokevirtual #429                // Method net/minecraft/stats/StatBase.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     594: putstatic     #508                // Field net/minecraft/stats/StatList.field_75952_v:Lnet/minecraft/stats/StatBase;
+     597: new           #410                // class net/minecraft/stats/StatBasic
+     600: dup
+     601: ldc_w         #510                // String stat.damageDealt
+     604: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     607: dup
+     608: ldc_w         #510                // String stat.damageDealt
+     611: iconst_0
+     612: anewarray     #4                  // class java/lang/Object
+     615: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     618: getstatic     #513                // Field net/minecraft/stats/StatBase.field_111202_k:Lnet/minecraft/stats/IStatType;
+     621: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     624: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     627: putstatic     #517                // Field net/minecraft/stats/StatList.field_75951_w:Lnet/minecraft/stats/StatBase;
+     630: new           #410                // class net/minecraft/stats/StatBasic
+     633: dup
+     634: ldc_w         #519                // String stat.damageTaken
+     637: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     640: dup
+     641: ldc_w         #519                // String stat.damageTaken
+     644: iconst_0
+     645: anewarray     #4                  // class java/lang/Object
+     648: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     651: getstatic     #513                // Field net/minecraft/stats/StatBase.field_111202_k:Lnet/minecraft/stats/IStatType;
+     654: invokespecial #442                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;Lnet/minecraft/stats/IStatType;)V
+     657: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     660: putstatic     #522                // Field net/minecraft/stats/StatList.field_75961_x:Lnet/minecraft/stats/StatBase;
+     663: new           #410                // class net/minecraft/stats/StatBasic
+     666: dup
+     667: ldc_w         #524                // String stat.deaths
+     670: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     673: dup
+     674: ldc_w         #524                // String stat.deaths
+     677: iconst_0
+     678: anewarray     #4                  // class java/lang/Object
+     681: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     684: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     687: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     690: putstatic     #527                // Field net/minecraft/stats/StatList.field_75960_y:Lnet/minecraft/stats/StatBase;
+     693: new           #410                // class net/minecraft/stats/StatBasic
+     696: dup
+     697: ldc_w         #529                // String stat.mobKills
+     700: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     703: dup
+     704: ldc_w         #529                // String stat.mobKills
+     707: iconst_0
+     708: anewarray     #4                  // class java/lang/Object
+     711: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     714: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     717: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     720: putstatic     #532                // Field net/minecraft/stats/StatList.field_75959_z:Lnet/minecraft/stats/StatBase;
+     723: new           #410                // class net/minecraft/stats/StatBasic
+     726: dup
+     727: ldc_w         #534                // String stat.animalsBred
+     730: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     733: dup
+     734: ldc_w         #534                // String stat.animalsBred
+     737: iconst_0
+     738: anewarray     #4                  // class java/lang/Object
+     741: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     744: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     747: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     750: putstatic     #537                // Field net/minecraft/stats/StatList.field_151186_x:Lnet/minecraft/stats/StatBase;
+     753: new           #410                // class net/minecraft/stats/StatBasic
+     756: dup
+     757: ldc_w         #539                // String stat.playerKills
+     760: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     763: dup
+     764: ldc_w         #539                // String stat.playerKills
+     767: iconst_0
+     768: anewarray     #4                  // class java/lang/Object
+     771: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     774: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     777: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     780: putstatic     #542                // Field net/minecraft/stats/StatList.field_75932_A:Lnet/minecraft/stats/StatBase;
+     783: new           #410                // class net/minecraft/stats/StatBasic
+     786: dup
+     787: ldc_w         #544                // String stat.fishCaught
+     790: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     793: dup
+     794: ldc_w         #544                // String stat.fishCaught
+     797: iconst_0
+     798: anewarray     #4                  // class java/lang/Object
+     801: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     804: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     807: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     810: putstatic     #547                // Field net/minecraft/stats/StatList.field_75933_B:Lnet/minecraft/stats/StatBase;
+     813: new           #410                // class net/minecraft/stats/StatBasic
+     816: dup
+     817: ldc_w         #549                // String stat.junkFished
+     820: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     823: dup
+     824: ldc_w         #549                // String stat.junkFished
+     827: iconst_0
+     828: anewarray     #4                  // class java/lang/Object
+     831: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     834: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     837: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     840: putstatic     #552                // Field net/minecraft/stats/StatList.field_151183_A:Lnet/minecraft/stats/StatBase;
+     843: new           #410                // class net/minecraft/stats/StatBasic
+     846: dup
+     847: ldc_w         #554                // String stat.treasureFished
+     850: new           #414                // class net/minecraft/util/ChatComponentTranslation
+     853: dup
+     854: ldc_w         #554                // String stat.treasureFished
+     857: iconst_0
+     858: anewarray     #4                  // class java/lang/Object
+     861: invokespecial #417                // Method net/minecraft/util/ChatComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+     864: invokespecial #420                // Method net/minecraft/stats/StatBasic."<init>":(Ljava/lang/String;Lnet/minecraft/util/IChatComponent;)V
+     867: invokevirtual #514                // Method net/minecraft/stats/StatBasic.func_75971_g:()Lnet/minecraft/stats/StatBase;
+     870: putstatic     #557                // Field net/minecraft/stats/StatList.field_151184_B:Lnet/minecraft/stats/StatBase;
+     873: new           #559                // class net/minecraft/stats/Achievement
+     876: dup
+     877: ldc_w         #561                // String achievement.openInventory
+     880: ldc_w         #563                // String openInventory
+     883: iconst_0
+     884: iconst_0
+     885: getstatic     #569                // Field net/minecraft/init/Items.field_151122_aG:Lnet/minecraft/item/Item;
+     888: aconst_null
+     889: checkcast     #559                // class net/minecraft/stats/Achievement
+     892: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+     895: invokevirtual #575                // Method net/minecraft/stats/Achievement.func_75966_h:()Lnet/minecraft/stats/Achievement;
+     898: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+     901: putstatic     #581                // Field net/minecraft/stats/AchievementList.field_76004_f:Lnet/minecraft/stats/Achievement;
+     904: new           #559                // class net/minecraft/stats/Achievement
+     907: dup
+     908: ldc_w         #583                // String achievement.mineWood
+     911: ldc_w         #585                // String mineWood
+     914: iconst_2
+     915: iconst_1
+     916: getstatic     #591                // Field net/minecraft/init/Blocks.field_150364_r:Lnet/minecraft/block/Block;
+     919: getstatic     #581                // Field net/minecraft/stats/AchievementList.field_76004_f:Lnet/minecraft/stats/Achievement;
+     922: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+     925: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+     928: putstatic     #597                // Field net/minecraft/stats/AchievementList.field_76005_g:Lnet/minecraft/stats/Achievement;
+     931: new           #559                // class net/minecraft/stats/Achievement
+     934: dup
+     935: ldc_w         #599                // String achievement.buildWorkBench
+     938: ldc_w         #601                // String buildWorkBench
+     941: iconst_4
+     942: iconst_m1
+     943: getstatic     #604                // Field net/minecraft/init/Blocks.field_150462_ai:Lnet/minecraft/block/Block;
+     946: getstatic     #597                // Field net/minecraft/stats/AchievementList.field_76005_g:Lnet/minecraft/stats/Achievement;
+     949: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+     952: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+     955: putstatic     #607                // Field net/minecraft/stats/AchievementList.field_76017_h:Lnet/minecraft/stats/Achievement;
+     958: new           #559                // class net/minecraft/stats/Achievement
+     961: dup
+     962: ldc_w         #609                // String achievement.buildPickaxe
+     965: ldc_w         #611                // String buildPickaxe
+     968: iconst_4
+     969: iconst_2
+     970: getstatic     #614                // Field net/minecraft/init/Items.field_151039_o:Lnet/minecraft/item/Item;
+     973: getstatic     #607                // Field net/minecraft/stats/AchievementList.field_76017_h:Lnet/minecraft/stats/Achievement;
+     976: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+     979: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+     982: putstatic     #617                // Field net/minecraft/stats/AchievementList.field_76018_i:Lnet/minecraft/stats/Achievement;
+     985: new           #559                // class net/minecraft/stats/Achievement
+     988: dup
+     989: ldc_w         #619                // String achievement.buildFurnace
+     992: ldc_w         #621                // String buildFurnace
+     995: iconst_3
+     996: iconst_4
+     997: getstatic     #624                // Field net/minecraft/init/Blocks.field_150460_al:Lnet/minecraft/block/Block;
+    1000: getstatic     #617                // Field net/minecraft/stats/AchievementList.field_76018_i:Lnet/minecraft/stats/Achievement;
+    1003: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1006: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1009: putstatic     #627                // Field net/minecraft/stats/AchievementList.field_76015_j:Lnet/minecraft/stats/Achievement;
+    1012: new           #559                // class net/minecraft/stats/Achievement
+    1015: dup
+    1016: ldc_w         #629                // String achievement.acquireIron
+    1019: ldc_w         #631                // String acquireIron
+    1022: iconst_1
+    1023: iconst_4
+    1024: getstatic     #634                // Field net/minecraft/init/Items.field_151042_j:Lnet/minecraft/item/Item;
+    1027: getstatic     #627                // Field net/minecraft/stats/AchievementList.field_76015_j:Lnet/minecraft/stats/Achievement;
+    1030: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1033: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1036: putstatic     #637                // Field net/minecraft/stats/AchievementList.field_76016_k:Lnet/minecraft/stats/Achievement;
+    1039: new           #559                // class net/minecraft/stats/Achievement
+    1042: dup
+    1043: ldc_w         #639                // String achievement.buildHoe
+    1046: ldc_w         #641                // String buildHoe
+    1049: iconst_2
+    1050: bipush        -3
+    1052: getstatic     #644                // Field net/minecraft/init/Items.field_151017_I:Lnet/minecraft/item/Item;
+    1055: getstatic     #607                // Field net/minecraft/stats/AchievementList.field_76017_h:Lnet/minecraft/stats/Achievement;
+    1058: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1061: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1064: putstatic     #647                // Field net/minecraft/stats/AchievementList.field_76013_l:Lnet/minecraft/stats/Achievement;
+    1067: new           #559                // class net/minecraft/stats/Achievement
+    1070: dup
+    1071: ldc_w         #649                // String achievement.makeBread
+    1074: ldc_w         #651                // String makeBread
+    1077: iconst_m1
+    1078: bipush        -3
+    1080: getstatic     #654                // Field net/minecraft/init/Items.field_151025_P:Lnet/minecraft/item/Item;
+    1083: getstatic     #647                // Field net/minecraft/stats/AchievementList.field_76013_l:Lnet/minecraft/stats/Achievement;
+    1086: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1089: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1092: putstatic     #657                // Field net/minecraft/stats/AchievementList.field_76014_m:Lnet/minecraft/stats/Achievement;
+    1095: new           #559                // class net/minecraft/stats/Achievement
+    1098: dup
+    1099: ldc_w         #659                // String achievement.bakeCake
+    1102: ldc_w         #661                // String bakeCake
+    1105: iconst_0
+    1106: bipush        -5
+    1108: getstatic     #664                // Field net/minecraft/init/Items.field_151105_aU:Lnet/minecraft/item/Item;
+    1111: getstatic     #647                // Field net/minecraft/stats/AchievementList.field_76013_l:Lnet/minecraft/stats/Achievement;
+    1114: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1117: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1120: putstatic     #667                // Field net/minecraft/stats/AchievementList.field_76011_n:Lnet/minecraft/stats/Achievement;
+    1123: new           #559                // class net/minecraft/stats/Achievement
+    1126: dup
+    1127: ldc_w         #669                // String achievement.buildBetterPickaxe
+    1130: ldc_w         #671                // String buildBetterPickaxe
+    1133: bipush        6
+    1135: iconst_2
+    1136: getstatic     #674                // Field net/minecraft/init/Items.field_151050_s:Lnet/minecraft/item/Item;
+    1139: getstatic     #617                // Field net/minecraft/stats/AchievementList.field_76018_i:Lnet/minecraft/stats/Achievement;
+    1142: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1145: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1148: putstatic     #677                // Field net/minecraft/stats/AchievementList.field_76012_o:Lnet/minecraft/stats/Achievement;
+    1151: new           #559                // class net/minecraft/stats/Achievement
+    1154: dup
+    1155: ldc_w         #679                // String achievement.cookFish
+    1158: ldc_w         #681                // String cookFish
+    1161: iconst_2
+    1162: bipush        6
+    1164: getstatic     #684                // Field net/minecraft/init/Items.field_151101_aQ:Lnet/minecraft/item/Item;
+    1167: getstatic     #627                // Field net/minecraft/stats/AchievementList.field_76015_j:Lnet/minecraft/stats/Achievement;
+    1170: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1173: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1176: putstatic     #687                // Field net/minecraft/stats/AchievementList.field_76026_p:Lnet/minecraft/stats/Achievement;
+    1179: new           #559                // class net/minecraft/stats/Achievement
+    1182: dup
+    1183: ldc_w         #689                // String achievement.onARail
+    1186: ldc_w         #691                // String onARail
+    1189: iconst_2
+    1190: iconst_3
+    1191: getstatic     #694                // Field net/minecraft/init/Blocks.field_150448_aq:Lnet/minecraft/block/Block;
+    1194: getstatic     #637                // Field net/minecraft/stats/AchievementList.field_76016_k:Lnet/minecraft/stats/Achievement;
+    1197: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1200: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1203: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1206: putstatic     #700                // Field net/minecraft/stats/AchievementList.field_76025_q:Lnet/minecraft/stats/Achievement;
+    1209: new           #559                // class net/minecraft/stats/Achievement
+    1212: dup
+    1213: ldc_w         #702                // String achievement.buildSword
+    1216: ldc_w         #704                // String buildSword
+    1219: bipush        6
+    1221: iconst_m1
+    1222: getstatic     #707                // Field net/minecraft/init/Items.field_151041_m:Lnet/minecraft/item/Item;
+    1225: getstatic     #607                // Field net/minecraft/stats/AchievementList.field_76017_h:Lnet/minecraft/stats/Achievement;
+    1228: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1231: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1234: putstatic     #710                // Field net/minecraft/stats/AchievementList.field_76024_r:Lnet/minecraft/stats/Achievement;
+    1237: new           #559                // class net/minecraft/stats/Achievement
+    1240: dup
+    1241: ldc_w         #712                // String achievement.killEnemy
+    1244: ldc_w         #714                // String killEnemy
+    1247: bipush        8
+    1249: iconst_m1
+    1250: getstatic     #717                // Field net/minecraft/init/Items.field_151103_aS:Lnet/minecraft/item/Item;
+    1253: getstatic     #710                // Field net/minecraft/stats/AchievementList.field_76024_r:Lnet/minecraft/stats/Achievement;
+    1256: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1259: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1262: putstatic     #720                // Field net/minecraft/stats/AchievementList.field_76023_s:Lnet/minecraft/stats/Achievement;
+    1265: new           #559                // class net/minecraft/stats/Achievement
+    1268: dup
+    1269: ldc_w         #722                // String achievement.killCow
+    1272: ldc_w         #724                // String killCow
+    1275: bipush        7
+    1277: bipush        -3
+    1279: getstatic     #727                // Field net/minecraft/init/Items.field_151116_aA:Lnet/minecraft/item/Item;
+    1282: getstatic     #710                // Field net/minecraft/stats/AchievementList.field_76024_r:Lnet/minecraft/stats/Achievement;
+    1285: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1288: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1291: putstatic     #730                // Field net/minecraft/stats/AchievementList.field_76022_t:Lnet/minecraft/stats/Achievement;
+    1294: new           #559                // class net/minecraft/stats/Achievement
+    1297: dup
+    1298: ldc_w         #732                // String achievement.flyPig
+    1301: ldc_w         #734                // String flyPig
+    1304: bipush        9
+    1306: bipush        -3
+    1308: getstatic     #737                // Field net/minecraft/init/Items.field_151141_av:Lnet/minecraft/item/Item;
+    1311: getstatic     #730                // Field net/minecraft/stats/AchievementList.field_76022_t:Lnet/minecraft/stats/Achievement;
+    1314: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1317: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1320: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1323: putstatic     #740                // Field net/minecraft/stats/AchievementList.field_76021_u:Lnet/minecraft/stats/Achievement;
+    1326: new           #559                // class net/minecraft/stats/Achievement
+    1329: dup
+    1330: ldc_w         #742                // String achievement.snipeSkeleton
+    1333: ldc_w         #744                // String snipeSkeleton
+    1336: bipush        7
+    1338: iconst_0
+    1339: getstatic     #748                // Field net/minecraft/init/Items.field_151031_f:Lnet/minecraft/item/ItemBow;
+    1342: getstatic     #720                // Field net/minecraft/stats/AchievementList.field_76023_s:Lnet/minecraft/stats/Achievement;
+    1345: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1348: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1351: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1354: putstatic     #751                // Field net/minecraft/stats/AchievementList.field_76020_v:Lnet/minecraft/stats/Achievement;
+    1357: new           #559                // class net/minecraft/stats/Achievement
+    1360: dup
+    1361: ldc_w         #753                // String achievement.diamonds
+    1364: ldc_w         #755                // String diamonds
+    1367: iconst_m1
+    1368: iconst_5
+    1369: getstatic     #758                // Field net/minecraft/init/Blocks.field_150482_ag:Lnet/minecraft/block/Block;
+    1372: getstatic     #637                // Field net/minecraft/stats/AchievementList.field_76016_k:Lnet/minecraft/stats/Achievement;
+    1375: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1378: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1381: putstatic     #761                // Field net/minecraft/stats/AchievementList.field_76019_w:Lnet/minecraft/stats/Achievement;
+    1384: new           #559                // class net/minecraft/stats/Achievement
+    1387: dup
+    1388: ldc_w         #763                // String achievement.diamondsToYou
+    1391: ldc_w         #765                // String diamondsToYou
+    1394: iconst_m1
+    1395: iconst_2
+    1396: getstatic     #768                // Field net/minecraft/init/Items.field_151045_i:Lnet/minecraft/item/Item;
+    1399: getstatic     #761                // Field net/minecraft/stats/AchievementList.field_76019_w:Lnet/minecraft/stats/Achievement;
+    1402: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1405: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1408: putstatic     #771                // Field net/minecraft/stats/AchievementList.field_150966_x:Lnet/minecraft/stats/Achievement;
+    1411: new           #559                // class net/minecraft/stats/Achievement
+    1414: dup
+    1415: ldc_w         #773                // String achievement.portal
+    1418: ldc_w         #775                // String portal
+    1421: iconst_m1
+    1422: bipush        7
+    1424: getstatic     #778                // Field net/minecraft/init/Blocks.field_150343_Z:Lnet/minecraft/block/Block;
+    1427: getstatic     #761                // Field net/minecraft/stats/AchievementList.field_76019_w:Lnet/minecraft/stats/Achievement;
+    1430: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1433: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1436: putstatic     #781                // Field net/minecraft/stats/AchievementList.field_76029_x:Lnet/minecraft/stats/Achievement;
+    1439: new           #559                // class net/minecraft/stats/Achievement
+    1442: dup
+    1443: ldc_w         #783                // String achievement.ghast
+    1446: ldc_w         #785                // String ghast
+    1449: bipush        -4
+    1451: bipush        8
+    1453: getstatic     #788                // Field net/minecraft/init/Items.field_151073_bk:Lnet/minecraft/item/Item;
+    1456: getstatic     #781                // Field net/minecraft/stats/AchievementList.field_76029_x:Lnet/minecraft/stats/Achievement;
+    1459: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1462: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1465: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1468: putstatic     #791                // Field net/minecraft/stats/AchievementList.field_76028_y:Lnet/minecraft/stats/Achievement;
+    1471: new           #559                // class net/minecraft/stats/Achievement
+    1474: dup
+    1475: ldc_w         #793                // String achievement.blazeRod
+    1478: ldc_w         #795                // String blazeRod
+    1481: iconst_0
+    1482: bipush        9
+    1484: getstatic     #798                // Field net/minecraft/init/Items.field_151072_bj:Lnet/minecraft/item/Item;
+    1487: getstatic     #781                // Field net/minecraft/stats/AchievementList.field_76029_x:Lnet/minecraft/stats/Achievement;
+    1490: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1493: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1496: putstatic     #801                // Field net/minecraft/stats/AchievementList.field_76027_z:Lnet/minecraft/stats/Achievement;
+    1499: new           #559                // class net/minecraft/stats/Achievement
+    1502: dup
+    1503: ldc_w         #803                // String achievement.potion
+    1506: ldc_w         #805                // String potion
+    1509: iconst_2
+    1510: bipush        8
+    1512: getstatic     #809                // Field net/minecraft/init/Items.field_151068_bn:Lnet/minecraft/item/ItemPotion;
+    1515: getstatic     #801                // Field net/minecraft/stats/AchievementList.field_76027_z:Lnet/minecraft/stats/Achievement;
+    1518: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1521: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1524: putstatic     #812                // Field net/minecraft/stats/AchievementList.field_76001_A:Lnet/minecraft/stats/Achievement;
+    1527: new           #559                // class net/minecraft/stats/Achievement
+    1530: dup
+    1531: ldc_w         #814                // String achievement.theEnd
+    1534: ldc_w         #816                // String theEnd
+    1537: iconst_3
+    1538: bipush        10
+    1540: getstatic     #819                // Field net/minecraft/init/Items.field_151061_bv:Lnet/minecraft/item/Item;
+    1543: getstatic     #801                // Field net/minecraft/stats/AchievementList.field_76027_z:Lnet/minecraft/stats/Achievement;
+    1546: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1549: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1552: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1555: putstatic     #822                // Field net/minecraft/stats/AchievementList.field_76002_B:Lnet/minecraft/stats/Achievement;
+    1558: new           #559                // class net/minecraft/stats/Achievement
+    1561: dup
+    1562: ldc_w         #824                // String achievement.theEnd2
+    1565: ldc_w         #826                // String theEnd2
+    1568: iconst_4
+    1569: bipush        13
+    1571: getstatic     #829                // Field net/minecraft/init/Blocks.field_150380_bt:Lnet/minecraft/block/Block;
+    1574: getstatic     #822                // Field net/minecraft/stats/AchievementList.field_76002_B:Lnet/minecraft/stats/Achievement;
+    1577: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1580: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1583: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1586: putstatic     #832                // Field net/minecraft/stats/AchievementList.field_76003_C:Lnet/minecraft/stats/Achievement;
+    1589: new           #559                // class net/minecraft/stats/Achievement
+    1592: dup
+    1593: ldc_w         #834                // String achievement.enchantments
+    1596: ldc_w         #836                // String enchantments
+    1599: bipush        -4
+    1601: iconst_4
+    1602: getstatic     #839                // Field net/minecraft/init/Blocks.field_150381_bn:Lnet/minecraft/block/Block;
+    1605: getstatic     #761                // Field net/minecraft/stats/AchievementList.field_76019_w:Lnet/minecraft/stats/Achievement;
+    1608: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1611: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1614: putstatic     #842                // Field net/minecraft/stats/AchievementList.field_75998_D:Lnet/minecraft/stats/Achievement;
+    1617: new           #559                // class net/minecraft/stats/Achievement
+    1620: dup
+    1621: ldc_w         #844                // String achievement.overkill
+    1624: ldc_w         #846                // String overkill
+    1627: bipush        -4
+    1629: iconst_1
+    1630: getstatic     #849                // Field net/minecraft/init/Items.field_151048_u:Lnet/minecraft/item/Item;
+    1633: getstatic     #842                // Field net/minecraft/stats/AchievementList.field_75998_D:Lnet/minecraft/stats/Achievement;
+    1636: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1639: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1642: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1645: putstatic     #852                // Field net/minecraft/stats/AchievementList.field_75999_E:Lnet/minecraft/stats/Achievement;
+    1648: new           #559                // class net/minecraft/stats/Achievement
+    1651: dup
+    1652: ldc_w         #854                // String achievement.bookcase
+    1655: ldc_w         #856                // String bookcase
+    1658: bipush        -3
+    1660: bipush        6
+    1662: getstatic     #859                // Field net/minecraft/init/Blocks.field_150342_X:Lnet/minecraft/block/Block;
+    1665: getstatic     #842                // Field net/minecraft/stats/AchievementList.field_75998_D:Lnet/minecraft/stats/Achievement;
+    1668: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1671: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1674: putstatic     #862                // Field net/minecraft/stats/AchievementList.field_76000_F:Lnet/minecraft/stats/Achievement;
+    1677: new           #559                // class net/minecraft/stats/Achievement
+    1680: dup
+    1681: ldc_w         #864                // String achievement.breedCow
+    1684: ldc_w         #866                // String breedCow
+    1687: bipush        7
+    1689: bipush        -5
+    1691: getstatic     #869                // Field net/minecraft/init/Items.field_151015_O:Lnet/minecraft/item/Item;
+    1694: getstatic     #730                // Field net/minecraft/stats/AchievementList.field_76022_t:Lnet/minecraft/stats/Achievement;
+    1697: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1700: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1703: putstatic     #872                // Field net/minecraft/stats/AchievementList.field_150962_H:Lnet/minecraft/stats/Achievement;
+    1706: new           #559                // class net/minecraft/stats/Achievement
+    1709: dup
+    1710: ldc_w         #874                // String achievement.spawnWither
+    1713: ldc_w         #876                // String spawnWither
+    1716: bipush        7
+    1718: bipush        12
+    1720: new           #878                // class net/minecraft/item/ItemStack
+    1723: dup
+    1724: getstatic     #881                // Field net/minecraft/init/Items.field_151144_bL:Lnet/minecraft/item/Item;
+    1727: iconst_1
+    1728: iconst_1
+    1729: invokespecial #884                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+    1732: getstatic     #832                // Field net/minecraft/stats/AchievementList.field_76003_C:Lnet/minecraft/stats/Achievement;
+    1735: invokespecial #887                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/ItemStack;Lnet/minecraft/stats/Achievement;)V
+    1738: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1741: putstatic     #890                // Field net/minecraft/stats/AchievementList.field_150963_I:Lnet/minecraft/stats/Achievement;
+    1744: new           #559                // class net/minecraft/stats/Achievement
+    1747: dup
+    1748: ldc_w         #892                // String achievement.killWither
+    1751: ldc_w         #894                // String killWither
+    1754: bipush        7
+    1756: bipush        10
+    1758: getstatic     #897                // Field net/minecraft/init/Items.field_151156_bN:Lnet/minecraft/item/Item;
+    1761: getstatic     #890                // Field net/minecraft/stats/AchievementList.field_150963_I:Lnet/minecraft/stats/Achievement;
+    1764: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1767: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1770: putstatic     #900                // Field net/minecraft/stats/AchievementList.field_150964_J:Lnet/minecraft/stats/Achievement;
+    1773: new           #559                // class net/minecraft/stats/Achievement
+    1776: dup
+    1777: ldc_w         #902                // String achievement.fullBeacon
+    1780: ldc_w         #904                // String fullBeacon
+    1783: bipush        7
+    1785: bipush        8
+    1787: getstatic     #908                // Field net/minecraft/init/Blocks.field_150461_bJ:Lnet/minecraft/block/BlockBeacon;
+    1790: getstatic     #900                // Field net/minecraft/stats/AchievementList.field_150964_J:Lnet/minecraft/stats/Achievement;
+    1793: invokespecial #594                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/block/Block;Lnet/minecraft/stats/Achievement;)V
+    1796: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1799: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1802: putstatic     #911                // Field net/minecraft/stats/AchievementList.field_150965_K:Lnet/minecraft/stats/Achievement;
+    1805: new           #559                // class net/minecraft/stats/Achievement
+    1808: dup
+    1809: ldc_w         #913                // String achievement.exploreAllBiomes
+    1812: ldc_w         #915                // String exploreAllBiomes
+    1815: iconst_4
+    1816: bipush        8
+    1818: getstatic     #919                // Field net/minecraft/init/Items.field_151175_af:Lnet/minecraft/item/ItemArmor;
+    1821: getstatic     #822                // Field net/minecraft/stats/AchievementList.field_76002_B:Lnet/minecraft/stats/Achievement;
+    1824: invokespecial #572                // Method net/minecraft/stats/Achievement."<init>":(Ljava/lang/String;Ljava/lang/String;IILnet/minecraft/item/Item;Lnet/minecraft/stats/Achievement;)V
+    1827: ldc_w         #921                // class net/minecraft/util/JsonSerializableSet
+    1830: invokevirtual #925                // Method net/minecraft/stats/Achievement.func_150953_b:(Ljava/lang/Class;)Lnet/minecraft/stats/Achievement;
+    1833: invokevirtual #697                // Method net/minecraft/stats/Achievement.func_75987_b:()Lnet/minecraft/stats/Achievement;
+    1836: invokevirtual #577                // Method net/minecraft/stats/Achievement.func_75971_g:()Lnet/minecraft/stats/Achievement;
+    1839: putstatic     #928                // Field net/minecraft/stats/AchievementList.field_150961_L:Lnet/minecraft/stats/Achievement;
+    1842: invokestatic  #931                // Method net/minecraft/stats/StatList.func_151178_a:()V
+    1845: goto          1849
+    1848: astore_2
+    1849: return
+    Exception table:
+       from    to  target type
+           4    32    35   Class java/lang/NoSuchFieldException
+           4    32    35   Class java/lang/SecurityException
+           4    32    35   Class java/lang/IllegalArgumentException
+           4    32    35   Class java/lang/IllegalAccessException
+          36    66    69   Class java/lang/NoSuchFieldException
+          36    66    69   Class java/lang/SecurityException
+          36    66    69   Class java/lang/IllegalArgumentException
+          36    66    69   Class java/lang/IllegalAccessException
+        1842  1845  1848   Class java/lang/Exception
+
+  private static java.lang.reflect.Field getField(java.lang.Class, java.lang.String) throws java.lang.NoSuchFieldException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #942                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       5: areturn
+       6: astore_2
+       7: aload_0
+       8: invokevirtual #946                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      11: astore_3
+      12: aload_3
+      13: ifnonnull     18
+      16: aload_2
+      17: athrow
+      18: aload_3
+      19: aload_1
+      20: invokestatic  #371                // Method getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      23: areturn
+    Exception table:
+       from    to  target type
+           0     5     6   Class java/lang/NoSuchFieldException
+
+  public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent);
+    Code:
+       0: getstatic     #94                 // Field fr/paladium/palamod/Constants.logger:Lorg/apache/logging/log4j/Logger;
+       3: ldc_w         #954                // String Entering server starting phase..
+       6: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      11: new           #956                // class fr/paladium/palamod/util/PalaWatchdog
+      14: dup
+      15: invokestatic  #962                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+      18: invokespecial #965                // Method fr/paladium/palamod/util/PalaWatchdog."<init>":(Ljava/lang/Thread;)V
+      21: pop
+      22: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+      25: aload_1
+      26: invokevirtual #967                // Method fr/paladium/palamod/kiwi/Kiwi.serverStarting:(Lcpw/mods/fml/common/event/FMLServerStartingEvent;)V
+      29: return
+
+  public void serverStoping(cpw.mods.fml.common.event.FMLServerStoppingEvent);
+    Code:
+       0: getstatic     #270                // Field fr/paladium/palamod/metrics/prometheus/PrometheusController.INSTANCE:Lfr/paladium/palamod/metrics/prometheus/PrometheusController;
+       3: invokevirtual #973                // Method fr/paladium/palamod/metrics/prometheus/PrometheusController.stop:()V
+       6: getstatic     #976                // Field fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+       9: ifnull        18
+      12: getstatic     #976                // Field fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.instance:Lfr/paladium/palamod/metrics/bigbrother/BigBrotherImpl;
+      15: invokevirtual #977                // Method fr/paladium/palamod/metrics/bigbrother/BigBrotherImpl.stop:()V
+      18: getstatic     #256                // Field fr/paladium/palamod/util/TPSTracker.INSTANCE:Lfr/paladium/palamod/util/TPSTracker;
+      21: invokevirtual #980                // Method fr/paladium/palamod/util/TPSTracker.cancel:()V
+      24: return
+
+  public void serverStart(cpw.mods.fml.common.event.FMLServerStartedEvent);
+    Code:
+       0: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+       3: aload_1
+       4: invokevirtual #986                // Method fr/paladium/palamod/kiwi/Kiwi.serverStarted:(Lcpw/mods/fml/common/event/FMLServerStartedEvent;)V
+       7: return
+
+  public static fr.paladium.palamod.kiwi.Kiwi getKiwi();
+    Code:
+       0: getstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+       3: areturn
+
+  public static fr.paladium.palamod.pulsar.PulseManager getPulseManager();
+    Code:
+       0: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+       3: areturn
+
+  public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper getNetwork();
+    Code:
+       0: getstatic     #995                // Field network:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+       3: areturn
+
+  public static cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper getNetHandler();
+    Code:
+       0: getstatic     #998                // Field netHandler:Lcpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+       3: areturn
+
+  static {};
+    Code:
+       0: new           #241                // class fr/paladium/palamod/pulsar/PulseManager
+       3: dup
+       4: new           #1001               // class fr/paladium/palamod/pulsar/configs/MConfigs
+       7: dup
+       8: ldc_w         #1003               // String palamod-modules
+      11: ldc_w         #1005               // String Disable the modules of the mod here
+      14: invokespecial #1007               // Method fr/paladium/palamod/pulsar/configs/MConfigs."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      17: invokespecial #1010               // Method fr/paladium/palamod/pulsar/PulseManager."<init>":(Lfr/paladium/palamod/pulsar/configs/IConfiguration;)V
+      20: putstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+      23: new           #210                // class fr/paladium/palamod/kiwi/Kiwi
+      26: dup
+      27: getstatic     #1012               // Field instance:Lfr/paladium/palamod/PalaMod;
+      30: getstatic     #239                // Field pulsar:Lfr/paladium/palamod/pulsar/PulseManager;
+      33: invokespecial #1015               // Method fr/paladium/palamod/kiwi/Kiwi."<init>":(Lfr/paladium/palamod/PalaMod;Lfr/paladium/palamod/pulsar/PulseManager;)V
+      36: putstatic     #208                // Field kiwi:Lfr/paladium/palamod/kiwi/Kiwi;
+      39: return
+}

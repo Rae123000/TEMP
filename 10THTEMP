@@ -1,0 +1,1326 @@
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $archive = "C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\mods\JobsReborn-1.120.1.pala"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $classes = @(
+>>     "fr/paladium/jobs/server/loader/dto/JobDataFile.class",
+>>     "fr/paladium/jobs/common/job/Job.class",
+>>     "fr/paladium/jobs/common/view/JobVariantView.class",
+>>     "fr/paladium/jobs/server/view/JobsViewFactory.class"
+>> )
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $directory = "$env:TEMP\JobsIconAnalysis"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> New-Item -ItemType Directory -Force -Path $directory | Out-Null
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($class in $classes) {
+>>     $entry = $zip.GetEntry($class)
+>>     if ($null -ne $entry) {
+>>         $destination = Join-Path $directory (Split-Path $class -Leaf)
+>>         [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $true)
+>>     }
+>> }
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $zip.Dispose()
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\COPILOTPALAREWORK>
+PS C:\Users\robli\Documents\COPILOTPALAREWORK> foreach ($class in $classes) {
+>>     $file = Join-Path $directory (Split-Path $class -Leaf)
+>>     if (Test-Path $file) {
+>>         Write-Host "`n========== $class ==========" -ForegroundColor Cyan
+>>         & $javap -p -c $file
+>>     }
+>> }
+
+========== fr/paladium/jobs/server/loader/dto/JobDataFile.class ==========
+Compiled from "JobDataFile.java"
+public class fr.paladium.jobs.server.loader.dto.JobDataFile {
+  private static final java.util.regex.Pattern COLOR_PATTERN;
+
+  private java.lang.String icon;
+
+  private java.lang.String name;
+
+  private java.lang.String color;
+
+  private fr.paladium.jobs.server.loader.dto.JobCurveFile curve;
+
+  private java.lang.String description;
+
+  public fr.paladium.jobs.server.loader.dto.JobDataFile();
+    Code:
+       0: aload_0
+       1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public int getRgb();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field color:Ljava/lang/String;
+       4: iconst_1
+       5: invokevirtual #30                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+       8: bipush        16
+      10: invokestatic  #36                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;I)I
+      13: ireturn
+
+  public fr.paladium.jobs.server.loader.dto.JobDataFile validate();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field name:Ljava/lang/String;
+       4: ifnull        20
+       7: aload_0
+       8: getfield      #41                 // Field name:Ljava/lang/String;
+      11: invokevirtual #45                 // Method java/lang/String.trim:()Ljava/lang/String;
+      14: invokevirtual #49                 // Method java/lang/String.isEmpty:()Z
+      17: ifeq          30
+      20: new           #51                 // class java/lang/IllegalStateException
+      23: dup
+      24: ldc           #53                 // String The 'name' is missing from data.json.
+      26: invokespecial #56                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      29: athrow
+      30: aload_0
+      31: getfield      #58                 // Field description:Ljava/lang/String;
+      34: ifnull        50
+      37: aload_0
+      38: getfield      #58                 // Field description:Ljava/lang/String;
+      41: invokevirtual #45                 // Method java/lang/String.trim:()Ljava/lang/String;
+      44: invokevirtual #49                 // Method java/lang/String.isEmpty:()Z
+      47: ifeq          60
+      50: new           #51                 // class java/lang/IllegalStateException
+      53: dup
+      54: ldc           #60                 // String The 'description' is missing from data.json.
+      56: invokespecial #56                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      59: athrow
+      60: aload_0
+      61: getfield      #62                 // Field icon:Ljava/lang/String;
+      64: ifnull        80
+      67: aload_0
+      68: getfield      #62                 // Field icon:Ljava/lang/String;
+      71: invokevirtual #45                 // Method java/lang/String.trim:()Ljava/lang/String;
+      74: invokevirtual #49                 // Method java/lang/String.isEmpty:()Z
+      77: ifeq          90
+      80: new           #51                 // class java/lang/IllegalStateException
+      83: dup
+      84: ldc           #64                 // String The 'icon' is missing from data.json.
+      86: invokespecial #56                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      89: athrow
+      90: aload_0
+      91: getfield      #24                 // Field color:Ljava/lang/String;
+      94: ifnull        113
+      97: getstatic     #66                 // Field COLOR_PATTERN:Ljava/util/regex/Pattern;
+     100: aload_0
+     101: getfield      #24                 // Field color:Ljava/lang/String;
+     104: invokevirtual #72                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+     107: invokevirtual #77                 // Method java/util/regex/Matcher.matches:()Z
+     110: ifne          150
+     113: new           #51                 // class java/lang/IllegalStateException
+     116: dup
+     117: new           #79                 // class java/lang/StringBuilder
+     120: dup
+     121: invokespecial #80                 // Method java/lang/StringBuilder."<init>":()V
+     124: ldc           #82                 // String The 'color' of data.json must match
+     126: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: getstatic     #66                 // Field COLOR_PATTERN:Ljava/util/regex/Pattern;
+     132: invokevirtual #89                 // Method java/util/regex/Pattern.pattern:()Ljava/lang/String;
+     135: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     138: ldc           #91                 // String .
+     140: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     143: invokevirtual #94                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     146: invokespecial #56                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     149: athrow
+     150: aload_0
+     151: getfield      #96                 // Field curve:Lfr/paladium/jobs/server/loader/dto/JobCurveFile;
+     154: ifnonnull     167
+     157: new           #51                 // class java/lang/IllegalStateException
+     160: dup
+     161: ldc           #98                 // String The 'curve' is missing from data.json.
+     163: invokespecial #56                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     166: athrow
+     167: aload_0
+     168: areturn
+
+  public java.lang.String getIcon();
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field icon:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getName();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field name:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getColor();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field color:Ljava/lang/String;
+       4: areturn
+
+  public fr.paladium.jobs.server.loader.dto.JobCurveFile getCurve();
+    Code:
+       0: aload_0
+       1: getfield      #96                 // Field curve:Lfr/paladium/jobs/server/loader/dto/JobCurveFile;
+       4: areturn
+
+  public java.lang.String getDescription();
+    Code:
+       0: aload_0
+       1: getfield      #58                 // Field description:Ljava/lang/String;
+       4: areturn
+
+  static {};
+    Code:
+       0: ldc           #107                // String ^#[0-9a-fA-F]{6}$
+       2: invokestatic  #111                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+       5: putstatic     #66                 // Field COLOR_PATTERN:Ljava/util/regex/Pattern;
+       8: return
+}
+
+========== fr/paladium/jobs/common/job/Job.class ==========
+Compiled from "Job.java"
+public final class fr.paladium.jobs.common.job.Job implements fr.paladium.jobs.api.common.job.IJob {
+  private final java.lang.String id;
+
+  private int color;
+
+  private fr.paladium.jobs.api.server.job.IJobCurve curve;
+
+  private java.lang.String icon;
+
+  private java.lang.String name;
+
+  private java.lang.String description;
+
+  private java.util.List<fr.paladium.jobs.api.server.reward.AJobReward> rewards;
+
+  private java.util.List<fr.paladium.jobs.api.server.experience.AJobExperience> experiences;
+
+  private java.util.List<fr.paladium.palaforgeutils.lib.type.TypeGroup<fr.paladium.jobs.api.server.experience.AJobExperience>> experienceGroups;
+
+  public static fr.paladium.jobs.common.job.Job create(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #35                 // String id is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: new           #2                  // class fr/paladium/jobs/common/job/Job
+      17: dup
+      18: aload_0
+      19: invokespecial #40                 // Method "<init>":(Ljava/lang/String;)V
+      22: areturn
+
+  public fr.paladium.jobs.api.server.job.IJobCurve getCurve();
+    Code:
+       0: aload_0
+       1: getfield      #48                 // Field curve:Lfr/paladium/jobs/api/server/job/IJobCurve;
+       4: areturn
+
+  public fr.paladium.jobs.common.job.Job color(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #53                 // Field color:I
+       5: aload_0
+       6: areturn
+
+  public java.util.List<fr.paladium.jobs.api.server.reward.AJobReward> getRewards();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field rewards:Ljava/util/List;
+       4: areturn
+
+  public fr.paladium.jobs.common.job.Job icon(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #59                 // String icon is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: putfield      #61                 // Field icon:Ljava/lang/String;
+      19: aload_0
+      20: areturn
+
+  public fr.paladium.jobs.common.job.Job name(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #63                 // String name is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: putfield      #65                 // Field name:Ljava/lang/String;
+      19: aload_0
+      20: areturn
+
+  public fr.paladium.jobs.common.job.Job description(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #67                 // String description is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: putfield      #69                 // Field description:Ljava/lang/String;
+      19: aload_0
+      20: areturn
+
+  public java.util.List<fr.paladium.jobs.api.server.experience.AJobExperience> getExperiences();
+    Code:
+       0: aload_0
+       1: getfield      #72                 // Field experiences:Ljava/util/List;
+       4: areturn
+
+  public java.util.List<fr.paladium.palaforgeutils.lib.type.TypeGroup<fr.paladium.jobs.api.server.experience.AJobExperience>> getExperienceGroups();
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field experienceGroups:Ljava/util/List;
+       4: areturn
+
+  public fr.paladium.jobs.common.job.Job curve(fr.paladium.jobs.api.server.job.IJobCurve);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #78                 // String curve is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: putfield      #48                 // Field curve:Lfr/paladium/jobs/api/server/job/IJobCurve;
+      19: aload_0
+      20: areturn
+
+  public fr.paladium.jobs.common.job.Job rewards(java.util.List<fr.paladium.jobs.api.server.reward.AJobReward>);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #81                 // String rewards is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: invokestatic  #87                 // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+      19: putfield      #57                 // Field rewards:Ljava/util/List;
+      22: aload_0
+      23: areturn
+
+  public fr.paladium.jobs.common.job.Job experiences(java.util.List<fr.paladium.palaforgeutils.lib.type.TypeGroup<fr.paladium.jobs.api.server.experience.AJobExperience>>);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #33                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #89                 // String groups is marked non-null but is null
+      10: invokespecial #39                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: aload_1
+      16: invokestatic  #87                 // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+      19: putfield      #75                 // Field experienceGroups:Ljava/util/List;
+      22: aload_0
+      23: aload_1
+      24: invokeinterface #95,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      29: invokedynamic #114,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      34: invokeinterface #120,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      39: invokestatic  #126                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+      42: invokeinterface #130,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      47: checkcast     #91                 // class java/util/List
+      50: invokestatic  #87                 // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+      53: putfield      #72                 // Field experiences:Ljava/util/List;
+      56: aload_0
+      57: areturn
+
+  public java.lang.String getId();
+    Code:
+       0: aload_0
+       1: getfield      #135                // Field id:Ljava/lang/String;
+       4: areturn
+
+  public int getColor();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field color:I
+       4: ireturn
+
+  public java.lang.String getIcon();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field icon:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getName();
+    Code:
+       0: aload_0
+       1: getfield      #65                 // Field name:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getDescription();
+    Code:
+       0: aload_0
+       1: getfield      #69                 // Field description:Ljava/lang/String;
+       4: areturn
+
+  private fr.paladium.jobs.common.job.Job(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokespecial #143                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: ldc           #145                // String
+       7: putfield      #61                 // Field icon:Ljava/lang/String;
+      10: aload_0
+      11: ldc           #145                // String
+      13: putfield      #65                 // Field name:Ljava/lang/String;
+      16: aload_0
+      17: ldc           #145                // String
+      19: putfield      #69                 // Field description:Ljava/lang/String;
+      22: aload_0
+      23: invokestatic  #148                // Method java/util/Collections.emptyList:()Ljava/util/List;
+      26: putfield      #57                 // Field rewards:Ljava/util/List;
+      29: aload_0
+      30: invokestatic  #148                // Method java/util/Collections.emptyList:()Ljava/util/List;
+      33: putfield      #72                 // Field experiences:Ljava/util/List;
+      36: aload_0
+      37: invokestatic  #148                // Method java/util/Collections.emptyList:()Ljava/util/List;
+      40: putfield      #75                 // Field experienceGroups:Ljava/util/List;
+      43: aload_0
+      44: aload_1
+      45: putfield      #135                // Field id:Ljava/lang/String;
+      48: return
+
+  private static java.util.stream.Stream lambda$experiences$0(fr.paladium.palaforgeutils.lib.type.TypeGroup);
+    Code:
+       0: aload_0
+       1: invokevirtual #153                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getVariants:()Ljava/util/List;
+       4: invokeinterface #95,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       9: areturn
+}
+
+========== fr/paladium/jobs/common/view/JobVariantView.class ==========
+Compiled from "JobVariantView.java"
+public final class fr.paladium.jobs.common.view.JobVariantView {
+  private final java.lang.String icon;
+
+  private final fr.paladium.jobs.api.common.target.JobTarget target;
+
+  public static fr.paladium.jobs.common.view.JobVariantView of(java.lang.String, fr.paladium.jobs.api.common.target.JobTarget);
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #14                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #16                 // String target is marked non-null but is null
+      10: invokespecial #20                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: new           #2                  // class fr/paladium/jobs/common/view/JobVariantView
+      17: dup
+      18: aload_0
+      19: aload_1
+      20: invokespecial #23                 // Method "<init>":(Ljava/lang/String;Lfr/paladium/jobs/api/common/target/JobTarget;)V
+      23: areturn
+
+  public java.lang.String getIcon();
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field icon:Ljava/lang/String;
+       4: areturn
+
+  public fr.paladium.jobs.api.common.target.JobTarget getTarget();
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field target:Lfr/paladium/jobs/api/common/target/JobTarget;
+       4: areturn
+
+  private fr.paladium.jobs.common.view.JobVariantView(java.lang.String, fr.paladium.jobs.api.common.target.JobTarget);
+    Code:
+       0: aload_0
+       1: invokespecial #36                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #27                 // Field icon:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #33                 // Field target:Lfr/paladium/jobs/api/common/target/JobTarget;
+      14: return
+}
+
+========== fr/paladium/jobs/server/view/JobsViewFactory.class ==========
+Compiled from "JobsViewFactory.java"
+public final class fr.paladium.jobs.server.view.JobsViewFactory {
+  public static fr.paladium.jobs.common.view.JobsView create(net.minecraft.entity.player.EntityPlayerMP);
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #35                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #37                 // String player is marked non-null but is null
+      10: invokespecial #41                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: invokestatic  #47                 // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Ljava/util/Optional;
+      18: astore_1
+      19: new           #49                 // class java/util/ArrayList
+      22: dup
+      23: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+      26: astore_2
+      27: invokestatic  #58                 // Method fr/paladium/jobs/api/common/job/JobsRegistry.inst:()Lfr/paladium/jobs/api/common/job/JobsRegistry;
+      30: invokevirtual #62                 // Method fr/paladium/jobs/api/common/job/JobsRegistry.getJobs:()Ljava/util/Collection;
+      33: invokeinterface #68,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      38: astore_3
+      39: aload_3
+      40: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      45: ifeq          362
+      48: aload_3
+      49: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      54: checkcast     #84                 // class fr/paladium/jobs/api/common/job/IJob
+      57: astore        4
+      59: aload_1
+      60: aload         4
+      62: invokedynamic #104,  0            // InvokeDynamic #0:apply:(Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/function/Function;
+      67: invokevirtual #108                // Method java/util/Optional.flatMap:(Ljava/util/function/Function;)Ljava/util/Optional;
+      70: astore        5
+      72: aload         5
+      74: invokedynamic #120,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      79: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      82: lconst_0
+      83: invokestatic  #129                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      86: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      89: checkcast     #125                // class java/lang/Long
+      92: invokevirtual #135                // Method java/lang/Long.longValue:()J
+      95: lstore        6
+      97: aload         5
+      99: invokedynamic #143,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+     104: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     107: iconst_1
+     108: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     111: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     114: checkcast     #145                // class java/lang/Integer
+     117: invokevirtual #151                // Method java/lang/Integer.intValue:()I
+     120: istore        8
+     122: new           #49                 // class java/util/ArrayList
+     125: dup
+     126: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+     129: astore        9
+     131: aload         4
+     133: invokeinterface #155,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getExperienceGroups:()Ljava/util/List;
+     138: invokeinterface #156,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     143: astore        10
+     145: aload         10
+     147: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     152: ifeq          188
+     155: aload         10
+     157: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     162: checkcast     #160                // class fr/paladium/palaforgeutils/lib/type/TypeGroup
+     165: astore        11
+     167: aload         9
+     169: aload_0
+     170: aload         11
+     172: lload         6
+     174: iload         8
+     176: invokestatic  #164                // Method experience:(Lnet/minecraft/entity/player/EntityPlayerMP;Lfr/paladium/palaforgeutils/lib/type/TypeGroup;JI)Lfr/paladium/jobs/common/view/JobExperienceView;
+     179: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     184: pop
+     185: goto          145
+     188: aload         9
+     190: invokedynamic #180,  0            // InvokeDynamic #3:applyAsLong:()Ljava/util/function/ToLongFunction;
+     195: invokestatic  #186                // InterfaceMethod java/util/Comparator.comparingLong:(Ljava/util/function/ToLongFunction;)Ljava/util/Comparator;
+     198: invokeinterface #190,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+     203: aload         5
+     205: invokevirtual #193                // Method java/util/Optional.isPresent:()Z
+     208: ifeq          223
+     211: invokestatic  #198                // Method fr/paladium/jobs/server/progression/JobsProgression.inst:()Lfr/paladium/jobs/server/progression/JobsProgression;
+     214: aload_0
+     215: aload         4
+     217: invokevirtual #202                // Method fr/paladium/jobs/server/progression/JobsProgression.getModifiers:(Lnet/minecraft/entity/player/EntityPlayerMP;Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/List;
+     220: goto          226
+     223: invokestatic  #207                // Method java/util/Collections.emptyList:()Ljava/util/List;
+     226: astore        10
+     228: aload_2
+     229: invokestatic  #211                // Method fr/paladium/jobs/common/view/JobView.builder:()Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     232: aload         4
+     234: invokeinterface #215,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getId:()Ljava/lang/String;
+     239: invokevirtual #219                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.id:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     242: aload_1
+     243: aload         4
+     245: invokedynamic #224,  0            // InvokeDynamic #4:apply:(Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/function/Function;
+     250: invokevirtual #108                // Method java/util/Optional.flatMap:(Ljava/util/function/Function;)Ljava/util/Optional;
+     253: aload         4
+     255: invokedynamic #230,  0            // InvokeDynamic #5:apply:(Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/function/Function;
+     260: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     263: iconst_0
+     264: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     267: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     270: checkcast     #145                // class java/lang/Integer
+     273: invokevirtual #151                // Method java/lang/Integer.intValue:()I
+     276: invokevirtual #234                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.claimable:(I)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     279: aload         4
+     281: iload         8
+     283: invokestatic  #238                // Method upcoming:(Lfr/paladium/jobs/api/common/job/IJob;I)Ljava/util/List;
+     286: invokevirtual #241                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.upcoming:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     289: aload         4
+     291: iconst_1
+     292: invokestatic  #245                // Method page:(Lfr/paladium/jobs/api/common/job/IJob;I)Lfr/paladium/jobs/common/view/JobRewardPageView;
+     295: invokevirtual #249                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.rewardPage:(Lfr/paladium/jobs/common/view/JobRewardPageView;)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     298: aload         10
+     300: invokestatic  #255                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getFlatBonus:(Ljava/util/Collection;)D
+     303: invokevirtual #259                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.flat:(D)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     306: aload         10
+     308: invokestatic  #262                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getPercentBonus:(Ljava/util/Collection;)D
+     311: invokevirtual #265                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.bonus:(D)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     314: aload         10
+     316: invokeinterface #269,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     321: invokedynamic #276,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+     326: invokeinterface #281,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     331: invokestatic  #287                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+     334: invokeinterface #291,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     339: checkcast     #72                 // class java/util/List
+     342: invokevirtual #294                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.modifiers:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     345: aload         9
+     347: invokevirtual #297                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.experiences:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobView$JobViewBuilder;
+     350: invokevirtual #301                // Method fr/paladium/jobs/common/view/JobView$JobViewBuilder.build:()Lfr/paladium/jobs/common/view/JobView;
+     353: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     358: pop
+     359: goto          39
+     362: aload_2
+     363: invokestatic  #307                // Method fr/paladium/jobs/common/view/JobsView.of:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobsView;
+     366: areturn
+
+  public static fr.paladium.jobs.common.view.JobRewardPageView page(fr.paladium.jobs.api.common.job.IJob, int);
+    Code:
+       0: aload_0
+       1: ifnonnull     15
+       4: new           #35                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #330                // String job is marked non-null but is null
+      11: invokespecial #41                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: new           #49                 // class java/util/ArrayList
+      18: dup
+      19: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+      22: astore_2
+      23: iconst_1
+      24: iload_1
+      25: invokestatic  #336                // Method java/lang/Math.max:(II)I
+      28: istore_3
+      29: iload_3
+      30: sipush        1000
+      33: iadd
+      34: istore        4
+      36: iload_3
+      37: iload         4
+      39: if_icmpge     152
+      42: aload_2
+      43: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+      48: bipush        12
+      50: if_icmpge     152
+      53: new           #49                 // class java/util/ArrayList
+      56: dup
+      57: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+      60: astore        5
+      62: aload_0
+      63: invokeinterface #342,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getRewards:()Ljava/util/List;
+      68: invokeinterface #156,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      73: astore        6
+      75: aload         6
+      77: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      82: ifeq          123
+      85: aload         6
+      87: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      92: checkcast     #344                // class fr/paladium/jobs/api/server/reward/AJobReward
+      95: astore        7
+      97: aload         7
+      99: iload_3
+     100: invokevirtual #348                // Method fr/paladium/jobs/api/server/reward/AJobReward.matches:(I)Z
+     103: ifeq          120
+     106: aload         5
+     108: aload         7
+     110: iload_3
+     111: invokestatic  #352                // Method reward:(Lfr/paladium/jobs/api/server/reward/AJobReward;I)Lfr/paladium/jobs/common/view/JobRewardView;
+     114: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     119: pop
+     120: goto          75
+     123: aload         5
+     125: invokeinterface #355,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     130: ifne          146
+     133: aload_2
+     134: iload_3
+     135: aload         5
+     137: invokestatic  #360                // Method fr/paladium/jobs/common/view/JobRewardLevelView.of:(ILjava/util/List;)Lfr/paladium/jobs/common/view/JobRewardLevelView;
+     140: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     145: pop
+     146: iinc          3, 1
+     149: goto          36
+     152: iload_3
+     153: aload_2
+     154: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+     159: bipush        12
+     161: if_icmpge     168
+     164: iconst_1
+     165: goto          169
+     168: iconst_0
+     169: aload_2
+     170: invokestatic  #365                // Method fr/paladium/jobs/common/view/JobRewardPageView.of:(IZLjava/util/List;)Lfr/paladium/jobs/common/view/JobRewardPageView;
+     173: areturn
+
+  private static fr.paladium.jobs.common.view.JobExperienceView experience(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.palaforgeutils.lib.type.TypeGroup<fr.paladium.jobs.api.server.experience.AJobExperience>, long, int);
+    Code:
+       0: aload_1
+       1: invokevirtual #375                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getVariants:()Ljava/util/List;
+       4: iconst_0
+       5: invokeinterface #378,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      10: checkcast     #380                // class fr/paladium/jobs/api/server/experience/AJobExperience
+      13: astore        5
+      15: new           #49                 // class java/util/ArrayList
+      18: dup
+      19: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+      22: astore        6
+      24: aload         5
+      26: invokevirtual #384                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getRequirements:()Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+      29: ifnull        131
+      32: aload         5
+      34: invokevirtual #384                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getRequirements:()Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+      37: aload_0
+      38: aload         5
+      40: lload_2
+      41: iload         4
+      43: invokestatic  #388                // Method context:(Lnet/minecraft/entity/player/EntityPlayerMP;Lfr/paladium/jobs/api/server/experience/AJobExperience;JI)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+      46: invokestatic  #393                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementView.of:(Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;)Lfr/paladium/palaforgeutils/lib/requirement/RequirementView;
+      49: astore        7
+      51: ldc_w         #395                // String all
+      54: aload         7
+      56: invokevirtual #398                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementView.getType:()Ljava/lang/String;
+      59: invokevirtual #403                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      62: ifeq          73
+      65: aload         7
+      67: invokevirtual #406                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementView.getChildren:()Ljava/util/List;
+      70: goto          78
+      73: aload         7
+      75: invokestatic  #410                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      78: invokeinterface #156,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      83: astore        8
+      85: aload         8
+      87: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      92: ifeq          131
+      95: aload         8
+      97: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     102: checkcast     #390                // class fr/paladium/palaforgeutils/lib/requirement/RequirementView
+     105: astore        9
+     107: aload         6
+     109: aload         9
+     111: invokevirtual #413                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementView.isMet:()Z
+     114: aload         9
+     116: invokevirtual #416                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementView.getName:()Ljava/lang/String;
+     119: invokestatic  #421                // Method fr/paladium/jobs/common/view/JobRequirementView.of:(ZLjava/lang/String;)Lfr/paladium/jobs/common/view/JobRequirementView;
+     122: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     127: pop
+     128: goto          85
+     131: aload         5
+     133: invokevirtual #424                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getExperience:()Lfr/paladium/palaforgeutils/lib/expression/Expression;
+     136: ldc_w         #425                // String xp
+     139: lload_2
+     140: l2d
+     141: invokevirtual #429                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+     144: ldc_w         #430                // String level
+     147: iload         4
+     149: i2d
+     150: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+     153: astore        7
+     155: aload         5
+     157: invokevirtual #435                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getVariables:()[Ljava/lang/String;
+     160: astore        8
+     162: aload         8
+     164: arraylength
+     165: istore        9
+     167: iconst_0
+     168: istore        10
+     170: iload         10
+     172: iload         9
+     174: if_icmpge     199
+     177: aload         8
+     179: iload         10
+     181: aaload
+     182: astore        11
+     184: aload         7
+     186: aload         11
+     188: dconst_1
+     189: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+     192: pop
+     193: iinc          10, 1
+     196: goto          170
+     199: aload         5
+     201: invokevirtual #440                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getBounds:()Ljava/util/List;
+     204: invokeinterface #269,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     209: aload         7
+     211: aload         5
+     213: invokedynamic #452,  0            // InvokeDynamic #7:test:(Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;Lfr/paladium/jobs/api/server/experience/AJobExperience;)Ljava/util/function/Predicate;
+     218: invokeinterface #456,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     223: invokestatic  #287                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+     226: invokeinterface #291,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     231: checkcast     #72                 // class java/util/List
+     234: astore        8
+     236: iconst_2
+     237: newarray       double
+     239: dup
+     240: iconst_0
+     241: ldc2_w        #457                // double 1.7976931348623157E308d
+     244: dastore
+     245: dup
+     246: iconst_1
+     247: ldc2_w        #459                // double -1.7976931348623157E308d
+     250: dastore
+     251: astore        9
+     253: aload         7
+     255: aload         8
+     257: iconst_0
+     258: aload         9
+     260: invokestatic  #464                // Method sample:(Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;Ljava/util/List;I[D)V
+     263: aload         8
+     265: invokeinterface #269,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     270: invokedynamic #473,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+     275: invokeinterface #281,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     280: invokestatic  #287                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+     283: invokeinterface #291,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     288: checkcast     #72                 // class java/util/List
+     291: astore        10
+     293: invokestatic  #476                // Method fr/paladium/jobs/common/view/JobExperienceView.builder:()Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     296: aload_1
+     297: invokedynamic #484,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+     302: invokevirtual #487                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.resolve:(Ljava/util/function/Function;)Ljava/util/Optional;
+     305: invokedynamic #494,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+     310: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     313: aconst_null
+     314: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     317: checkcast     #400                // class java/lang/String
+     320: invokevirtual #497                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.icon:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     323: aload_1
+     324: invokevirtual #500                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getParent:()Ljava/lang/Object;
+     327: checkcast     #380                // class fr/paladium/jobs/api/server/experience/AJobExperience
+     330: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+     333: invokestatic  #505                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+     336: aload         5
+     338: invokevirtual #508                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getDisplayTitle:()Ljava/lang/String;
+     341: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     344: checkcast     #400                // class java/lang/String
+     347: invokevirtual #511                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.name:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     350: aload         6
+     352: invokeinterface #269,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     357: invokedynamic #520,  0            // InvokeDynamic #11:test:()Ljava/util/function/Predicate;
+     362: invokeinterface #524,  2          // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+     367: invokevirtual #528                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.locked:(Z)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     370: aload         9
+     372: iconst_0
+     373: daload
+     374: invokestatic  #532                // Method java/lang/Math.round:(D)J
+     377: invokevirtual #535                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.experience:(J)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     380: aload         9
+     382: iconst_1
+     383: daload
+     384: invokestatic  #532                // Method java/lang/Math.round:(D)J
+     387: invokevirtual #538                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.maximum:(J)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     390: aload         10
+     392: invokeinterface #355,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     397: ifeq          404
+     400: aconst_null
+     401: goto          512
+     404: new           #542                // class java/lang/StringBuilder
+     407: dup
+     408: invokespecial #543                // Method java/lang/StringBuilder."<init>":()V
+     411: ldc_w         #545                // String Selon
+     414: invokevirtual #549                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     417: aload         10
+     419: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+     424: iconst_1
+     425: if_icmpne     442
+     428: aload         10
+     430: iconst_0
+     431: invokeinterface #378,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     436: checkcast     #400                // class java/lang/String
+     439: goto          506
+     442: new           #542                // class java/lang/StringBuilder
+     445: dup
+     446: invokespecial #543                // Method java/lang/StringBuilder."<init>":()V
+     449: ldc_w         #551                // String ,
+     452: aload         10
+     454: iconst_0
+     455: aload         10
+     457: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+     462: iconst_1
+     463: isub
+     464: invokeinterface #555,  3          // InterfaceMethod java/util/List.subList:(II)Ljava/util/List;
+     469: invokestatic  #559                // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+     472: invokevirtual #549                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     475: ldc_w         #561                // String  et
+     478: invokevirtual #549                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     481: aload         10
+     483: aload         10
+     485: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+     490: iconst_1
+     491: isub
+     492: invokeinterface #378,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     497: checkcast     #400                // class java/lang/String
+     500: invokevirtual #549                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     503: invokevirtual #564                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     506: invokevirtual #549                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     509: invokevirtual #564                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     512: invokevirtual #567                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.factors:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     515: aload_1
+     516: invokevirtual #500                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getParent:()Ljava/lang/Object;
+     519: checkcast     #380                // class fr/paladium/jobs/api/server/experience/AJobExperience
+     522: invokevirtual #570                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getDescription:()Ljava/lang/String;
+     525: invokevirtual #573                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.description:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     528: aload_1
+     529: invokevirtual #375                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getVariants:()Ljava/util/List;
+     532: invokeinterface #269,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     537: aload_1
+     538: invokedynamic #583,  0            // InvokeDynamic #12:apply:(Lfr/paladium/palaforgeutils/lib/type/TypeGroup;)Ljava/util/function/Function;
+     543: invokeinterface #281,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     548: invokestatic  #287                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+     551: invokeinterface #291,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     556: checkcast     #72                 // class java/util/List
+     559: invokevirtual #587                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.variants:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     562: aload         6
+     564: invokevirtual #590                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.requirements:(Ljava/util/List;)Lfr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder;
+     567: invokevirtual #593                // Method fr/paladium/jobs/common/view/JobExperienceView$JobExperienceViewBuilder.build:()Lfr/paladium/jobs/common/view/JobExperienceView;
+     570: areturn
+
+  private static boolean isEffective(fr.paladium.palaforgeutils.lib.expression.Expression$Scope, java.util.List<fr.paladium.jobs.api.server.experience.JobExperienceBound>, fr.paladium.jobs.api.server.experience.JobExperienceBound);
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: iload_3
+       3: iconst_2
+       4: if_icmpgt     127
+       7: aload_1
+       8: invokeinterface #156,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      13: astore        4
+      15: aload         4
+      17: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      22: ifeq          74
+      25: aload         4
+      27: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #466                // class fr/paladium/jobs/api/server/experience/JobExperienceBound
+      35: astore        5
+      37: aload_0
+      38: aload         5
+      40: invokevirtual #611                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getVariable:()Ljava/lang/String;
+      43: aload         5
+      45: invokevirtual #615                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMin:()D
+      48: aload         5
+      50: invokevirtual #618                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMax:()D
+      53: aload         5
+      55: invokevirtual #615                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMin:()D
+      58: dsub
+      59: iload_3
+      60: i2d
+      61: dmul
+      62: ldc2_w        #619                // double 2.0d
+      65: ddiv
+      66: dadd
+      67: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+      70: pop
+      71: goto          15
+      74: aload_0
+      75: aload_2
+      76: invokevirtual #611                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getVariable:()Ljava/lang/String;
+      79: aload_2
+      80: invokevirtual #615                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMin:()D
+      83: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+      86: invokevirtual #623                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.evaluate:()D
+      89: dstore        4
+      91: aload_0
+      92: aload_2
+      93: invokevirtual #611                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getVariable:()Ljava/lang/String;
+      96: aload_2
+      97: invokevirtual #618                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMax:()D
+     100: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+     103: invokevirtual #623                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.evaluate:()D
+     106: dload         4
+     108: dsub
+     109: invokestatic  #627                // Method java/lang/Math.abs:(D)D
+     112: ldc2_w        #628                // double 1.0E-6d
+     115: dcmpl
+     116: ifle          121
+     119: iconst_1
+     120: ireturn
+     121: iinc          3, 1
+     124: goto          2
+     127: iconst_0
+     128: ireturn
+
+  private static void sample(fr.paladium.palaforgeutils.lib.expression.Expression$Scope, java.util.List<fr.paladium.jobs.api.server.experience.JobExperienceBound>, int, double[]);
+    Code:
+       0: iload_2
+       1: aload_1
+       2: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+       7: if_icmpne     39
+      10: aload_0
+      11: invokevirtual #623                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.evaluate:()D
+      14: dstore        4
+      16: aload_3
+      17: iconst_0
+      18: aload_3
+      19: iconst_0
+      20: daload
+      21: dload         4
+      23: invokestatic  #639                // Method java/lang/Math.min:(DD)D
+      26: dastore
+      27: aload_3
+      28: iconst_1
+      29: aload_3
+      30: iconst_1
+      31: daload
+      32: dload         4
+      34: invokestatic  #641                // Method java/lang/Math.max:(DD)D
+      37: dastore
+      38: return
+      39: aload_1
+      40: iload_2
+      41: invokeinterface #378,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      46: checkcast     #466                // class fr/paladium/jobs/api/server/experience/JobExperienceBound
+      49: astore        4
+      51: iconst_0
+      52: istore        5
+      54: iload         5
+      56: bipush        8
+      58: if_icmpgt     111
+      61: aload_0
+      62: aload         4
+      64: invokevirtual #611                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getVariable:()Ljava/lang/String;
+      67: aload         4
+      69: invokevirtual #615                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMin:()D
+      72: aload         4
+      74: invokevirtual #618                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMax:()D
+      77: aload         4
+      79: invokevirtual #615                // Method fr/paladium/jobs/api/server/experience/JobExperienceBound.getMin:()D
+      82: dsub
+      83: iload         5
+      85: i2d
+      86: dmul
+      87: ldc2_w        #642                // double 8.0d
+      90: ddiv
+      91: dadd
+      92: invokevirtual #431                // Method fr/paladium/palaforgeutils/lib/expression/Expression$Scope.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+      95: pop
+      96: aload_0
+      97: aload_1
+      98: iload_2
+      99: iconst_1
+     100: iadd
+     101: aload_3
+     102: invokestatic  #464                // Method sample:(Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;Ljava/util/List;I[D)V
+     105: iinc          5, 1
+     108: goto          54
+     111: return
+
+  private static fr.paladium.jobs.api.common.target.JobTarget target(fr.paladium.palaforgeutils.lib.type.TypeGroup<fr.paladium.jobs.api.server.experience.AJobExperience>, fr.paladium.jobs.api.server.experience.AJobExperience);
+    Code:
+       0: aload_0
+       1: invokevirtual #650                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.isGrouped:()Z
+       4: ifeq          60
+       7: aload_1
+       8: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+      11: ifnull        60
+      14: aload_1
+      15: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+      18: aload_0
+      19: invokevirtual #500                // Method fr/paladium/palaforgeutils/lib/type/TypeGroup.getParent:()Ljava/lang/Object;
+      22: checkcast     #380                // class fr/paladium/jobs/api/server/experience/AJobExperience
+      25: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+      28: invokevirtual #403                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      31: ifne          60
+      34: aload_1
+      35: invokevirtual #653                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getTarget:()Ljava/util/Optional;
+      38: aload_1
+      39: invokedynamic #663,  0            // InvokeDynamic #13:apply:(Lfr/paladium/jobs/api/server/experience/AJobExperience;)Ljava/util/function/Function;
+      44: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      47: aload_1
+      48: invokedynamic #674,  0            // InvokeDynamic #14:get:(Lfr/paladium/jobs/api/server/experience/AJobExperience;)Ljava/util/function/Supplier;
+      53: invokevirtual #678                // Method java/util/Optional.orElseGet:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+      56: checkcast     #680                // class fr/paladium/jobs/api/common/target/JobTarget
+      59: areturn
+      60: aload_1
+      61: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+      64: invokestatic  #505                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+      67: aload_1
+      68: invokevirtual #508                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getDisplayTitle:()Ljava/lang/String;
+      71: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      74: checkcast     #400                // class java/lang/String
+      77: astore_2
+      78: aload_1
+      79: invokevirtual #653                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getTarget:()Ljava/util/Optional;
+      82: aload_2
+      83: invokedynamic #688,  0            // InvokeDynamic #15:apply:(Ljava/lang/String;)Ljava/util/function/Function;
+      88: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      91: aload_2
+      92: invokedynamic #696,  0            // InvokeDynamic #16:get:(Ljava/lang/String;)Ljava/util/function/Supplier;
+      97: invokevirtual #678                // Method java/util/Optional.orElseGet:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+     100: checkcast     #680                // class fr/paladium/jobs/api/common/target/JobTarget
+     103: areturn
+
+  private static java.util.List<fr.paladium.jobs.common.view.JobRewardView> upcoming(fr.paladium.jobs.api.common.job.IJob, int);
+    Code:
+       0: new           #49                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #52                 // Method java/util/ArrayList."<init>":()V
+       7: astore_2
+       8: iload_1
+       9: iconst_1
+      10: iadd
+      11: istore_3
+      12: iload_3
+      13: iload_1
+      14: bipush        100
+      16: iadd
+      17: if_icmpgt     106
+      20: aload_2
+      21: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+      26: iconst_2
+      27: if_icmpge     106
+      30: aload_0
+      31: invokeinterface #342,  1          // InterfaceMethod fr/paladium/jobs/api/common/job/IJob.getRewards:()Ljava/util/List;
+      36: invokeinterface #156,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      41: astore        4
+      43: aload         4
+      45: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      50: ifeq          100
+      53: aload         4
+      55: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      60: checkcast     #344                // class fr/paladium/jobs/api/server/reward/AJobReward
+      63: astore        5
+      65: aload_2
+      66: invokeinterface #339,  1          // InterfaceMethod java/util/List.size:()I
+      71: iconst_2
+      72: if_icmpge     97
+      75: aload         5
+      77: iload_3
+      78: invokevirtual #348                // Method fr/paladium/jobs/api/server/reward/AJobReward.matches:(I)Z
+      81: ifeq          97
+      84: aload_2
+      85: aload         5
+      87: iload_3
+      88: invokestatic  #352                // Method reward:(Lfr/paladium/jobs/api/server/reward/AJobReward;I)Lfr/paladium/jobs/common/view/JobRewardView;
+      91: invokeinterface #168,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      96: pop
+      97: goto          43
+     100: iinc          3, 1
+     103: goto          12
+     106: aload_2
+     107: areturn
+
+  private static fr.paladium.jobs.common.view.JobRewardView reward(fr.paladium.jobs.api.server.reward.AJobReward, int);
+    Code:
+       0: invokestatic  #700                // Method fr/paladium/jobs/common/view/JobRewardView.builder:()Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+       3: iload_1
+       4: invokevirtual #703                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.level:(I)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+       7: aload_0
+       8: iload_1
+       9: invokevirtual #706                // Method fr/paladium/jobs/api/server/reward/AJobReward.getDisplayIcon:(I)Ljava/util/Optional;
+      12: invokedynamic #494,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+      17: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      20: aconst_null
+      21: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      24: checkcast     #400                // class java/lang/String
+      27: invokevirtual #709                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.icon:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+      30: aload_0
+      31: iload_1
+      32: invokevirtual #713                // Method fr/paladium/jobs/api/server/reward/AJobReward.getDisplayName:(I)Ljava/lang/String;
+      35: invokevirtual #715                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.name:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+      38: aload_0
+      39: iload_1
+      40: invokevirtual #717                // Method fr/paladium/jobs/api/server/reward/AJobReward.getDisplayTitle:(I)Ljava/lang/String;
+      43: invokevirtual #720                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.title:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+      46: aload_0
+      47: iload_1
+      48: invokevirtual #723                // Method fr/paladium/jobs/api/server/reward/AJobReward.getDisplaySubtitle:(I)Ljava/lang/String;
+      51: invokevirtual #726                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.subtitle:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+      54: aload_0
+      55: iload_1
+      56: invokevirtual #729                // Method fr/paladium/jobs/api/server/reward/AJobReward.getDisplayDescription:(I)Ljava/lang/String;
+      59: invokevirtual #731                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.description:(Ljava/lang/String;)Lfr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder;
+      62: invokevirtual #734                // Method fr/paladium/jobs/common/view/JobRewardView$JobRewardViewBuilder.build:()Lfr/paladium/jobs/common/view/JobRewardView;
+      65: areturn
+
+  private static fr.paladium.palaforgeutils.lib.requirement.RequirementContext context(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.jobs.api.server.experience.AJobExperience, long, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #739                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementContext.create:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+       4: aload_1
+       5: invokevirtual #742                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getScope:()Ljava/lang/String;
+       8: invokevirtual #746                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementContext.scope:(Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+      11: ldc_w         #425                // String xp
+      14: lload_2
+      15: l2d
+      16: invokevirtual #749                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementContext.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+      19: ldc_w         #430                // String level
+      22: iload         4
+      24: i2d
+      25: invokevirtual #749                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementContext.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+      28: astore        5
+      30: aload_1
+      31: invokevirtual #435                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getVariables:()[Ljava/lang/String;
+      34: astore        6
+      36: aload         6
+      38: arraylength
+      39: istore        7
+      41: iconst_0
+      42: istore        8
+      44: iload         8
+      46: iload         7
+      48: if_icmpge     73
+      51: aload         6
+      53: iload         8
+      55: aaload
+      56: astore        9
+      58: aload         5
+      60: aload         9
+      62: dconst_1
+      63: invokevirtual #749                // Method fr/paladium/palaforgeutils/lib/requirement/RequirementContext.variable:(Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;
+      66: pop
+      67: iinc          8, 1
+      70: goto          44
+      73: aload         5
+      75: areturn
+
+  private static java.lang.String icon(fr.paladium.palaforgeutils.lib.icon.AIcon);
+    Code:
+       0: invokestatic  #756                // Method fr/paladium/palaforgeutils/lib/packet/utils/PacketSerialUtils.getGson:()Lcom/google/gson/Gson;
+       3: aload_0
+       4: ldc_w         #758                // class fr/paladium/palaforgeutils/lib/icon/AIcon
+       7: invokevirtual #764                // Method com/google/gson/Gson.toJson:(Ljava/lang/Object;Ljava/lang/reflect/Type;)Ljava/lang/String;
+      10: areturn
+
+  private fr.paladium.jobs.server.view.JobsViewFactory();
+    Code:
+       0: aload_0
+       1: invokespecial #766                // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static fr.paladium.jobs.api.common.target.JobTarget lambda$target$10(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #771                // Method fr/paladium/jobs/api/common/target/JobTarget.text:(Ljava/lang/String;)Lfr/paladium/jobs/api/common/target/JobTarget;
+       4: areturn
+
+  private static fr.paladium.jobs.api.common.target.JobTarget lambda$target$9(java.lang.String, fr.paladium.jobs.api.common.target.JobTarget);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #774                // Method fr/paladium/jobs/api/common/target/JobTarget.withFallback:(Ljava/lang/String;)Lfr/paladium/jobs/api/common/target/JobTarget;
+       5: invokevirtual #776                // Method fr/paladium/jobs/api/common/target/JobTarget.resolve:()Lfr/paladium/jobs/api/common/target/JobTarget;
+       8: areturn
+
+  private static fr.paladium.jobs.api.common.target.JobTarget lambda$target$8(fr.paladium.jobs.api.server.experience.AJobExperience);
+    Code:
+       0: aload_0
+       1: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+       4: invokestatic  #771                // Method fr/paladium/jobs/api/common/target/JobTarget.text:(Ljava/lang/String;)Lfr/paladium/jobs/api/common/target/JobTarget;
+       7: areturn
+
+  private static fr.paladium.jobs.api.common.target.JobTarget lambda$target$7(fr.paladium.jobs.api.server.experience.AJobExperience, fr.paladium.jobs.api.common.target.JobTarget);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #501                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getName:()Ljava/lang/String;
+       5: invokevirtual #780                // Method fr/paladium/jobs/api/common/target/JobTarget.withName:(Ljava/lang/String;)Lfr/paladium/jobs/api/common/target/JobTarget;
+       8: invokevirtual #776                // Method fr/paladium/jobs/api/common/target/JobTarget.resolve:()Lfr/paladium/jobs/api/common/target/JobTarget;
+      11: areturn
+
+  private static fr.paladium.jobs.common.view.JobVariantView lambda$experience$6(fr.paladium.palaforgeutils.lib.type.TypeGroup, fr.paladium.jobs.api.server.experience.AJobExperience);
+    Code:
+       0: aload_1
+       1: invokevirtual #480                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getDisplayIcon:()Ljava/util/Optional;
+       4: invokedynamic #494,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+       9: invokevirtual #123                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      12: aconst_null
+      13: invokevirtual #132                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: checkcast     #400                // class java/lang/String
+      19: aload_0
+      20: aload_1
+      21: invokestatic  #782                // Method target:(Lfr/paladium/palaforgeutils/lib/type/TypeGroup;Lfr/paladium/jobs/api/server/experience/AJobExperience;)Lfr/paladium/jobs/api/common/target/JobTarget;
+      24: invokestatic  #787                // Method fr/paladium/jobs/common/view/JobVariantView.of:(Ljava/lang/String;Lfr/paladium/jobs/api/common/target/JobTarget;)Lfr/paladium/jobs/common/view/JobVariantView;
+      27: areturn
+
+  private static boolean lambda$experience$5(fr.paladium.jobs.common.view.JobRequirementView);
+    Code:
+       0: aload_0
+       1: invokevirtual #788                // Method fr/paladium/jobs/common/view/JobRequirementView.isMet:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private static boolean lambda$experience$4(fr.paladium.palaforgeutils.lib.expression.Expression$Scope, fr.paladium.jobs.api.server.experience.AJobExperience, fr.paladium.jobs.api.server.experience.JobExperienceBound);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #440                // Method fr/paladium/jobs/api/server/experience/AJobExperience.getBounds:()Ljava/util/List;
+       5: aload_2
+       6: invokestatic  #792                // Method isEffective:(Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;Ljava/util/List;Lfr/paladium/jobs/api/server/experience/JobExperienceBound;)Z
+       9: ireturn
+
+  private static fr.paladium.jobs.common.view.JobModifierView lambda$create$3(fr.paladium.jobs.api.server.modifier.JobModifierValue);
+    Code:
+       0: aload_0
+       1: invokevirtual #796                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getModifier:()Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+       4: invokevirtual #799                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.getName:()Ljava/lang/String;
+       7: aload_0
+       8: invokevirtual #802                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getDisplayValue:()Ljava/lang/String;
+      11: aload_0
+      12: invokevirtual #796                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getModifier:()Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      15: invokevirtual #805                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.getExpiration:()J
+      18: lconst_0
+      19: lcmp
+      20: ifgt          27
+      23: lconst_0
+      24: goto          42
+      27: lconst_1
+      28: aload_0
+      29: invokevirtual #796                // Method fr/paladium/jobs/api/server/modifier/JobModifierValue.getModifier:()Lfr/paladium/jobs/api/server/modifier/AJobModifier;
+      32: invokevirtual #805                // Method fr/paladium/jobs/api/server/modifier/AJobModifier.getExpiration:()J
+      35: invokestatic  #810                // Method fr/paladium/palaforgeutils/lib/time/UniversalTimeUtils.now:()J
+      38: lsub
+      39: invokestatic  #813                // Method java/lang/Math.max:(JJ)J
+      42: invokestatic  #818                // Method fr/paladium/jobs/common/view/JobModifierView.of:(Ljava/lang/String;Ljava/lang/String;J)Lfr/paladium/jobs/common/view/JobModifierView;
+      45: areturn
+
+  private static java.lang.Integer lambda$create$2(fr.paladium.jobs.api.common.job.IJob, fr.paladium.jobs.api.common.data.IJobData);
+    Code:
+       0: invokestatic  #824                // Method fr/paladium/jobs/server/reward/JobRewardService.inst:()Lfr/paladium/jobs/server/reward/JobRewardService;
+       3: aload_0
+       4: aload_1
+       5: invokevirtual #828                // Method fr/paladium/jobs/server/reward/JobRewardService.getClaimable:(Lfr/paladium/jobs/api/common/job/IJob;Lfr/paladium/jobs/api/common/data/IJobData;)I
+       8: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      11: areturn
+
+  private static java.util.Optional lambda$create$1(fr.paladium.jobs.api.common.job.IJob, fr.paladium.jobs.api.common.player.IJobsPlayer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #833,  2          // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.getData:(Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/Optional;
+       7: areturn
+
+  private static java.util.Optional lambda$create$0(fr.paladium.jobs.api.common.job.IJob, fr.paladium.jobs.api.common.player.IJobsPlayer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #833,  2          // InterfaceMethod fr/paladium/jobs/api/common/player/IJobsPlayer.getData:(Lfr/paladium/jobs/api/common/job/IJob;)Ljava/util/Optional;
+       7: areturn
+}

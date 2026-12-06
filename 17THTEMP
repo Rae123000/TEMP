@@ -1,0 +1,2254 @@
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $archive = "C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\mods\JobsReborn-1.120.1.pala"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $temp = "$env:TEMP\JobsConfigClasses"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $classes = @(
+>>     "fr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig.class",
+>>     "fr/paladium/jobs/module/botanist/server/config/impl/BotanistAmbienceConfig.class",
+>>     "fr/paladium/jobs/module/botanist/server/config/impl/BotanistCentrifugeItemConfig.class",
+>>     "fr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleConfig.class",
+>>     "fr/paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig.class",
+>>     "fr/paladium/jobs/module/miner/server/config/impl/stratum/MinerStratumConfig.class",
+>>     "fr/paladium/jobs/module/miner/server/config/impl/pog/MinerPogConfig.class"
+>> )
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> foreach ($path in $classes) {
+>>     $entry = $zip.GetEntry($path)
+>>
+>>     if ($null -eq $entry) {
+>>         Write-Host "`nINTROUVABLE : $path" -ForegroundColor Yellow
+>>         continue
+>>     }
+>>
+>>     $output = Join-Path $temp ($path -replace '/', '\')
+>>     New-Item -ItemType Directory -Force -Path (Split-Path $output) | Out-Null
+>>     [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $output, $true)
+>>
+>>     $className = $path -replace '\.class$', '' -replace '/', '.'
+>>
+>>     Write-Host "`n========== $className ==========" -ForegroundColor Cyan
+>>
+>>     & $javap -classpath $temp -p -c $className |
+>>         Select-String -Pattern 'private |public .*;|getfield|putfield|ldc.*String|JsonAdapter|SerializedName|compile\(' -Context 1,3
+>> }
+
+========== fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig ==========
+
+  public class fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig {
+>   private java.lang.String fuel;
+
+>   private fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig$Durations durations;
+
+>   private transient net.minecraft.item.ItemStack fuelStack;
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig compile();
+      Code:
+         0: aload_0
+>        1: getfield      #25                 // Field fuel:Ljava/lang/String;
+         4: ifnull        20
+         7: aload_0
+>        8: getfield      #25                 // Field fuel:Ljava/lang/String;
+        11: invokevirtual #31                 // Method java/lang/String.trim:()Ljava/lang/String;
+        14: invokevirtual #35                 // Method java/lang/String.isEmpty:()Z
+        17: ifeq          30
+        23: dup
+>       24: ldc           #39                 // String The scanner is missing its 'fuel'.
+        26: invokespecial #42                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        29: athrow
+        30: aload_0
+        31: aload_0
+>       32: getfield      #25                 // Field fuel:Ljava/lang/String;
+        35: invokevirtual #31                 // Method java/lang/String.trim:()Ljava/lang/String;
+        38: invokestatic  #48                 // Method
+fr/paladium/palaforgeutils/lib/registry/RegistryLookup.stack:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+>       41: putfield      #50                 // Field fuelStack:Lnet/minecraft/item/ItemStack;
+        44: aload_0
+>       45: getfield      #52                 // Field
+durations:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig$Durations;
+        48: ifnonnull     61
+        51: new           #37                 // class java/lang/IllegalStateException
+        54: dup
+>       55: ldc           #54                 // String The scanner is missing its 'durations'.
+        57: invokespecial #42                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        60: athrow
+        61: aload_0
+>       62: getfield      #52                 // Field
+durations:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig$Durations;
+        65: invokestatic  #58                 // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistSca
+nnerConfig$Durations.access$000:(Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig$Durations;)
+Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig$Durations;
+        68: pop
+        69: aload_0
+
+>   public boolean isFuel(net.minecraft.item.ItemStack);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #64                 // String stack is marked non-null but is null
+        10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_1
+        18: aload_0
+>       19: getfield      #50                 // Field fuelStack:Lnet/minecraft/item/ItemStack;
+        22: invokevirtual #71                 // Method
+net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        25: if_acmpne     46
+        28: aload_1
+        32: aload_0
+>       33: getfield      #50                 // Field fuelStack:Lnet/minecraft/item/ItemStack;
+        36: invokevirtual #75                 // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        39: if_icmpne     46
+        42: iconst_1
+
+>   public java.lang.String getFuel();
+      Code:
+         0: aload_0
+>        1: getfield      #25                 // Field fuel:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistScannerConfig$Durations getDurations();
+      Code:
+         0: aload_0
+>        1: getfield      #52                 // Field
+durations:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistScannerConfig$Durations;
+         4: areturn
+
+>   public net.minecraft.item.ItemStack getFuelStack();
+      Code:
+         0: aload_0
+>        1: getfield      #50                 // Field fuelStack:Lnet/minecraft/item/ItemStack;
+         4: areturn
+  }
+
+========== fr.paladium.jobs.module.botanist.server.config.impl.BotanistAmbienceConfig ==========
+  public class fr.paladium.jobs.module.botanist.server.config.impl.BotanistAmbienceConfig {
+>   private fr.paladium.jobs.common.ambience.view.AmbienceProfileView profile;
+
+>   private java.util.Map<java.lang.String, fr.paladium.jobs.common.ambience.view.AmbienceProfileView> modules;
+
+>   private transient java.util.Map<fr.paladium.jobs.module.botanist.api.common.BotanistClimate,
+fr.paladium.jobs.common.ambience.view.AmbienceProfileView> climates;
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistAmbienceConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         5: invokestatic  #35                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>        8: putfield      #37                 // Field modules:Ljava/util/Map;
+        11: aload_0
+        12: invokestatic  #35                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>       15: putfield      #39                 // Field climates:Ljava/util/Map;
+        18: return
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistAmbienceConfig
+compile(java.util.Set<java.lang.String>, fr.paladium.jobs.common.ambience.view.AmbienceProfileView,
+java.util.Map<fr.paladium.jobs.module.botanist.api.common.BotanistClimate,
+fr.paladium.jobs.common.ambience.view.AmbienceProfileView>);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #50                 // String ids is marked non-null but is null
+        10: invokespecial #53                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_2
+        21: dup
+>       22: ldc           #55                 // String fallback is marked non-null but is null
+        24: invokespecial #53                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        27: athrow
+        28: aload_3
+        35: dup
+>       36: ldc           #57                 // String climates is marked non-null but is null
+        38: invokespecial #53                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        41: athrow
+        42: aload_0
+        43: aload_0
+>       44: getfield      #59                 // Field
+profile:Lfr/paladium/jobs/common/ambience/view/AmbienceProfileView;
+        47: ifnonnull     54
+        50: aload_2
+        51: goto          61
+        54: aload_0
+>       55: getfield      #59                 // Field
+profile:Lfr/paladium/jobs/common/ambience/view/AmbienceProfileView;
+        58: invokevirtual #64                 // Method fr/paladium/jobs/common/ambience/view/AmbienceProfileView.compi
+le:()Lfr/paladium/jobs/common/ambience/view/AmbienceProfileView;
+>       61: putfield      #59                 // Field
+profile:Lfr/paladium/jobs/common/ambience/view/AmbienceProfileView;
+        64: aload_0
+        65: aload_0
+>       66: getfield      #37                 // Field modules:Ljava/util/Map;
+        69: ifnonnull     78
+        72: invokestatic  #35                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+        75: goto          82
+        78: aload_0
+>       79: getfield      #37                 // Field modules:Ljava/util/Map;
+>       82: putfield      #37                 // Field modules:Ljava/util/Map;
+        85: aload_0
+        86: aload_3
+>       87: putfield      #39                 // Field climates:Ljava/util/Map;
+        90: aload_0
+>       91: getfield      #37                 // Field modules:Ljava/util/Map;
+        94: invokeinterface #70,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        99: invokeinterface #74,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       104: astore        4
+       152: invokespecial #94                 // Method java/lang/StringBuilder."<init>":()V
+>      155: ldc           #96                 // String the module '
+       157: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       160: aload         5
+       162: invokeinterface #87,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       170: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      173: ldc           #104                // String ' does not exist.
+       175: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       178: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       181: invokespecial #109                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       203: invokespecial #94                 // Method java/lang/StringBuilder."<init>":()V
+>      206: ldc           #96                 // String the module '
+       208: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       211: aload         5
+       213: invokeinterface #87,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       221: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      224: ldc           #114                // String ' has an empty profile.
+       226: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       229: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       232: invokespecial #109                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       263: invokespecial #94                 // Method java/lang/StringBuilder."<init>":()V
+>      266: ldc           #116                // String module '
+       268: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       271: aload         5
+       273: invokeinterface #87,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       281: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      284: ldc           #118                // String ':
+       286: invokevirtual #100                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       289: aload         6
+       291: invokevirtual #121                // Method java/lang/IllegalStateException.getMessage:()Ljava/lang/String;
+
+>   public fr.paladium.jobs.common.ambience.view.AmbienceLayoutView
+layout(java.util.Collection<fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig>);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #137                // String modules is marked non-null but is null
+        10: invokespecial #53                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: new           #139                // class java/util/ArrayList
+        49: aload_0
+>       50: getfield      #37                 // Field modules:Ljava/util/Map;
+        53: aload         4
+        55: invokevirtual #150                // Method
+fr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleConfig.getId:()Ljava/lang/String;
+        58: invokeinterface #153,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        66: aload_0
+>       67: getfield      #37                 // Field modules:Ljava/util/Map;
+        70: aload         4
+        72: invokevirtual #150                // Method
+fr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleConfig.getId:()Ljava/lang/String;
+        75: invokeinterface #157,  2          // InterfaceMethod
+java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        86: aload_0
+>       87: getfield      #39                 // Field climates:Ljava/util/Map;
+        90: aload         4
+        92: invokevirtual #161                // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistMod
+uleConfig.getEnvironment:()Lfr/paladium/jobs/module/botanist/api/common/BotanistClimate;
+        95: invokeinterface #157,  2          // InterfaceMethod
+java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       163: aload_0
+>      164: getfield      #59                 // Field
+profile:Lfr/paladium/jobs/common/ambience/view/AmbienceProfileView;
+       167: aload_2
+       168: invokestatic  #196                // Method fr/paladium/jobs/common/ambience/view/AmbienceLayoutView.of:(Lf
+r/paladium/jobs/common/ambience/view/AmbienceProfileView;Ljava/util/List;)Lfr/paladium/jobs/common/ambience/view/Ambien
+ceLayoutView;
+       171: areturn
+
+========== fr.paladium.jobs.module.botanist.server.config.impl.BotanistCentrifugeItemConfig ==========
+  public class fr.paladium.jobs.module.botanist.server.config.impl.BotanistCentrifugeItemConfig {
+>   private java.lang.String item;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression chance;
+
+>   private transient double value;
+
+>   private transient net.minecraft.item.ItemStack stack;
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistCentrifugeItemConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistCentrifugeItemConfig compile();
+      Code:
+         0: aload_0
+>        1: getfield      #24                 // Field item:Ljava/lang/String;
+         4: ifnull        20
+         7: aload_0
+>        8: getfield      #24                 // Field item:Ljava/lang/String;
+        11: invokevirtual #30                 // Method java/lang/String.trim:()Ljava/lang/String;
+        14: invokevirtual #34                 // Method java/lang/String.isEmpty:()Z
+        17: ifeq          30
+        23: dup
+>       24: ldc           #38                 // String A centrifuge item is missing its 'item'.
+        26: invokespecial #41                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        29: athrow
+        30: aload_0
+        31: aload_0
+>       32: getfield      #24                 // Field item:Ljava/lang/String;
+        35: invokevirtual #30                 // Method java/lang/String.trim:()Ljava/lang/String;
+        38: invokestatic  #46                 // Method
+fr/paladium/palaforgeutils/lib/registry/RegistryLookup.stack:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+>       41: putfield      #48                 // Field stack:Lnet/minecraft/item/ItemStack;
+        44: aload_0
+>       45: getfield      #50                 // Field chance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        48: ifnonnull     86
+        51: new           #36                 // class java/lang/IllegalStateException
+        54: dup
+        59: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+>       62: ldc           #55                 // String The centrifuge item '
+        64: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        67: aload_0
+>       68: getfield      #24                 // Field item:Ljava/lang/String;
+        71: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>       74: ldc           #61                 // String ' is missing its 'chance'.
+        76: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        79: invokevirtual #64                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        82: invokespecial #41                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        87: aload_0
+>       88: getfield      #50                 // Field chance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        91: iconst_0
+        92: anewarray     #26                 // class java/lang/String
+        95: invokevirtual #69                 // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        98: invokevirtual #73                 // Method
+fr/paladium/palaforgeutils/lib/expression/Expression.evaluate:()D
+>      101: putfield      #75                 // Field value:D
+       104: aload_0
+>      105: getfield      #75                 // Field value:D
+       108: dconst_0
+       109: dcmpg
+       110: ifle          122
+       113: aload_0
+>      114: getfield      #75                 // Field value:D
+       117: dconst_1
+       118: dcmpl
+       119: ifle          157
+       130: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+>      133: ldc           #55                 // String The centrifuge item '
+       135: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       138: aload_0
+>      139: getfield      #24                 // Field item:Ljava/lang/String;
+       142: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      145: ldc           #77                 // String ' must have a 'chance' above 0 and up to 1.
+       147: invokevirtual #59                 // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       150: invokevirtual #64                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       153: invokespecial #41                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+
+>   public boolean matches(net.minecraft.item.ItemStack);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #83                 // String stack is marked non-null but is null
+        10: invokespecial #84                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_1
+        18: aload_0
+>       19: getfield      #48                 // Field stack:Lnet/minecraft/item/ItemStack;
+        22: invokevirtual #90                 // Method
+net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        25: if_acmpne     46
+        28: aload_1
+        32: aload_0
+>       33: getfield      #48                 // Field stack:Lnet/minecraft/item/ItemStack;
+        36: invokevirtual #94                 // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        39: if_icmpne     46
+        42: iconst_1
+
+>   public java.lang.String getItem();
+      Code:
+         0: aload_0
+>        1: getfield      #24                 // Field item:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getChance();
+      Code:
+         0: aload_0
+>        1: getfield      #50                 // Field chance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public double getValue();
+      Code:
+         0: aload_0
+>        1: getfield      #75                 // Field value:D
+         4: dreturn
+
+>   public net.minecraft.item.ItemStack getStack();
+      Code:
+         0: aload_0
+>        1: getfield      #48                 // Field stack:Lnet/minecraft/item/ItemStack;
+         4: areturn
+  }
+
+========== fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig ==========
+  public class fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig {
+>   public static final java.lang.String MINUTES;
+
+>   private static final com.google.gson.Gson GSON;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression slots;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression finish;
+
+>   private java.lang.String displayName;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression maxNeeds;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression duration;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression needInterval;
+
+>   private fr.paladium.palaforgeutils.lib.requirement.ARequirement requirements;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression slotsPerUpgrade;
+
+>   private fr.paladium.jobs.module.botanist.api.common.BotanistClimate environment;
+
+>   private fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleBoostConfig boost;
+
+>   private java.util.List<fr.paladium.jobs.module.botanist.server.registry.cost.ABotanistCost> cost;
+
+>   private java.util.Map<java.lang.String, com.google.gson.JsonElement> extraData;
+
+>   private java.util.List<fr.paladium.jobs.module.botanist.server.config.impl.BotanistUpgradeConfig> upgrades;
+
+>   private transient java.lang.String id;
+
+>   private transient fr.paladium.jobs.module.botanist.server.config.impl.BotanistLabModuleConfig lab;
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #55                 // Method java/lang/Object."<init>":()V
+         5: invokestatic  #61                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>        8: putfield      #63                 // Field cost:Ljava/util/List;
+        11: aload_0
+        12: invokestatic  #67                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>       15: putfield      #69                 // Field extraData:Ljava/util/Map;
+        18: aload_0
+        19: invokestatic  #61                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>       22: putfield      #71                 // Field upgrades:Ljava/util/List;
+        25: return
+
+>   public boolean isFree();
+      Code:
+         0: aload_0
+>        1: getfield      #63                 // Field cost:Ljava/util/List;
+         4: invokeinterface #80,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ifeq          23
+        12: aload_0
+>       13: getfield      #82                 // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+        16: ifnonnull     23
+        19: iconst_1
+        20: goto          24
+
+>   public long getConstructionDuration(int, int);
+      Code:
+         0: iload_1
+         1: ifge          11
+         4: aload_0
+>        5: getfield      #86                 // Field duration:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         8: goto          44
+        11: iload_1
+        12: aload_0
+>       13: getfield      #71                 // Field upgrades:Ljava/util/List;
+        16: invokeinterface #90,  1           // InterfaceMethod java/util/List.size:()I
+        21: if_icmpge     43
+        24: aload_0
+>       25: getfield      #71                 // Field upgrades:Ljava/util/List;
+        28: iload_1
+        29: invokeinterface #94,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        34: checkcast     #96                 // class
+fr/paladium/jobs/module/botanist/server/config/impl/BotanistUpgradeConfig
+        54: aload_3
+>       55: ldc           #102                // String level
+        57: iload_2
+        58: i2d
+        59: invokevirtual #106                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+
+>   public long getFinishPrice(long, int);
+      Code:
+         0: aload_0
+>        1: getfield      #122                // Field finish:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: ifnonnull     11
+         7: lconst_0
+         8: goto          43
+        12: aload_0
+>       13: getfield      #122                // Field finish:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>       16: ldc           #102                // String level
+        18: iload_3
+        19: i2d
+        20: invokevirtual #106                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+>       23: ldc           #24                 // String minutes
+        25: lload_1
+        26: l2d
+        27: ldc2_w        #123                // double 1200.0d
+
+>   public boolean hasExtraData(java.lang.String);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #142                // String key is marked non-null but is null
+        10: invokespecial #145                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+>       15: getfield      #69                 // Field extraData:Ljava/util/Map;
+        18: aload_1
+        19: invokeinterface #151,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        24: ireturn
+
+>   public boolean contains(int, int);
+      Code:
+         0: aload_0
+>        1: getfield      #156                // Field
+lab:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistLabModuleConfig;
+         4: ifnull        26
+         7: aload_0
+>        8: getfield      #156                // Field
+lab:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistLabModuleConfig;
+        11: invokevirtual #160                // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistLab
+ModuleConfig.getBounds:()Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistLabModuleConfig$Bounds;
+        14: iload_1
+        15: iload_2
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig
+lab(fr.paladium.jobs.module.botanist.server.config.impl.BotanistLabModuleConfig);
+      Code:
+         0: aload_0
+         1: aload_1
+>        2: putfield      #156                // Field
+lab:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistLabModuleConfig;
+         5: aload_0
+         6: areturn
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleConfig compile(java.lang.String);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #169                // String id is marked non-null but is null
+        10: invokespecial #145                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+>       16: putfield      #171                // Field id:Ljava/lang/String;
+        19: aload_0
+>       20: getfield      #173                // Field displayName:Ljava/lang/String;
+        23: ifnull        39
+        26: aload_0
+>       27: getfield      #173                // Field displayName:Ljava/lang/String;
+        30: invokevirtual #179                // Method java/lang/String.trim:()Ljava/lang/String;
+        33: invokevirtual #180                // Method java/lang/String.isEmpty:()Z
+        36: ifeq          49
+        42: dup
+>       43: ldc           #184                // String The module is missing its 'displayName'.
+        45: invokespecial #185                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        48: athrow
+        49: aload_0
+>       50: getfield      #187                // Field
+environment:Lfr/paladium/jobs/module/botanist/api/common/BotanistClimate;
+        53: ifnonnull     66
+        56: new           #182                // class java/lang/IllegalStateException
+        59: dup
+>       60: ldc           #189                // String The module is missing its 'environment' or uses an unknown
+climate.
+        62: invokespecial #185                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        65: athrow
+        66: aload_0
+>       67: getfield      #191                // Field
+needInterval:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        70: ifnull        90
+        73: aload_0
+>       74: getfield      #191                // Field
+needInterval:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        77: iconst_1
+        78: anewarray     #175                // class java/lang/String
+        81: dup
+        82: iconst_0
+>       83: ldc           #102                // String level
+        85: aastore
+        86: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        89: pop
+        90: aload_0
+>       91: getfield      #196                // Field maxNeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        94: ifnull        114
+        97: aload_0
+>       98: getfield      #196                // Field maxNeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       101: iconst_1
+       102: anewarray     #175                // class java/lang/String
+       105: dup
+       106: iconst_0
+>      107: ldc           #102                // String level
+       109: aastore
+       110: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       113: pop
+       114: aload_0
+>      115: getfield      #86                 // Field duration:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       118: ifnull        138
+       121: aload_0
+>      122: getfield      #86                 // Field duration:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       125: iconst_1
+       126: anewarray     #175                // class java/lang/String
+       129: dup
+       130: iconst_0
+>      131: ldc           #102                // String level
+       133: aastore
+       134: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       137: pop
+       138: aload_0
+>      139: getfield      #198                // Field slots:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       142: ifnull        162
+       145: aload_0
+>      146: getfield      #198                // Field slots:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       149: iconst_1
+       150: anewarray     #175                // class java/lang/String
+       153: dup
+       154: iconst_0
+>      155: ldc           #102                // String level
+       157: aastore
+       158: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       161: pop
+       162: aload_0
+>      163: getfield      #200                // Field
+slotsPerUpgrade:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       166: ifnull        186
+       169: aload_0
+>      170: getfield      #200                // Field
+slotsPerUpgrade:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       173: iconst_1
+       174: anewarray     #175                // class java/lang/String
+       177: dup
+       178: iconst_0
+>      179: ldc           #102                // String level
+       181: aastore
+       182: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       185: pop
+       186: aload_0
+>      187: getfield      #122                // Field finish:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       190: ifnull        215
+       193: aload_0
+>      194: getfield      #122                // Field finish:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       197: iconst_2
+       198: anewarray     #175                // class java/lang/String
+       201: dup
+       202: iconst_0
+>      203: ldc           #102                // String level
+       205: aastore
+       206: dup
+       207: iconst_1
+>      208: ldc           #24                 // String minutes
+       210: aastore
+       211: invokevirtual #194                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       214: pop
+       215: aload_0
+>      216: getfield      #202                // Field
+boost:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleBoostConfig;
+       219: ifnull        230
+       222: aload_0
+>      223: getfield      #202                // Field
+boost:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleBoostConfig;
+       226: invokevirtual #207                // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistMod
+uleBoostConfig.compile:()Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleBoostConfig;
+       229: pop
+       230: aload_0
+>      231: getfield      #71                 // Field upgrades:Ljava/util/List;
+       234: invokedynamic #226,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+       239: invokeinterface #230,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       244: aload_0
+>      245: getfield      #63                 // Field cost:Ljava/util/List;
+       248: invokedynamic #240,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+       253: invokeinterface #230,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       258: aload_0
+>      259: getfield      #82                 // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       262: ifnull        282
+       265: aload_0
+>      266: getfield      #82                 // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       269: iconst_1
+       270: anewarray     #175                // class java/lang/String
+       273: dup
+       274: iconst_0
+>      275: ldc           #102                // String level
+       277: aastore
+       278: invokevirtual #245                // Method fr/paladium/palaforgeutils/lib/requirement/ARequirement.bind:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       281: pop
+
+>   public <T> java.util.Optional<T> getExtraDataAs(java.lang.String, java.lang.Class<T>);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #142                // String key is marked non-null but is null
+        10: invokespecial #145                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_2
+        21: dup
+>       22: ldc           #249                // String type is marked non-null but is null
+        24: invokespecial #145                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        27: athrow
+        28: getstatic     #251                // Field GSON:Lcom/google/gson/Gson;
+        31: aload_0
+>       32: getfield      #69                 // Field extraData:Ljava/util/Map;
+        35: aload_1
+        36: invokeinterface #254,  2          // InterfaceMethod
+java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        41: checkcast     #256                // class com/google/gson/JsonElement
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getSlots();
+      Code:
+         0: aload_0
+>        1: getfield      #198                // Field slots:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getFinish();
+      Code:
+         0: aload_0
+>        1: getfield      #122                // Field finish:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public java.lang.String getDisplayName();
+      Code:
+         0: aload_0
+>        1: getfield      #173                // Field displayName:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getMaxNeeds();
+      Code:
+         0: aload_0
+>        1: getfield      #196                // Field maxNeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getDuration();
+      Code:
+         0: aload_0
+>        1: getfield      #86                 // Field duration:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getNeedInterval();
+      Code:
+         0: aload_0
+>        1: getfield      #191                // Field
+needInterval:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.requirement.ARequirement getRequirements();
+      Code:
+         0: aload_0
+>        1: getfield      #82                 // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getSlotsPerUpgrade();
+      Code:
+         0: aload_0
+>        1: getfield      #200                // Field
+slotsPerUpgrade:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.jobs.module.botanist.api.common.BotanistClimate getEnvironment();
+      Code:
+         0: aload_0
+>        1: getfield      #187                // Field
+environment:Lfr/paladium/jobs/module/botanist/api/common/BotanistClimate;
+         4: areturn
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistModuleBoostConfig getBoost();
+      Code:
+         0: aload_0
+>        1: getfield      #202                // Field
+boost:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistModuleBoostConfig;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.botanist.server.registry.cost.ABotanistCost> getCost();
+      Code:
+         0: aload_0
+>        1: getfield      #63                 // Field cost:Ljava/util/List;
+         4: areturn
+
+>   public java.util.Map<java.lang.String, com.google.gson.JsonElement> getExtraData();
+      Code:
+         0: aload_0
+>        1: getfield      #69                 // Field extraData:Ljava/util/Map;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.botanist.server.config.impl.BotanistUpgradeConfig> getUpgrades();
+      Code:
+         0: aload_0
+>        1: getfield      #71                 // Field upgrades:Ljava/util/List;
+         4: areturn
+
+>   public java.lang.String getId();
+      Code:
+         0: aload_0
+>        1: getfield      #171                // Field id:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistLabModuleConfig getLab();
+      Code:
+         0: aload_0
+>        1: getfield      #156                // Field
+lab:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistLabModuleConfig;
+         4: areturn
+
+    static {};
+
+========== fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig ==========
+  public class fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig {
+>   public static final int MAX_BASE_SCORE;
+
+>   public static final java.lang.String POTS;
+
+>   public static final java.lang.String MODULE_POTS;
+
+>   public static final java.lang.String WEIGHT_SCORE;
+
+>   public static final java.lang.String QUANTITY_SCORE;
+
+>   private java.lang.String role;
+
+>   private fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig$Stages stages;
+
+>   private java.lang.String family;
+
+>   private java.lang.String variety;
+
+>   private java.lang.String category;
+
+>   private boolean noWaste;
+
+>   private java.lang.String displayName;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression dropCount;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression baseScore;
+
+>   private boolean autoDiscover;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression wiltedSeeds;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression harvestCount;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression mutationChance;
+
+>   private fr.paladium.palaforgeutils.lib.requirement.ARequirement requirements;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression scoreUpgradeChance;
+
+>   private java.util.List<java.lang.String> mutations;
+
+>   private java.util.List<fr.paladium.jobs.module.botanist.server.registry.need.ABotanistNeed> needs;
+
+>   private java.util.List<fr.paladium.jobs.module.botanist.server.config.impl.BotanistDropConfig> drops;
+
+>   private java.util.Map<fr.paladium.jobs.module.botanist.api.common.BotanistClimate,
+fr.paladium.palaforgeutils.lib.expression.Expression> environment;
+
+>   private transient java.lang.String id;
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #63                 // Method java/lang/Object."<init>":()V
+         5: invokestatic  #69                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>        8: putfield      #71                 // Field mutations:Ljava/util/List;
+        11: aload_0
+        12: invokestatic  #69                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>       15: putfield      #73                 // Field needs:Ljava/util/List;
+        18: aload_0
+        19: invokestatic  #69                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>       22: putfield      #75                 // Field drops:Ljava/util/List;
+        25: aload_0
+        26: invokestatic  #79                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>       29: putfield      #81                 // Field environment:Ljava/util/Map;
+        32: return
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig compile(java.lang.String);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #90                 // String id is marked non-null but is null
+        10: invokespecial #93                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+>       16: putfield      #95                 // Field id:Ljava/lang/String;
+        19: aload_0
+>       20: getfield      #97                 // Field displayName:Ljava/lang/String;
+        23: ifnull        39
+        26: aload_0
+>       27: getfield      #97                 // Field displayName:Ljava/lang/String;
+        30: invokevirtual #103                // Method java/lang/String.trim:()Ljava/lang/String;
+        33: invokevirtual #107                // Method java/lang/String.isEmpty:()Z
+        36: ifeq          49
+        42: dup
+>       43: ldc           #111                // String The mutation is missing its 'displayName'.
+        45: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        48: athrow
+        49: aload_0
+>       50: getfield      #114                // Field
+stages:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig$Stages;
+        53: ifnonnull     66
+        56: new           #109                // class java/lang/IllegalStateException
+        59: dup
+>       60: ldc           #116                // String The mutation is missing its 'stages'.
+        62: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        65: athrow
+        66: aload_0
+>       67: getfield      #118                // Field baseScore:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        70: ifnonnull     83
+        73: new           #109                // class java/lang/IllegalStateException
+        76: dup
+>       77: ldc           #120                // String The mutation is missing its 'baseScore'.
+        79: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        82: athrow
+        83: aload_0
+>       84: getfield      #118                // Field baseScore:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        87: iconst_0
+        88: anewarray     #99                 // class java/lang/String
+        91: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       111: dup
+>      112: ldc           #131                // String The mutation 'baseScore' must be between 0 and 80.
+       114: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       117: athrow
+       118: aload_0
+>      119: getfield      #133                // Field
+harvestCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       122: ifnonnull     135
+       125: new           #109                // class java/lang/IllegalStateException
+       128: dup
+>      129: ldc           #135                // String The mutation is missing its 'harvestCount'.
+       131: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       134: athrow
+       135: aload_0
+>      136: getfield      #137                // Field dropCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       139: ifnonnull     152
+       142: new           #109                // class java/lang/IllegalStateException
+       145: dup
+>      146: ldc           #139                // String The mutation is missing its 'dropCount'.
+       148: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       151: athrow
+       152: aload_0
+>      153: getfield      #75                 // Field drops:Ljava/util/List;
+       156: invokeinterface #142,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       161: ifeq          174
+       164: new           #109                // class java/lang/IllegalStateException
+       167: dup
+>      168: ldc           #144                // String The mutation is missing its 'drops'.
+       170: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       173: athrow
+       174: aload_0
+>      175: getfield      #81                 // Field environment:Ljava/util/Map;
+       178: invokeinterface #147,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+       183: ifeq          196
+       186: new           #109                // class java/lang/IllegalStateException
+       189: dup
+>      190: ldc           #149                // String The mutation is missing its 'environment'.
+       192: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       195: athrow
+       196: aload_0
+>      197: getfield      #81                 // Field environment:Ljava/util/Map;
+       200: aconst_null
+       201: invokeinterface #153,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       206: ifeq          219
+       212: dup
+>      213: ldc           #155                // String The mutation environment uses an unknown climate.
+       215: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       218: athrow
+       219: aload_0
+>      220: getfield      #157                // Field
+mutationChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       223: ifnull        248
+       226: aload_0
+>      227: getfield      #71                 // Field mutations:Ljava/util/List;
+       230: invokeinterface #142,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       235: ifeq          248
+       238: new           #109                // class java/lang/IllegalStateException
+       241: dup
+>      242: ldc           #159                // String The mutation has a 'mutationChance' but no 'mutations'.
+       244: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       247: athrow
+       248: aload_0
+>      249: getfield      #114                // Field
+stages:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig$Stages;
+       252: invokestatic  #163                // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistMut
+ationConfig$Stages.access$000:(Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig$Stages;)Lfr/
+paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig$Stages;
+       255: pop
+       256: aload_0
+>      257: getfield      #137                // Field dropCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       260: iconst_5
+       261: anewarray     #99                 // class java/lang/String
+       264: dup
+       265: iconst_0
+>      266: ldc           #165                // String level
+       268: aastore
+       269: dup
+       270: iconst_1
+>      271: ldc           #20                 // String pots
+       273: aastore
+       274: dup
+       275: iconst_2
+>      276: ldc           #23                 // String module_pots
+       278: aastore
+       279: dup
+       280: iconst_3
+>      281: ldc           #26                 // String weight_score
+       283: aastore
+       284: dup
+       285: iconst_4
+>      286: ldc           #29                 // String quantity_score
+       288: aastore
+       289: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       292: pop
+       293: aload_0
+>      294: getfield      #133                // Field
+harvestCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       297: iconst_1
+       298: anewarray     #99                 // class java/lang/String
+       301: dup
+       302: iconst_0
+>      303: ldc           #165                // String level
+       305: aastore
+       306: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       309: pop
+       310: aload_0
+>      311: getfield      #73                 // Field needs:Ljava/util/List;
+       314: invokedynamic #187,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+       319: invokeinterface #191,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       324: aload_0
+>      325: getfield      #75                 // Field drops:Ljava/util/List;
+       328: invokedynamic #198,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+       333: invokeinterface #191,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       338: aload_0
+>      339: getfield      #81                 // Field environment:Ljava/util/Map;
+       342: invokeinterface #202,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       347: invokedynamic #209,  0            // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+       352: invokeinterface #212,  2          // InterfaceMethod
+java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+       357: aload_0
+>      358: getfield      #214                // Field
+wiltedSeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       361: ifnull        381
+       364: aload_0
+>      365: getfield      #214                // Field
+wiltedSeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       368: iconst_1
+       369: anewarray     #99                 // class java/lang/String
+       372: dup
+       373: iconst_0
+>      374: ldc           #165                // String level
+       376: aastore
+       377: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       380: pop
+       381: aload_0
+>      382: getfield      #157                // Field
+mutationChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       385: ifnull        405
+       388: aload_0
+>      389: getfield      #157                // Field
+mutationChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       392: iconst_1
+       393: anewarray     #99                 // class java/lang/String
+       396: dup
+       397: iconst_0
+>      398: ldc           #165                // String level
+       400: aastore
+       401: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       404: pop
+       405: aload_0
+>      406: getfield      #216                // Field
+scoreUpgradeChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       409: ifnull        429
+       412: aload_0
+>      413: getfield      #216                // Field
+scoreUpgradeChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       416: iconst_1
+       417: anewarray     #99                 // class java/lang/String
+       420: dup
+       421: iconst_0
+>      422: ldc           #165                // String level
+       424: aastore
+       425: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       428: pop
+       429: aload_0
+>      430: getfield      #218                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       433: ifnull        453
+       436: aload_0
+>      437: getfield      #218                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       440: iconst_1
+       441: anewarray     #99                 // class java/lang/String
+       444: dup
+       445: iconst_0
+>      446: ldc           #165                // String level
+       448: aastore
+       449: invokevirtual #223                // Method fr/paladium/palaforgeutils/lib/requirement/ARequirement.bind:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       452: pop
+
+>   public java.lang.String getRole();
+      Code:
+         0: aload_0
+>        1: getfield      #227                // Field role:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.jobs.module.botanist.server.config.impl.BotanistMutationConfig$Stages getStages();
+      Code:
+         0: aload_0
+>        1: getfield      #114                // Field
+stages:Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistMutationConfig$Stages;
+         4: areturn
+
+>   public java.lang.String getFamily();
+      Code:
+         0: aload_0
+>        1: getfield      #232                // Field family:Ljava/lang/String;
+         4: areturn
+
+>   public java.lang.String getVariety();
+      Code:
+         0: aload_0
+>        1: getfield      #235                // Field variety:Ljava/lang/String;
+         4: areturn
+
+>   public java.lang.String getCategory();
+      Code:
+         0: aload_0
+>        1: getfield      #238                // Field category:Ljava/lang/String;
+         4: areturn
+
+>   public boolean isNoWaste();
+      Code:
+         0: aload_0
+>        1: getfield      #241                // Field noWaste:Z
+         4: ireturn
+
+>   public java.lang.String getDisplayName();
+      Code:
+         0: aload_0
+>        1: getfield      #97                 // Field displayName:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getDropCount();
+      Code:
+         0: aload_0
+>        1: getfield      #137                // Field dropCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getBaseScore();
+      Code:
+         0: aload_0
+>        1: getfield      #118                // Field baseScore:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public boolean isAutoDiscover();
+      Code:
+         0: aload_0
+>        1: getfield      #248                // Field autoDiscover:Z
+         4: ireturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getWiltedSeeds();
+      Code:
+         0: aload_0
+>        1: getfield      #214                // Field
+wiltedSeeds:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getHarvestCount();
+      Code:
+         0: aload_0
+>        1: getfield      #133                // Field
+harvestCount:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getMutationChance();
+      Code:
+         0: aload_0
+>        1: getfield      #157                // Field
+mutationChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.requirement.ARequirement getRequirements();
+      Code:
+         0: aload_0
+>        1: getfield      #218                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getScoreUpgradeChance();
+      Code:
+         0: aload_0
+>        1: getfield      #216                // Field
+scoreUpgradeChance:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public java.util.List<java.lang.String> getMutations();
+      Code:
+         0: aload_0
+>        1: getfield      #71                 // Field mutations:Ljava/util/List;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.botanist.server.registry.need.ABotanistNeed> getNeeds();
+      Code:
+         0: aload_0
+>        1: getfield      #73                 // Field needs:Ljava/util/List;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.botanist.server.config.impl.BotanistDropConfig> getDrops();
+      Code:
+         0: aload_0
+>        1: getfield      #75                 // Field drops:Ljava/util/List;
+         4: areturn
+
+>   public java.util.Map<fr.paladium.jobs.module.botanist.api.common.BotanistClimate,
+fr.paladium.palaforgeutils.lib.expression.Expression> getEnvironment();
+      Code:
+         0: aload_0
+>        1: getfield      #81                 // Field environment:Ljava/util/Map;
+         4: areturn
+
+>   public java.lang.String getId();
+      Code:
+         0: aload_0
+>        1: getfield      #95                 // Field id:Ljava/lang/String;
+         4: areturn
+
+>   private static void lambda$compile$1(fr.paladium.palaforgeutils.lib.expression.Expression);
+      Code:
+         0: aload_0
+         1: iconst_1
+         6: iconst_0
+>        7: ldc           #165                // String level
+         9: aastore
+        10: invokevirtual #125                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        13: pop
+
+>   private static void lambda$compile$0(fr.paladium.jobs.module.botanist.server.config.impl.BotanistDropConfig);
+      Code:
+         0: aload_0
+         1: iconst_5
+         6: iconst_0
+>        7: ldc           #165                // String level
+         9: aastore
+        10: dup
+        11: iconst_1
+>       12: ldc           #20                 // String pots
+        14: aastore
+        15: dup
+        16: iconst_2
+>       17: ldc           #23                 // String module_pots
+        19: aastore
+        20: dup
+        21: iconst_3
+>       22: ldc           #26                 // String weight_score
+        24: aastore
+        25: dup
+        26: iconst_4
+>       27: ldc           #29                 // String quantity_score
+        29: aastore
+        30: invokevirtual #265                // Method fr/paladium/jobs/module/botanist/server/config/impl/BotanistDro
+pConfig.compile:([Ljava/lang/String;)Lfr/paladium/jobs/module/botanist/server/config/impl/BotanistDropConfig;
+        33: pop
+
+========== fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig ==========
+  public class fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig {
+>   private int order;
+
+>   private java.lang.String name;
+
+>   private java.lang.String title;
+
+>   private java.lang.String color;
+
+>   private boolean locked;
+
+>   private java.lang.String description;
+
+>   private double safeRadius;
+
+>   private fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerRoomConfig rooms;
+
+>   private fr.paladium.jobs.module.miner.api.common.liquid.MinerWaterStyle water;
+
+>   private fr.paladium.palaforgeutils.lib.requirement.ARequirement requirements;
+
+>   private java.util.List<fr.paladium.jobs.module.miner.api.server.effect.AMinerEffect> effects;
+
+>   private java.util.Map<java.lang.String, fr.paladium.jobs.module.miner.api.server.table.MinerLoot> geodes;
+
+>   private java.util.List<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerHazardConfig> hazards;
+
+>   private java.util.Map<java.lang.String, fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerNpcConfig>
+npcs;
+
+>   private transient java.lang.String id;
+
+>   private transient fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerQuestConfig quests;
+
+>   private transient java.util.List<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig> groups;
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #51                 // Method java/lang/Object."<init>":()V
+         5: invokestatic  #57                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>        8: putfield      #59                 // Field groups:Ljava/util/List;
+        11: aload_0
+        12: ldc2_w        #60                 // double 10.0d
+>       15: putfield      #63                 // Field safeRadius:D
+        18: aload_0
+        19: getstatic     #68                 // Field fr/paladium/jobs/module/miner/api/common/liquid/MinerWaterStyle.
+CAVE:Lfr/paladium/jobs/module/miner/api/common/liquid/MinerWaterStyle;
+>       22: putfield      #70                 // Field
+water:Lfr/paladium/jobs/module/miner/api/common/liquid/MinerWaterStyle;
+        25: return
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig compile(java.lang.String);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #79                 // String id is marked non-null but is null
+        10: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+        15: aload_1
+>       16: putfield      #84                 // Field id:Ljava/lang/String;
+        19: aload_0
+>       20: getfield      #86                 // Field name:Ljava/lang/String;
+        23: ifnull        39
+        26: aload_0
+>       27: getfield      #86                 // Field name:Ljava/lang/String;
+        30: invokevirtual #92                 // Method java/lang/String.trim:()Ljava/lang/String;
+        33: invokevirtual #96                 // Method java/lang/String.isEmpty:()Z
+        36: ifeq          49
+        42: dup
+>       43: ldc           #100                // String The stratum is missing its 'name'.
+        45: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        48: athrow
+        49: aload_0
+>       50: getfield      #103                // Field title:Ljava/lang/String;
+        53: ifnull        69
+        56: aload_0
+>       57: getfield      #103                // Field title:Ljava/lang/String;
+        60: invokevirtual #92                 // Method java/lang/String.trim:()Ljava/lang/String;
+        63: invokevirtual #96                 // Method java/lang/String.isEmpty:()Z
+        66: ifeq          77
+        70: aload_0
+>       71: getfield      #86                 // Field name:Ljava/lang/String;
+>       74: putfield      #103                // Field title:Ljava/lang/String;
+        77: aload_0
+>       78: getfield      #105                // Field geodes:Ljava/util/Map;
+        81: ifnonnull     91
+        84: aload_0
+        85: invokestatic  #109                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>       88: putfield      #105                // Field geodes:Ljava/util/Map;
+        91: aload_0
+>       92: getfield      #105                // Field geodes:Ljava/util/Map;
+        95: invokeinterface #113,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       100: invokeinterface #119,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       105: astore_2
+       151: invokespecial #145                // Method java/lang/StringBuilder."<init>":()V
+>      154: ldc           #147                // String The geode rarity '
+       156: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       159: aload_3
+       160: invokeinterface #131,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       168: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      171: ldc           #153                // String ' does not exist.
+       173: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       176: invokevirtual #156                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       179: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       199: aload_0
+>      200: getfield      #166                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       203: ifnull        218
+       206: aload_0
+>      207: getfield      #166                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       210: iconst_0
+       211: anewarray     #88                 // class java/lang/String
+       214: invokevirtual #172                // Method fr/paladium/palaforgeutils/lib/requirement/ARequirement.bind:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+       218: aload_0
+>      219: getfield      #174                // Field npcs:Ljava/util/Map;
+       222: ifnonnull     232
+       225: aload_0
+       226: invokestatic  #109                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>      229: putfield      #174                // Field npcs:Ljava/util/Map;
+       232: aload_0
+>      233: getfield      #174                // Field npcs:Ljava/util/Map;
+       236: invokedynamic #193,  0            // InvokeDynamic #0:accept:()Ljava/util/function/BiConsumer;
+       241: invokeinterface #197,  2          // InterfaceMethod
+java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+       246: aload_0
+>      247: getfield      #199                // Field effects:Ljava/util/List;
+       250: ifnonnull     260
+       253: aload_0
+       254: invokestatic  #57                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>      257: putfield      #199                // Field effects:Ljava/util/List;
+       260: aload_0
+>      261: getfield      #199                // Field effects:Ljava/util/List;
+       264: invokedynamic #212,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+       269: invokeinterface #217,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       274: aload_0
+>      275: getfield      #219                // Field hazards:Ljava/util/List;
+       278: ifnonnull     288
+       281: aload_0
+       282: invokestatic  #57                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+>      285: putfield      #219                // Field hazards:Ljava/util/List;
+       288: new           #221                // class java/util/ArrayList
+       291: dup
+       292: aload_0
+>      293: getfield      #199                // Field effects:Ljava/util/List;
+       296: invokespecial #224                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       299: astore_2
+       300: aload_0
+>      301: getfield      #219                // Field hazards:Ljava/util/List;
+       304: aload_2
+       305: invokedynamic #234,  0            // InvokeDynamic
+#2:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+       310: invokeinterface #217,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       317: invokestatic  #238                // Method
+java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+>      320: putfield      #199                // Field effects:Ljava/util/List;
+       323: aload_0
+>      324: getfield      #240                // Field
+rooms:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+       327: ifnull        338
+       330: aload_0
+>      331: getfield      #240                // Field
+rooms:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+       334: invokevirtual #245                // Method fr/paladium/jobs/module/miner/server/config/impl/stratum/MinerR
+oomConfig.compile:()Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+       337: pop
+       338: aload_0
+>      339: getfield      #63                 // Field safeRadius:D
+       342: dconst_0
+       343: dcmpg
+       344: ifge          357
+       350: dup
+>      351: ldc           #247                // String The 'safeRadius' cannot be negative.
+       353: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       356: athrow
+       357: aload_0
+>      358: getfield      #70                 // Field
+water:Lfr/paladium/jobs/module/miner/api/common/liquid/MinerWaterStyle;
+       361: ifnonnull     374
+       364: new           #98                 // class java/lang/IllegalStateException
+       367: dup
+>      368: ldc           #249                // String The 'water' style must be 'cave' or 'toxic'.
+       370: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       373: athrow
+       374: aload_0
+>      375: getfield      #251                // Field color:Ljava/lang/String;
+       378: ifnonnull     387
+       381: aload_0
+>      382: ldc           #253                // String #FFFFFF
+>      384: putfield      #251                // Field color:Ljava/lang/String;
+       387: aload_0
+>      388: getfield      #251                // Field color:Ljava/lang/String;
+>      391: ldc           #255                // String ^#[0-9A-Fa-f]{6}$
+       393: invokevirtual #259                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+       396: ifne          436
+       399: new           #98                 // class java/lang/IllegalStateException
+       407: invokespecial #145                // Method java/lang/StringBuilder."<init>":()V
+>      410: ldc_w         #261                // String The color '
+       413: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       416: aload_0
+>      417: getfield      #251                // Field color:Ljava/lang/String;
+       420: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      423: ldc_w         #263                // String ' is not a #RRGGBB color.
+       426: invokevirtual #151                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       429: invokevirtual #156                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       432: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig
+resolve(java.util.function.UnaryOperator<java.lang.String>);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #270                // String tables is marked non-null but is null
+        11: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: aload_0
+>       16: getfield      #105                // Field geodes:Ljava/util/Map;
+        19: invokeinterface #274,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        24: aload_1
+        25: invokedynamic #284,  0            // InvokeDynamic
+#3:accept:(Ljava/util/function/UnaryOperator;)Ljava/util/function/Consumer;
+        35: aload_0
+>       36: getfield      #59                 // Field groups:Ljava/util/List;
+        39: aload_1
+        40: invokedynamic #295,  0            // InvokeDynamic
+#4:accept:(Ljava/util/function/UnaryOperator;)Ljava/util/function/Consumer;
+        45: invokeinterface #217,  2          // InterfaceMethod
+java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        50: aload_0
+>       51: getfield      #240                // Field
+rooms:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+        54: ifnull        66
+        57: aload_0
+>       58: getfield      #240                // Field
+rooms:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+        61: aload_1
+        62: invokevirtual #298                // Method fr/paladium/jobs/module/miner/server/config/impl/stratum/MinerR
+oomConfig.resolve:(Ljava/util/function/UnaryOperator;)Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRo
+omConfig;
+        65: pop
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig
+groups(java.util.List<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig>);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #304                // String groups is marked non-null but is null
+        11: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: aload_0
+        17: invokestatic  #238                // Method
+java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+>       20: putfield      #59                 // Field groups:Ljava/util/List;
+        23: aload_0
+        24: areturn
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerStratumConfig
+quests(fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerQuestConfig);
+      Code:
+         0: aload_0
+         1: aload_1
+>        2: putfield      #307                // Field
+quests:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerQuestConfig;
+         5: aload_0
+         6: areturn
+
+>   public boolean isProtected(fr.paladium.palaforgeutils.lib.requirement.RequirementContext);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #311                // String context is marked non-null but is null
+        11: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: aload_0
+>       16: getfield      #219                // Field hazards:Ljava/util/List;
+        19: invokeinterface #315,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        24: aload_1
+        25: invokedynamic #328,  0            // InvokeDynamic
+#5:test:(Lfr/paladium/palaforgeutils/lib/requirement/RequirementContext;)Ljava/util/function/Predicate;
+
+>   public boolean isPrepared(fr.paladium.palaforgeutils.lib.requirement.RequirementContext);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #311                // String context is marked non-null but is null
+        11: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: aload_0
+>       16: getfield      #219                // Field hazards:Ljava/util/List;
+        19: invokeinterface #315,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        24: invokedynamic #346,  0            // InvokeDynamic #6:test:()Ljava/util/function/Predicate;
+        29: invokeinterface #350,  2          // InterfaceMethod
+java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+>   public java.util.Optional<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig>
+getGroup(java.lang.String);
+      Code:
+         0: aload_1
+         1: ifnonnull     14
+         7: dup
+>        8: ldc           #79                 // String id is marked non-null but is null
+        10: invokespecial #82                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_0
+>       15: getfield      #59                 // Field groups:Ljava/util/List;
+        18: invokeinterface #315,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        23: aload_1
+        24: invokedynamic #366,  0            // InvokeDynamic
+#8:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+
+>   public int getOrder();
+      Code:
+         0: aload_0
+>        1: getfield      #374                // Field order:I
+         4: ireturn
+
+>   public java.lang.String getName();
+      Code:
+         0: aload_0
+>        1: getfield      #86                 // Field name:Ljava/lang/String;
+         4: areturn
+
+>   public java.lang.String getTitle();
+      Code:
+         0: aload_0
+>        1: getfield      #103                // Field title:Ljava/lang/String;
+         4: areturn
+
+>   public java.lang.String getColor();
+      Code:
+         0: aload_0
+>        1: getfield      #251                // Field color:Ljava/lang/String;
+         4: areturn
+
+>   public boolean isLocked();
+      Code:
+         0: aload_0
+>        1: getfield      #380                // Field locked:Z
+         4: ireturn
+
+>   public java.lang.String getDescription();
+      Code:
+         0: aload_0
+>        1: getfield      #383                // Field description:Ljava/lang/String;
+         4: areturn
+
+>   public double getSafeRadius();
+      Code:
+         0: aload_0
+>        1: getfield      #63                 // Field safeRadius:D
+         4: dreturn
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerRoomConfig getRooms();
+      Code:
+         0: aload_0
+>        1: getfield      #240                // Field
+rooms:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerRoomConfig;
+         4: areturn
+
+>   public fr.paladium.jobs.module.miner.api.common.liquid.MinerWaterStyle getWater();
+      Code:
+         0: aload_0
+>        1: getfield      #70                 // Field
+water:Lfr/paladium/jobs/module/miner/api/common/liquid/MinerWaterStyle;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.requirement.ARequirement getRequirements();
+      Code:
+         0: aload_0
+>        1: getfield      #166                // Field
+requirements:Lfr/paladium/palaforgeutils/lib/requirement/ARequirement;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.miner.api.server.effect.AMinerEffect> getEffects();
+      Code:
+         0: aload_0
+>        1: getfield      #199                // Field effects:Ljava/util/List;
+         4: areturn
+
+>   public java.util.Map<java.lang.String, fr.paladium.jobs.module.miner.api.server.table.MinerLoot> getGeodes();
+      Code:
+         0: aload_0
+>        1: getfield      #105                // Field geodes:Ljava/util/Map;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerHazardConfig> getHazards();
+      Code:
+         0: aload_0
+>        1: getfield      #219                // Field hazards:Ljava/util/List;
+         4: areturn
+
+>   public java.util.Map<java.lang.String, fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerNpcConfig>
+getNpcs();
+      Code:
+         0: aload_0
+>        1: getfield      #174                // Field npcs:Ljava/util/Map;
+         4: areturn
+
+>   public java.lang.String getId();
+      Code:
+         0: aload_0
+>        1: getfield      #84                 // Field id:Ljava/lang/String;
+         4: areturn
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerQuestConfig getQuests();
+      Code:
+         0: aload_0
+>        1: getfield      #307                // Field
+quests:Lfr/paladium/jobs/module/miner/server/config/impl/stratum/MinerQuestConfig;
+         4: areturn
+
+>   public java.util.List<fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig> getGroups();
+      Code:
+         0: aload_0
+>        1: getfield      #59                 // Field groups:Ljava/util/List;
+         4: areturn
+
+>   private static boolean lambda$getGroup$6(java.lang.String,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig);
+      Code:
+         0: aload_1
+         1: invokevirtual #402                // Method
+fr/paladium/jobs/module/miner/server/config/impl/stratum/MinerGroupConfig.getId:()Ljava/lang/String;
+
+>   private static boolean lambda$isPrepared$5(fr.paladium.palaforgeutils.lib.requirement.RequirementContext,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerHazardConfig);
+      Code:
+         0: aload_1
+         1: aload_0
+
+>   private static boolean lambda$isProtected$4(fr.paladium.palaforgeutils.lib.requirement.RequirementContext,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerHazardConfig);
+      Code:
+         0: aload_1
+         1: aload_0
+
+>   private static void lambda$resolve$3(java.util.function.UnaryOperator,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerGroupConfig);
+      Code:
+         0: aload_1
+         1: aload_0
+
+>   private static void lambda$resolve$2(java.util.function.UnaryOperator,
+fr.paladium.jobs.module.miner.api.server.table.MinerLoot);
+      Code:
+         0: aload_1
+         1: aload_0
+
+>   private static void lambda$compile$1(java.util.List,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerHazardConfig);
+      Code:
+         0: aload_0
+         1: aload_1
+
+>   private static void lambda$compile$0(java.lang.String,
+fr.paladium.jobs.module.miner.server.config.impl.stratum.MinerNpcConfig);
+      Code:
+         0: aload_1
+         1: aload_0
+
+========== fr.paladium.jobs.module.miner.server.config.impl.pog.MinerPogConfig ==========
+  public class fr.paladium.jobs.module.miner.server.config.impl.pog.MinerPogConfig {
+>   public static final java.lang.String LEVEL;
+
+>   private int maxLevel;
+
+>   private double experience;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression curve;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression damage;
+
+>   private java.util.List<java.lang.Float> speeds;
+
+>   private java.util.List<java.lang.String> tooltip;
+
+>   private fr.paladium.palaforgeutils.lib.expression.Expression minerLevel;
+
+>   private java.util.List<java.lang.Integer> harvests;
+
+>   private java.util.Map<java.lang.String, java.lang.Double> kills;
+
+>   private java.util.Map<java.lang.String, java.lang.Double> blocks;
+
+>   private transient fr.paladium.jobs.module.miner.common.view.MinerPogView view;
+
+>   private transient double[] thresholds;
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.pog.MinerPogConfig();
+      Code:
+         0: aload_0
+         1: invokespecial #51                 // Method java/lang/Object."<init>":()V
+         5: bipush        100
+>        7: putfield      #53                 // Field maxLevel:I
+        10: aload_0
+        11: dconst_1
+>       12: putfield      #55                 // Field experience:D
+        15: aload_0
+>       16: ldc           #57                 // String 1
+        18: invokestatic  #61                 // Method fr/paladium/palaforgeutils/lib/expression/Expression.of:(Ljava/
+lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>       21: putfield      #63                 // Field
+minerLevel:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        24: aload_0
+        25: iconst_3
+        26: invokestatic  #69                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        29: invokestatic  #75                 // Method
+java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+>       32: putfield      #77                 // Field harvests:Ljava/util/List;
+        35: aload_0
+        36: bipush        10
+        38: anewarray     #79                 // class java/lang/Float
+       125: invokestatic  #98                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+>      128: putfield      #100                // Field speeds:Ljava/util/List;
+       131: return
+
+>   public fr.paladium.jobs.module.miner.server.config.impl.pog.MinerPogConfig compile();
+      Code:
+         0: aload_0
+>        1: getfield      #53                 // Field maxLevel:I
+         4: iconst_1
+         5: if_icmple     17
+         8: aload_0
+>        9: getfield      #55                 // Field experience:D
+        12: dconst_0
+        13: dcmpg
+        14: ifge          27
+        20: dup
+>       21: ldc           #109                // String The POG needs a 'maxLevel' above 1 and a positive 'experience'.
+        23: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        26: athrow
+        27: aload_0
+>       28: getfield      #114                // Field curve:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        31: ifnonnull     44
+        34: new           #107                // class java/lang/IllegalStateException
+        37: dup
+>       38: ldc           #116                // String The POG is missing its experience 'curve'.
+        40: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        43: athrow
+        44: aload_0
+>       45: getfield      #114                // Field curve:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        48: iconst_1
+        49: anewarray     #118                // class java/lang/String
+        52: dup
+        53: iconst_0
+>       54: ldc           #24                 // String level
+        56: aastore
+        57: invokevirtual #121                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        60: pop
+        61: aload_0
+>       62: getfield      #63                 // Field
+minerLevel:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        65: iconst_1
+        66: anewarray     #118                // class java/lang/String
+        69: dup
+        70: iconst_0
+>       71: ldc           #24                 // String level
+        73: aastore
+        74: invokevirtual #121                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        77: pop
+        78: aload_0
+>       79: getfield      #123                // Field damage:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        82: ifnull        102
+        85: aload_0
+>       86: getfield      #123                // Field damage:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+        89: iconst_1
+        90: anewarray     #118                // class java/lang/String
+        93: dup
+        94: iconst_0
+>       95: ldc           #24                 // String level
+        97: aastore
+        98: invokevirtual #121                // Method fr/paladium/palaforgeutils/lib/expression/Expression.compile:([
+Ljava/lang/String;)Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       101: pop
+       102: aload_0
+>      103: getfield      #100                // Field speeds:Ljava/util/List;
+       106: ifnull        143
+       109: aload_0
+>      110: getfield      #100                // Field speeds:Ljava/util/List;
+       113: invokeinterface #129,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       118: ifne          143
+       121: aload_0
+>      122: getfield      #100                // Field speeds:Ljava/util/List;
+       125: invokeinterface #133,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       130: invokedynamic #152,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+       135: invokeinterface #158,  2          // InterfaceMethod
+java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+       146: dup
+>      147: ldc           #160                // String The POG needs a non-empty 'speeds' list of positive values.
+       149: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       152: athrow
+       153: aload_0
+>      154: getfield      #77                 // Field harvests:Ljava/util/List;
+       157: ifnull        194
+       160: aload_0
+>      161: getfield      #77                 // Field harvests:Ljava/util/List;
+       164: invokeinterface #129,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       169: ifne          194
+       172: aload_0
+>      173: getfield      #77                 // Field harvests:Ljava/util/List;
+       176: invokeinterface #133,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       181: invokedynamic #167,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+       186: invokeinterface #158,  2          // InterfaceMethod
+java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+       197: dup
+>      198: ldc           #169                // String The POG needs a non-empty 'harvests' list of positive values.
+       200: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       203: athrow
+       204: aload_0
+>      205: getfield      #171                // Field tooltip:Ljava/util/List;
+       208: ifnonnull     218
+       211: aload_0
+       212: invokestatic  #175                // Method java/util/Collections.emptyList:()Ljava/util/List;
+>      215: putfield      #171                // Field tooltip:Ljava/util/List;
+       218: aload_0
+>      219: getfield      #177                // Field blocks:Ljava/util/Map;
+       222: ifnonnull     232
+       225: aload_0
+       226: invokestatic  #181                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>      229: putfield      #177                // Field blocks:Ljava/util/Map;
+       232: aload_0
+>      233: getfield      #183                // Field kills:Ljava/util/Map;
+       236: ifnonnull     246
+       239: aload_0
+       240: invokestatic  #181                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+>      243: putfield      #183                // Field kills:Ljava/util/Map;
+       246: aload_0
+>      247: getfield      #177                // Field blocks:Ljava/util/Map;
+       250: invokeinterface #187,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       255: invokeinterface #193,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       260: astore_1
+       289: invokevirtual #209                // Method java/lang/String.trim:()Ljava/lang/String;
+>      292: ldc           #211                // String
+       294: invokevirtual #215                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       297: iconst_0
+       298: aaload
+       337: invokespecial #233                // Method java/lang/StringBuilder."<init>":()V
+>      340: ldc           #235                // String The POG block '
+       342: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       345: aload_2
+       346: invokeinterface #205,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       354: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      357: ldc           #241                // String ' needs a positive experience.
+       359: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       362: invokevirtual #244                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       365: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       373: aload_0
+>      374: getfield      #177                // Field blocks:Ljava/util/Map;
+       377: invokestatic  #248                // Method
+java/util/Collections.unmodifiableMap:(Ljava/util/Map;)Ljava/util/Map;
+>      380: putfield      #177                // Field blocks:Ljava/util/Map;
+       383: new           #250                // class java/util/HashMap
+       386: dup
+       387: invokespecial #251                // Method java/util/HashMap."<init>":()V
+       391: aload_0
+>      392: getfield      #183                // Field kills:Ljava/util/Map;
+       395: invokeinterface #187,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       400: invokeinterface #193,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       405: astore_2
+       459: invokespecial #233                // Method java/lang/StringBuilder."<init>":()V
+>      462: ldc           #253                // String The POG kill '
+       464: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       467: aload_3
+       468: invokeinterface #205,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       476: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>      479: ldc           #241                // String ' needs a positive experience.
+       481: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       484: invokevirtual #244                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       487: invokespecial #112                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       521: invokestatic  #248                // Method
+java/util/Collections.unmodifiableMap:(Ljava/util/Map;)Ljava/util/Map;
+>      524: putfield      #183                // Field kills:Ljava/util/Map;
+       527: aload_0
+       528: aload_0
+>      529: getfield      #53                 // Field maxLevel:I
+       532: iconst_1
+       533: iadd
+       534: newarray       double
+>      536: putfield      #265                // Field thresholds:[D
+       539: aload_0
+>      540: getfield      #123                // Field damage:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+       543: ifnonnull     550
+       546: aconst_null
+       547: goto          558
+       550: aload_0
+>      551: getfield      #53                 // Field maxLevel:I
+       554: iconst_1
+       555: iadd
+       556: newarray       double
+       559: aload_0
+>      560: getfield      #53                 // Field maxLevel:I
+       563: iconst_1
+       564: iadd
+       565: newarray       int
+       573: aload_0
+>      574: getfield      #53                 // Field maxLevel:I
+       577: if_icmpgt     668
+       580: aload_0
+>      581: getfield      #265                // Field thresholds:[D
+       584: iload         4
+       586: iload         4
+       588: iconst_1
+       596: aload_0
+>      597: getfield      #114                // Field curve:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>      600: ldc           #24                 // String level
+       602: iload         4
+       604: i2d
+       605: invokevirtual #272                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+       616: aload_0
+>      617: getfield      #63                 // Field
+minerLevel:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>      620: ldc           #24                 // String level
+       622: iload         4
+       624: i2d
+       625: invokevirtual #272                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+       643: aload_0
+>      644: getfield      #123                // Field damage:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>      647: ldc           #24                 // String level
+       649: iload         4
+       651: i2d
+       652: invokevirtual #272                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+       668: aload_0
+>      669: getfield      #100                // Field speeds:Ljava/util/List;
+       672: invokeinterface #291,  1          // InterfaceMethod java/util/List.size:()I
+       677: newarray       float
+       679: astore        4
+       696: aload_0
+>      697: getfield      #100                // Field speeds:Ljava/util/List;
+       700: iload         5
+       702: invokeinterface #297,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       707: checkcast     #79                 // class java/lang/Float
+       721: aload_0
+>      722: getfield      #53                 // Field maxLevel:I
+       725: aload_0
+>      726: getfield      #171                // Field tooltip:Ljava/util/List;
+       729: aload_3
+       730: aload         4
+       732: aload_0
+>      733: getfield      #77                 // Field harvests:Ljava/util/List;
+       736: invokeinterface #133,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       741: invokedynamic #313,  0            // InvokeDynamic #2:applyAsInt:()Ljava/util/function/ToIntFunction;
+       746: invokeinterface #317,  2          // InterfaceMethod
+java/util/stream/Stream.mapToInt:(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;
+       757: invokestatic  #328                // Method fr/paladium/jobs/module/miner/common/view/MinerPogView.of:(ILja
+va/util/List;[I[F[I[D)Lfr/paladium/jobs/module/miner/common/view/MinerPogView;
+>      760: putfield      #330                // Field view:Lfr/paladium/jobs/module/miner/common/view/MinerPogView;
+       763: aload_0
+       764: areturn
+
+>   public double getExperience(net.minecraft.block.Block, int);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #342                // String block is marked non-null but is null
+        11: invokespecial #343                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: getstatic     #349                // Field
+net/minecraft/block/Block.field_149771_c:Lnet/minecraft/util/RegistryNamespaced;
+        23: aload_0
+>       24: getfield      #177                // Field blocks:Ljava/util/Map;
+        27: new           #232                // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #233                // Method java/lang/StringBuilder."<init>":()V
+        35: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+>       38: ldc           #211                // String
+        40: invokevirtual #239                // Method
+java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        43: iload_2
+        44: invokevirtual #358                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        73: aload_0
+>       74: getfield      #177                // Field blocks:Ljava/util/Map;
+        77: aload_3
+        78: aload_0
+>       79: getfield      #55                 // Field experience:D
+        82: invokestatic  #364                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        85: invokeinterface #367,  3          // InterfaceMethod
+java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        90: checkcast     #226                // class java/lang/Double
+
+>   public double getKill(java.lang.String...);
+      Code:
+         0: aload_1
+         1: ifnonnull     15
+         7: dup
+>        8: ldc_w         #376                // String keys is marked non-null but is null
+        11: invokespecial #343                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        14: athrow
+        15: aload_1
+        35: aload_0
+>       36: getfield      #183                // Field kills:Ljava/util/Map;
+        39: aload         5
+        41: invokeinterface #361,  2          // InterfaceMethod
+java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        46: checkcast     #226                // class java/lang/Double
+
+>   public java.util.OptionalDouble getDamage(int);
+      Code:
+         0: aload_0
+>        1: getfield      #330                // Field view:Lfr/paladium/jobs/module/miner/common/view/MinerPogView;
+         4: iload_1
+         5: invokevirtual #384                // Method
+fr/paladium/jobs/module/miner/common/view/MinerPogView.getDamage:(I)Ljava/util/OptionalDouble;
+         8: areturn
+
+>   public double getThreshold(int);
+      Code:
+         0: iload_1
+         1: iconst_1
+        10: aload_0
+>       11: getfield      #53                 // Field maxLevel:I
+        14: if_icmpgt     26
+        17: aload_0
+>       18: getfield      #265                // Field thresholds:[D
+        21: iload_1
+        22: daload
+        23: goto          40
+        26: aload_0
+>       27: getfield      #114                // Field curve:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+>       30: ldc           #24                 // String level
+        32: iload_1
+        33: i2d
+        34: invokevirtual #272                // Method fr/paladium/palaforgeutils/lib/expression/Expression.variable:(
+Ljava/lang/String;D)Lfr/paladium/palaforgeutils/lib/expression/Expression$Scope;
+
+>   public int getLevel(double);
+      Code:
+         0: iconst_1
+         1: istore_3
+         3: aload_0
+>        4: getfield      #53                 // Field maxLevel:I
+         7: if_icmpge     28
+        10: dload_1
+        11: aload_0
+
+>   public int getMaxLevel();
+      Code:
+         0: aload_0
+>        1: getfield      #53                 // Field maxLevel:I
+         4: ireturn
+
+>   public double getExperience();
+      Code:
+         0: aload_0
+>        1: getfield      #55                 // Field experience:D
+         4: dreturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getCurve();
+      Code:
+         0: aload_0
+>        1: getfield      #114                // Field curve:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getDamage();
+      Code:
+         0: aload_0
+>        1: getfield      #123                // Field damage:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public java.util.List<java.lang.Float> getSpeeds();
+      Code:
+         0: aload_0
+>        1: getfield      #100                // Field speeds:Ljava/util/List;
+         4: areturn
+
+>   public java.util.List<java.lang.String> getTooltip();
+      Code:
+         0: aload_0
+>        1: getfield      #171                // Field tooltip:Ljava/util/List;
+         4: areturn
+
+>   public fr.paladium.palaforgeutils.lib.expression.Expression getMinerLevel();
+      Code:
+         0: aload_0
+>        1: getfield      #63                 // Field
+minerLevel:Lfr/paladium/palaforgeutils/lib/expression/Expression;
+         4: areturn
+
+>   public java.util.List<java.lang.Integer> getHarvests();
+      Code:
+         0: aload_0
+>        1: getfield      #77                 // Field harvests:Ljava/util/List;
+         4: areturn
+
+>   public java.util.Map<java.lang.String, java.lang.Double> getKills();
+      Code:
+         0: aload_0
+>        1: getfield      #183                // Field kills:Ljava/util/Map;
+         4: areturn
+
+>   public java.util.Map<java.lang.String, java.lang.Double> getBlocks();
+      Code:
+         0: aload_0
+>        1: getfield      #177                // Field blocks:Ljava/util/Map;
+         4: areturn
+
+>   public fr.paladium.jobs.module.miner.common.view.MinerPogView getView();
+      Code:
+         0: aload_0
+>        1: getfield      #330                // Field view:Lfr/paladium/jobs/module/miner/common/view/MinerPogView;
+         4: areturn
+
+>   private static boolean lambda$compile$1(java.lang.Integer);
+      Code:
+         0: aload_0
+         1: ifnull        11
+
+>   private static boolean lambda$compile$0(java.lang.Float);
+      Code:
+         0: aload_0
+         1: ifnull        13
+
+
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $zip.Dispose()

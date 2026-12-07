@@ -1,0 +1,2389 @@
+PS C:\Users\robli\Downloads> $jar = "C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\libraries\paladium-runtime\mixin-0.7.11-SNAPSHOT.jar"
+PS C:\Users\robli\Downloads> $jarExe = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\jar.exe"
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Write-Host "`n=== VERIFICATION DU JAR MIXIN ===" -ForegroundColor Cyan
+
+=== VERIFICATION DU JAR MIXIN ===
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> & $jarExe tf $jar
+META-INF/MANIFEST.MF
+META-INF/MUMFREY.SF
+META-INF/MUMFREY.RSA
+META-INF/
+META-INF/services/
+META-INF/services/javax.annotation.processing.Processor
+META-INF/services/org.spongepowered.tools.obfuscation.service.IObfuscationService
+META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService
+META-INF/services/org.spongepowered.asm.service.IMixinService
+META-INF/services/org.spongepowered.asm.service.IMixinServiceBootstrap
+org/
+org/spongepowered/
+org/spongepowered/asm/
+org/spongepowered/asm/launch/
+org/spongepowered/asm/launch/GlobalProperties$Keys.class
+org/spongepowered/asm/launch/GlobalProperties.class
+org/spongepowered/asm/launch/MixinBootstrap.class
+org/spongepowered/asm/launch/MixinInitialisationError.class
+org/spongepowered/asm/launch/platform/
+org/spongepowered/asm/launch/platform/IMixinPlatformAgent.class
+org/spongepowered/asm/launch/platform/MainAttributes.class
+org/spongepowered/asm/launch/platform/MixinContainer.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentAbstract.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentDefault.class
+org/spongepowered/asm/launch/platform/MixinPlatformManager.class
+org/spongepowered/asm/mixin/
+org/spongepowered/asm/mixin/Debug.class
+org/spongepowered/asm/mixin/Dynamic.class
+org/spongepowered/asm/mixin/extensibility/
+org/spongepowered/asm/mixin/extensibility/IEnvironmentTokenProvider.class
+org/spongepowered/asm/mixin/extensibility/IMixinConfig.class
+org/spongepowered/asm/mixin/extensibility/IMixinConfigPlugin.class
+org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler$ErrorAction.class
+org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler.class
+org/spongepowered/asm/mixin/extensibility/IMixinInfo.class
+org/spongepowered/asm/mixin/extensibility/IRemapper.class
+org/spongepowered/asm/mixin/Final.class
+org/spongepowered/asm/mixin/gen/
+org/spongepowered/asm/mixin/gen/Accessor.class
+org/spongepowered/asm/mixin/gen/AccessorGenerator.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorField.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldGetter.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldSetter.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorMethodProxy.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$1.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$1.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$2.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$3.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType.class
+org/spongepowered/asm/mixin/gen/AccessorInfo.class
+org/spongepowered/asm/mixin/gen/Invoker.class
+org/spongepowered/asm/mixin/gen/InvokerInfo.class
+org/spongepowered/asm/mixin/gen/throwables/
+org/spongepowered/asm/mixin/gen/throwables/InvalidAccessorException.class
+org/spongepowered/asm/mixin/Implements.class
+org/spongepowered/asm/mixin/injection/
+org/spongepowered/asm/mixin/injection/At$Shift.class
+org/spongepowered/asm/mixin/injection/At.class
+org/spongepowered/asm/mixin/injection/callback/
+org/spongepowered/asm/mixin/injection/callback/CallbackInfo.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector$1.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector$Callback.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector.class
+org/spongepowered/asm/mixin/injection/callback/Cancellable.class
+org/spongepowered/asm/mixin/injection/callback/CancellationException.class
+org/spongepowered/asm/mixin/injection/callback/LocalCapture.class
+org/spongepowered/asm/mixin/injection/code/
+org/spongepowered/asm/mixin/injection/code/Injector$TargetNode.class
+org/spongepowered/asm/mixin/injection/code/Injector.class
+org/spongepowered/asm/mixin/injection/code/InjectorTarget.class
+org/spongepowered/asm/mixin/injection/code/ISliceContext.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListSlice$SliceIterator.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListSlice.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice.class
+org/spongepowered/asm/mixin/injection/code/MethodSlices.class
+org/spongepowered/asm/mixin/injection/code/ReadOnlyInsnList.class
+org/spongepowered/asm/mixin/injection/Coerce.class
+org/spongepowered/asm/mixin/injection/Constant$Condition.class
+org/spongepowered/asm/mixin/injection/Constant.class
+org/spongepowered/asm/mixin/injection/Group.class
+org/spongepowered/asm/mixin/injection/IInjectionPointContext.class
+org/spongepowered/asm/mixin/injection/Inject.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$AtCode.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$CompositeInjectionPoint.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Intersection.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Selector.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Shift.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$ShiftByViolationBehaviour.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Union.class
+org/spongepowered/asm/mixin/injection/InjectionPoint.class
+org/spongepowered/asm/mixin/injection/invoke/
+org/spongepowered/asm/mixin/injection/invoke/arg/
+org/spongepowered/asm/mixin/injection/invoke/arg/Args.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgsClassGenerator.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentCountException.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentIndexOutOfBoundsException.class
+org/spongepowered/asm/mixin/injection/invoke/InvokeInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyArgInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyArgsInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyConstantInjector.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$ConstructorRedirectData.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$Meta.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$RedirectedInvoke.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector.class
+org/spongepowered/asm/mixin/injection/invoke/util/
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$AnalysisResultException.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$AnalyzerState.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$PopAnalyzer$PopFrame.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$PopAnalyzer.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder.class
+org/spongepowered/asm/mixin/injection/modify/
+org/spongepowered/asm/mixin/injection/modify/AfterStoreLocal.class
+org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal$SearchState.class
+org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal.class
+org/spongepowered/asm/mixin/injection/modify/InvalidImplicitDiscriminatorException.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator$Context$Local.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator$Context.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector$Context.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector$ContextualInjectionPoint.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector.class
+org/spongepowered/asm/mixin/injection/ModifyArg.class
+org/spongepowered/asm/mixin/injection/ModifyArgs.class
+org/spongepowered/asm/mixin/injection/ModifyConstant.class
+org/spongepowered/asm/mixin/injection/ModifyVariable.class
+org/spongepowered/asm/mixin/injection/points/
+org/spongepowered/asm/mixin/injection/points/AfterInvoke.class
+org/spongepowered/asm/mixin/injection/points/BeforeConstant.class
+org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.class
+org/spongepowered/asm/mixin/injection/points/BeforeFinalReturn.class
+org/spongepowered/asm/mixin/injection/points/BeforeInvoke$SearchType.class
+org/spongepowered/asm/mixin/injection/points/BeforeInvoke.class
+org/spongepowered/asm/mixin/injection/points/BeforeNew.class
+org/spongepowered/asm/mixin/injection/points/BeforeReturn.class
+org/spongepowered/asm/mixin/injection/points/BeforeStringInvoke.class
+org/spongepowered/asm/mixin/injection/points/JumpInsnPoint.class
+org/spongepowered/asm/mixin/injection/points/MethodHead.class
+org/spongepowered/asm/mixin/injection/Redirect.class
+org/spongepowered/asm/mixin/injection/Slice.class
+org/spongepowered/asm/mixin/injection/struct/
+org/spongepowered/asm/mixin/injection/struct/CallbackInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/InjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode.class
+org/spongepowered/asm/mixin/injection/struct/InjectionNodes.class
+org/spongepowered/asm/mixin/injection/struct/InjectionPointData.class
+org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo$Map.class
+org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo.class
+org/spongepowered/asm/mixin/injection/struct/InvalidMemberDescriptorException.class
+org/spongepowered/asm/mixin/injection/struct/MemberInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyArgInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyArgsInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyConstantInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyVariableInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/RedirectInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/Target.class
+org/spongepowered/asm/mixin/injection/Surrogate.class
+org/spongepowered/asm/mixin/injection/throwables/
+org/spongepowered/asm/mixin/injection/throwables/InjectionError.class
+org/spongepowered/asm/mixin/injection/throwables/InjectionValidationException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidSliceException.class
+org/spongepowered/asm/mixin/Interface$Remap.class
+org/spongepowered/asm/mixin/Interface.class
+org/spongepowered/asm/mixin/Intrinsic.class
+org/spongepowered/asm/mixin/Mixin.class
+org/spongepowered/asm/mixin/MixinEnvironment$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$2.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$3.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel.class
+org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher$MixinAppender.class
+org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher.class
+org/spongepowered/asm/mixin/MixinEnvironment$Option$Inherit.class
+org/spongepowered/asm/mixin/MixinEnvironment$Option.class
+org/spongepowered/asm/mixin/MixinEnvironment$Phase.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$2.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$3.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side.class
+org/spongepowered/asm/mixin/MixinEnvironment$TokenProviderWrapper.class
+org/spongepowered/asm/mixin/MixinEnvironment.class
+org/spongepowered/asm/mixin/Mixins.class
+org/spongepowered/asm/mixin/Mutable.class
+org/spongepowered/asm/mixin/Overwrite.class
+org/spongepowered/asm/mixin/Pseudo.class
+org/spongepowered/asm/mixin/refmap/
+org/spongepowered/asm/mixin/refmap/IMixinContext.class
+org/spongepowered/asm/mixin/refmap/IReferenceMapper.class
+org/spongepowered/asm/mixin/refmap/ReferenceMapper.class
+org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper$1.class
+org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper.class
+org/spongepowered/asm/mixin/Shadow.class
+org/spongepowered/asm/mixin/SoftOverride.class
+org/spongepowered/asm/mixin/struct/
+org/spongepowered/asm/mixin/struct/MemberRef$Field.class
+org/spongepowered/asm/mixin/struct/MemberRef$Handle.class
+org/spongepowered/asm/mixin/struct/MemberRef$Method.class
+org/spongepowered/asm/mixin/struct/MemberRef.class
+org/spongepowered/asm/mixin/struct/SourceMap$File.class
+org/spongepowered/asm/mixin/struct/SourceMap$Stratum.class
+org/spongepowered/asm/mixin/struct/SourceMap.class
+org/spongepowered/asm/mixin/struct/SpecialMethodInfo.class
+org/spongepowered/asm/mixin/throwables/
+org/spongepowered/asm/mixin/throwables/ClassAlreadyLoadedException.class
+org/spongepowered/asm/mixin/throwables/MixinApplyError.class
+org/spongepowered/asm/mixin/throwables/MixinException.class
+org/spongepowered/asm/mixin/throwables/MixinPrepareError.class
+org/spongepowered/asm/mixin/transformer/
+org/spongepowered/asm/mixin/transformer/ClassContext.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Field.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$FrameData.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$InterfaceMethod.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Member$Type.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Member.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Method.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$SearchType.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Traversal.class
+org/spongepowered/asm/mixin/transformer/ClassInfo.class
+org/spongepowered/asm/mixin/transformer/Config.class
+org/spongepowered/asm/mixin/transformer/ext/
+org/spongepowered/asm/mixin/transformer/ext/extensions/
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckClass$ValidationFailedException.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckClass.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckInterfaces.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionClassExporter.class
+org/spongepowered/asm/mixin/transformer/ext/Extensions.class
+org/spongepowered/asm/mixin/transformer/ext/IClassGenerator.class
+org/spongepowered/asm/mixin/transformer/ext/IDecompiler.class
+org/spongepowered/asm/mixin/transformer/ext/IExtension.class
+org/spongepowered/asm/mixin/transformer/ext/IHotSwap.class
+org/spongepowered/asm/mixin/transformer/ext/ITargetClassContext.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator$InnerClassAdapter.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator$InnerClassInfo.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator.class
+org/spongepowered/asm/mixin/transformer/InterfaceInfo.class
+org/spongepowered/asm/mixin/transformer/meta/
+org/spongepowered/asm/mixin/transformer/meta/MixinInner.class
+org/spongepowered/asm/mixin/transformer/meta/MixinMerged.class
+org/spongepowered/asm/mixin/transformer/meta/MixinRenamed.class
+org/spongepowered/asm/mixin/transformer/MethodMapper.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorInterface.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$1.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$ApplicatorPass.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$InitialiserInjectionMode.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$Range.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$1.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$IListener.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$InjectorOptions.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$OverwriteOptions.class
+org/spongepowered/asm/mixin/transformer/MixinConfig.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$1.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$2.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$MixinClassNode.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$MixinMethodNode.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$Reloaded.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$State.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Accessor.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Interface.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Standard.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType.class
+org/spongepowered/asm/mixin/transformer/MixinInfo.class
+org/spongepowered/asm/mixin/transformer/MixinPostProcessor$1.class
+org/spongepowered/asm/mixin/transformer/MixinPostProcessor.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorAccessor.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorInterface.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandard$SpecialMethod.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandard.class
+org/spongepowered/asm/mixin/transformer/MixinTargetContext.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$1.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase$1.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase$2.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer.class
+org/spongepowered/asm/mixin/transformer/TargetClassContext.class
+org/spongepowered/asm/mixin/transformer/throwables/
+org/spongepowered/asm/mixin/transformer/throwables/InvalidInterfaceMixinException.class
+org/spongepowered/asm/mixin/transformer/throwables/InvalidMixinException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinReloadException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinTargetAlreadyLoadedException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinTransformerError.class
+org/spongepowered/asm/mixin/Unique.class
+org/spongepowered/asm/obfuscation/
+org/spongepowered/asm/obfuscation/mapping/
+org/spongepowered/asm/obfuscation/mapping/common/
+org/spongepowered/asm/obfuscation/mapping/common/MappingField.class
+org/spongepowered/asm/obfuscation/mapping/common/MappingMethod.class
+org/spongepowered/asm/obfuscation/mapping/IMapping$Type.class
+org/spongepowered/asm/obfuscation/mapping/IMapping.class
+org/spongepowered/asm/obfuscation/mapping/mcp/
+org/spongepowered/asm/obfuscation/mapping/mcp/MappingFieldSrg.class
+org/spongepowered/asm/obfuscation/RemapperChain.class
+org/spongepowered/asm/service/
+org/spongepowered/asm/service/IClassBytecodeProvider.class
+org/spongepowered/asm/service/IClassProvider.class
+org/spongepowered/asm/service/IGlobalPropertyService.class
+org/spongepowered/asm/service/ILegacyClassTransformer.class
+org/spongepowered/asm/service/IMixinService.class
+org/spongepowered/asm/service/IMixinServiceBootstrap.class
+org/spongepowered/asm/service/ITransformer.class
+org/spongepowered/asm/service/MixinService.class
+org/spongepowered/asm/service/ServiceNotAvailableError.class
+org/spongepowered/asm/transformers/
+org/spongepowered/asm/transformers/MixinClassWriter.class
+org/spongepowered/asm/transformers/TreeTransformer.class
+org/spongepowered/asm/util/
+org/spongepowered/asm/util/Annotations$1.class
+org/spongepowered/asm/util/Annotations.class
+org/spongepowered/asm/util/asm/
+org/spongepowered/asm/util/asm/MethodVisitorEx.class
+org/spongepowered/asm/util/asm/MixinVerifier.class
+org/spongepowered/asm/util/Bytecode$Visibility.class
+org/spongepowered/asm/util/Bytecode.class
+org/spongepowered/asm/util/ClassSignature$IToken.class
+org/spongepowered/asm/util/ClassSignature$Lazy.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$BoundElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$FormalParamElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$InterfaceElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$SignatureElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$SuperClassElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$TokenElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser$TypeArgElement.class
+org/spongepowered/asm/util/ClassSignature$SignatureParser.class
+org/spongepowered/asm/util/ClassSignature$SignatureRemapper.class
+org/spongepowered/asm/util/ClassSignature$Token.class
+org/spongepowered/asm/util/ClassSignature$TokenHandle.class
+org/spongepowered/asm/util/ClassSignature$TypeVar.class
+org/spongepowered/asm/util/ClassSignature.class
+org/spongepowered/asm/util/Constants$ManifestAttributes.class
+org/spongepowered/asm/util/Constants.class
+org/spongepowered/asm/util/ConstraintParser$Constraint.class
+org/spongepowered/asm/util/ConstraintParser.class
+org/spongepowered/asm/util/Counter.class
+org/spongepowered/asm/util/ITokenProvider.class
+org/spongepowered/asm/util/JavaVersion.class
+org/spongepowered/asm/util/Locals.class
+org/spongepowered/asm/util/ObfuscationUtil$IClassRemapper.class
+org/spongepowered/asm/util/ObfuscationUtil.class
+org/spongepowered/asm/util/perf/
+org/spongepowered/asm/util/perf/Profiler$LiveSection.class
+org/spongepowered/asm/util/perf/Profiler$Section.class
+org/spongepowered/asm/util/perf/Profiler$SubSection.class
+org/spongepowered/asm/util/perf/Profiler.class
+org/spongepowered/asm/util/PrettyPrinter$Alignment.class
+org/spongepowered/asm/util/PrettyPrinter$CentredText.class
+org/spongepowered/asm/util/PrettyPrinter$Column.class
+org/spongepowered/asm/util/PrettyPrinter$HorizontalRule.class
+org/spongepowered/asm/util/PrettyPrinter$IPrettyPrintable.class
+org/spongepowered/asm/util/PrettyPrinter$ISpecialEntry.class
+org/spongepowered/asm/util/PrettyPrinter$IVariableWidthEntry.class
+org/spongepowered/asm/util/PrettyPrinter$KeyValue.class
+org/spongepowered/asm/util/PrettyPrinter$Row.class
+org/spongepowered/asm/util/PrettyPrinter$Table.class
+org/spongepowered/asm/util/PrettyPrinter.class
+org/spongepowered/asm/util/ReEntranceLock.class
+org/spongepowered/asm/util/SignaturePrinter.class
+org/spongepowered/asm/util/throwables/
+org/spongepowered/asm/util/throwables/ConstraintViolationException.class
+org/spongepowered/asm/util/throwables/InvalidConstraintException.class
+org/spongepowered/asm/util/throwables/LVTGeneratorException.class
+org/spongepowered/asm/util/throwables/SyntheticBridgeException$1.class
+org/spongepowered/asm/util/throwables/SyntheticBridgeException$Problem.class
+org/spongepowered/asm/util/throwables/SyntheticBridgeException.class
+org/spongepowered/asm/util/VersionNumber.class
+LICENSE.txt
+org/spongepowered/tools/
+org/spongepowered/tools/obfuscation/
+org/spongepowered/tools/obfuscation/AnnotatedMixin.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$AliasedElementName.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$AnnotatedElement.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$ShadowElementName.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$1.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$AnnotatedElementAccessor.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$AnnotatedElementInvoker.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector$AnnotatedElementInjectionPoint.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector$AnnotatedElementInjector.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerOverwrite$AnnotatedElementOverwrite.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerOverwrite.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadow.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadowField.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadowMethod.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerSoftImplements.class
+org/spongepowered/tools/obfuscation/AnnotatedMixins.class
+org/spongepowered/tools/obfuscation/interfaces/
+org/spongepowered/tools/obfuscation/interfaces/IJavadocProvider.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationProcessor$CompilerEnvironment.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationProcessor.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinValidator$ValidationPass.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinValidator.class
+org/spongepowered/tools/obfuscation/interfaces/IObfuscationDataProvider.class
+org/spongepowered/tools/obfuscation/interfaces/IObfuscationEnvironment.class
+org/spongepowered/tools/obfuscation/interfaces/IObfuscationManager.class
+org/spongepowered/tools/obfuscation/interfaces/IOptionProvider.class
+org/spongepowered/tools/obfuscation/interfaces/IReferenceManager.class
+org/spongepowered/tools/obfuscation/interfaces/ITypeHandleProvider.class
+org/spongepowered/tools/obfuscation/mapping/
+org/spongepowered/tools/obfuscation/mapping/common/
+org/spongepowered/tools/obfuscation/mapping/common/MappingProvider.class
+org/spongepowered/tools/obfuscation/mapping/common/MappingWriter.class
+org/spongepowered/tools/obfuscation/mapping/IMappingConsumer$MappingSet$Pair.class
+org/spongepowered/tools/obfuscation/mapping/IMappingConsumer$MappingSet.class
+org/spongepowered/tools/obfuscation/mapping/IMappingConsumer.class
+org/spongepowered/tools/obfuscation/mapping/IMappingProvider.class
+org/spongepowered/tools/obfuscation/mapping/IMappingWriter.class
+org/spongepowered/tools/obfuscation/mapping/mcp/
+org/spongepowered/tools/obfuscation/mapping/mcp/MappingProviderSrg$1.class
+org/spongepowered/tools/obfuscation/mapping/mcp/MappingProviderSrg.class
+org/spongepowered/tools/obfuscation/mapping/mcp/MappingWriterSrg.class
+org/spongepowered/tools/obfuscation/Mappings$MappingConflictException.class
+org/spongepowered/tools/obfuscation/Mappings$UniqueMappings.class
+org/spongepowered/tools/obfuscation/Mappings.class
+org/spongepowered/tools/obfuscation/mcp/
+org/spongepowered/tools/obfuscation/mcp/ObfuscationEnvironmentMCP.class
+org/spongepowered/tools/obfuscation/mcp/ObfuscationServiceMCP.class
+org/spongepowered/tools/obfuscation/mirror/
+org/spongepowered/tools/obfuscation/mirror/AnnotationHandle.class
+org/spongepowered/tools/obfuscation/mirror/FieldHandle.class
+org/spongepowered/tools/obfuscation/mirror/mapping/
+org/spongepowered/tools/obfuscation/mirror/mapping/ResolvableMappingMethod.class
+org/spongepowered/tools/obfuscation/mirror/MemberHandle.class
+org/spongepowered/tools/obfuscation/mirror/MethodHandle.class
+org/spongepowered/tools/obfuscation/mirror/TypeHandle.class
+org/spongepowered/tools/obfuscation/mirror/TypeHandleSimulated.class
+org/spongepowered/tools/obfuscation/mirror/TypeReference.class
+org/spongepowered/tools/obfuscation/mirror/TypeUtils$1.class
+org/spongepowered/tools/obfuscation/mirror/TypeUtils.class
+org/spongepowered/tools/obfuscation/mirror/Visibility.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessor.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessorInjection.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessorTargets.class
+org/spongepowered/tools/obfuscation/MixinValidator.class
+org/spongepowered/tools/obfuscation/ObfuscationData.class
+org/spongepowered/tools/obfuscation/ObfuscationDataProvider.class
+org/spongepowered/tools/obfuscation/ObfuscationEnvironment$RemapperProxy.class
+org/spongepowered/tools/obfuscation/ObfuscationEnvironment.class
+org/spongepowered/tools/obfuscation/ObfuscationManager.class
+org/spongepowered/tools/obfuscation/ObfuscationType.class
+org/spongepowered/tools/obfuscation/ReferenceManager$ReferenceConflictException.class
+org/spongepowered/tools/obfuscation/ReferenceManager.class
+org/spongepowered/tools/obfuscation/service/
+org/spongepowered/tools/obfuscation/service/IObfuscationService.class
+org/spongepowered/tools/obfuscation/service/ObfuscationServices.class
+org/spongepowered/tools/obfuscation/service/ObfuscationTypeDescriptor.class
+org/spongepowered/tools/obfuscation/struct/
+org/spongepowered/tools/obfuscation/struct/InjectorRemap.class
+org/spongepowered/tools/obfuscation/struct/Message.class
+org/spongepowered/tools/obfuscation/SupportedOptions.class
+org/spongepowered/tools/obfuscation/TargetMap.class
+org/spongepowered/tools/obfuscation/validation/
+org/spongepowered/tools/obfuscation/validation/ParentValidator.class
+org/spongepowered/tools/obfuscation/validation/TargetValidator.class
+org/spongepowered/asm/mixin/transformer/debug/
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler$1.class
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler.class
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompilerAsync.class
+org/spongepowered/tools/agent/
+org/spongepowered/tools/agent/MixinAgent$Transformer.class
+org/spongepowered/tools/agent/MixinAgent.class
+org/spongepowered/tools/agent/MixinAgentClassLoader.class
+org/spongepowered/asm/bridge/
+org/spongepowered/asm/bridge/RemapperAdapter.class
+org/spongepowered/asm/bridge/RemapperAdapterFML.class
+org/spongepowered/asm/launch/MixinTweaker.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentFML.class
+org/spongepowered/asm/mixin/EnvironmentStateTweaker.class
+org/spongepowered/asm/mixin/transformer/Proxy.class
+org/spongepowered/asm/service/mojang/
+org/spongepowered/asm/service/mojang/Blackboard.class
+org/spongepowered/asm/service/mojang/LaunchClassLoaderUtil.class
+org/spongepowered/asm/service/mojang/LegacyTransformerHandle.class
+org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapper.class
+org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapperBootstrap.class
+org/spongepowered/asm/lib/
+org/spongepowered/asm/lib/AnnotationVisitor.class
+org/spongepowered/asm/lib/AnnotationWriter.class
+org/spongepowered/asm/lib/Attribute.class
+org/spongepowered/asm/lib/ByteVector.class
+org/spongepowered/asm/lib/ClassReader.class
+org/spongepowered/asm/lib/ClassVisitor.class
+org/spongepowered/asm/lib/ClassWriter.class
+org/spongepowered/asm/lib/Context.class
+org/spongepowered/asm/lib/CurrentFrame.class
+org/spongepowered/asm/lib/Edge.class
+org/spongepowered/asm/lib/FieldVisitor.class
+org/spongepowered/asm/lib/FieldWriter.class
+org/spongepowered/asm/lib/Frame.class
+org/spongepowered/asm/lib/Handle.class
+org/spongepowered/asm/lib/Handler.class
+org/spongepowered/asm/lib/Item.class
+org/spongepowered/asm/lib/Label.class
+org/spongepowered/asm/lib/MethodVisitor.class
+org/spongepowered/asm/lib/MethodWriter.class
+org/spongepowered/asm/lib/Opcodes.class
+org/spongepowered/asm/lib/Type.class
+org/spongepowered/asm/lib/TypePath.class
+org/spongepowered/asm/lib/TypeReference.class
+org/spongepowered/asm/lib/commons/
+org/spongepowered/asm/lib/commons/AnnotationRemapper.class
+org/spongepowered/asm/lib/commons/ClassRemapper.class
+org/spongepowered/asm/lib/commons/FieldRemapper.class
+org/spongepowered/asm/lib/commons/MethodRemapper.class
+org/spongepowered/asm/lib/commons/Remapper.class
+org/spongepowered/asm/lib/commons/SignatureRemapper.class
+org/spongepowered/asm/lib/commons/SimpleRemapper.class
+org/spongepowered/asm/lib/package.html
+org/spongepowered/asm/lib/signature/
+org/spongepowered/asm/lib/signature/SignatureReader.class
+org/spongepowered/asm/lib/signature/SignatureVisitor.class
+org/spongepowered/asm/lib/signature/SignatureWriter.class
+org/spongepowered/asm/lib/signature/package.html
+org/spongepowered/asm/lib/tree/
+org/spongepowered/asm/lib/tree/AbstractInsnNode.class
+org/spongepowered/asm/lib/tree/AnnotationNode.class
+org/spongepowered/asm/lib/tree/ClassNode.class
+org/spongepowered/asm/lib/tree/FieldInsnNode.class
+org/spongepowered/asm/lib/tree/FieldNode.class
+org/spongepowered/asm/lib/tree/FrameNode.class
+org/spongepowered/asm/lib/tree/IincInsnNode.class
+org/spongepowered/asm/lib/tree/InnerClassNode.class
+org/spongepowered/asm/lib/tree/InsnList$InsnListIterator.class
+org/spongepowered/asm/lib/tree/InsnList.class
+org/spongepowered/asm/lib/tree/InsnNode.class
+org/spongepowered/asm/lib/tree/IntInsnNode.class
+org/spongepowered/asm/lib/tree/InvokeDynamicInsnNode.class
+org/spongepowered/asm/lib/tree/JumpInsnNode.class
+org/spongepowered/asm/lib/tree/LabelNode.class
+org/spongepowered/asm/lib/tree/LdcInsnNode.class
+org/spongepowered/asm/lib/tree/LineNumberNode.class
+org/spongepowered/asm/lib/tree/LocalVariableAnnotationNode.class
+org/spongepowered/asm/lib/tree/LocalVariableNode.class
+org/spongepowered/asm/lib/tree/LookupSwitchInsnNode.class
+org/spongepowered/asm/lib/tree/MethodInsnNode.class
+org/spongepowered/asm/lib/tree/MethodNode$1.class
+org/spongepowered/asm/lib/tree/MethodNode.class
+org/spongepowered/asm/lib/tree/MultiANewArrayInsnNode.class
+org/spongepowered/asm/lib/tree/ParameterNode.class
+org/spongepowered/asm/lib/tree/TableSwitchInsnNode.class
+org/spongepowered/asm/lib/tree/TryCatchBlockNode.class
+org/spongepowered/asm/lib/tree/TypeAnnotationNode.class
+org/spongepowered/asm/lib/tree/TypeInsnNode.class
+org/spongepowered/asm/lib/tree/VarInsnNode.class
+org/spongepowered/asm/lib/tree/analysis/
+org/spongepowered/asm/lib/tree/analysis/Analyzer.class
+org/spongepowered/asm/lib/tree/analysis/AnalyzerException.class
+org/spongepowered/asm/lib/tree/analysis/BasicInterpreter.class
+org/spongepowered/asm/lib/tree/analysis/BasicValue.class
+org/spongepowered/asm/lib/tree/analysis/BasicVerifier.class
+org/spongepowered/asm/lib/tree/analysis/Frame.class
+org/spongepowered/asm/lib/tree/analysis/Interpreter.class
+org/spongepowered/asm/lib/tree/analysis/SimpleVerifier.class
+org/spongepowered/asm/lib/tree/analysis/SmallSet.class
+org/spongepowered/asm/lib/tree/analysis/SourceInterpreter.class
+org/spongepowered/asm/lib/tree/analysis/SourceValue.class
+org/spongepowered/asm/lib/tree/analysis/Subroutine.class
+org/spongepowered/asm/lib/tree/analysis/Value.class
+org/spongepowered/asm/lib/tree/analysis/package.html
+org/spongepowered/asm/lib/tree/package.html
+org/spongepowered/asm/lib/util/
+org/spongepowered/asm/lib/util/ASMifiable.class
+org/spongepowered/asm/lib/util/ASMifier.class
+org/spongepowered/asm/lib/util/CheckAnnotationAdapter.class
+org/spongepowered/asm/lib/util/CheckClassAdapter.class
+org/spongepowered/asm/lib/util/CheckFieldAdapter.class
+org/spongepowered/asm/lib/util/CheckMethodAdapter$1.class
+org/spongepowered/asm/lib/util/CheckMethodAdapter.class
+org/spongepowered/asm/lib/util/CheckSignatureAdapter.class
+org/spongepowered/asm/lib/util/Printer.class
+org/spongepowered/asm/lib/util/Textifiable.class
+org/spongepowered/asm/lib/util/Textifier.class
+org/spongepowered/asm/lib/util/TraceAnnotationVisitor.class
+org/spongepowered/asm/lib/util/TraceClassVisitor.class
+org/spongepowered/asm/lib/util/TraceFieldVisitor.class
+org/spongepowered/asm/lib/util/TraceMethodVisitor.class
+org/spongepowered/asm/lib/util/TraceSignatureVisitor.class
+org/spongepowered/asm/lib/util/package.html
+org/spongepowered/asm/lib/xml/
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Write-Host "`n=== CODE DE RETOUR ===" -ForegroundColor Cyan
+
+=== CODE DE RETOUR ===
+PS C:\Users\robli\Downloads> $LASTEXITCODE
+0
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Write-Host "`n=== MANIFESTE DU JAR ===" -ForegroundColor Cyan
+
+=== MANIFESTE DU JAR ===
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> $temp = Join-Path $env:TEMP "mixin-manifest-check"
+PS C:\Users\robli\Downloads> New-Item -ItemType Directory -Force -Path $temp | Out-Null
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Push-Location $temp
+PS C:\Users\robli\AppData\Local\Temp\mixin-manifest-check> & $jarExe xf $jar META-INF/MANIFEST.MF
+PS C:\Users\robli\AppData\Local\Temp\mixin-manifest-check>
+PS C:\Users\robli\AppData\Local\Temp\mixin-manifest-check> if (Test-Path ".\META-INF\MANIFEST.MF") {
+>>     Get-Content ".\META-INF\MANIFEST.MF"
+>> } else {
+>>     Write-Host "Aucun manifeste extrait."
+>> }
+Manifest-Version: 1.0
+Implementation-Title: jar
+Premain-Class: org.spongepowered.tools.agent.MixinAgent
+Implementation-Version: 0.7.11-SNAPSHOT+unknown-b0.git-unknown
+Built-By: Administrator
+Agent-Class: org.spongepowered.tools.agent.MixinAgent
+Can-Redefine-Classes: true
+Can-Retransform-Classes: true
+Created-By: 25.102-b14 (Oracle Corporation)
+Implementation-Vendor: https://www.spongepowered.org
+
+Name: org/spongepowered/asm/lib/Handler.class
+SHA-256-Digest: 7wla6mPlGMaQDyUWeRSq8/qMymld/r6yRwOI/Lf5S0Y=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Standa
+ rd.class
+SHA-256-Digest: gcAcrFtKcHucTKBadlLUMmSYKp4sRYrBGRCt0GSFl/M=
+
+Name: org/spongepowered/asm/mixin/transformer/meta/MixinInner.class
+SHA-256-Digest: 9N6IHOsrWIEeb0mF1bImTRge7xzrd+GJNMJsKOf1nPY=
+
+Name: org/spongepowered/asm/mixin/injection/code/ISliceContext.class
+SHA-256-Digest: 0/4K5p1T3ql1ABQKFRMzra1zRb8N03VjaGlMWHrrY/s=
+
+Name: org/spongepowered/asm/mixin/injection/callback/LocalCapture.clas
+ s
+SHA-256-Digest: zzYhTls23M92LrVza1rniTl/ZF3WS5JBPyz76xg2Nfk=
+
+Name: org/spongepowered/asm/mixin/transformer/meta/MixinRenamed.class
+SHA-256-Digest: 3lEzeHDuK1VcYcC76/5C0+uD2roI8LFW+rZx2JsvJg0=
+
+Name: org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper.clas
+ s
+SHA-256-Digest: u5vlMHDa11eeSSmF5kGIHyZDbKcPmIM/1sHcQNVrNg0=
+
+Name: org/spongepowered/tools/obfuscation/mirror/Visibility.class
+SHA-256-Digest: tYJS0r9g6tdcLaVTcX5Wq7MQ2ZhJfbZwKktyqHkh7UM=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/IDecompiler.class
+SHA-256-Digest: kd/vxkzZI2nmBuic3Whu9LuGHyQPdUlQZDsjL8m6Cyo=
+
+Name: org/spongepowered/asm/lib/MethodVisitor.class
+SHA-256-Digest: CwvxWodoa2WMT01zNllOb2Fd0iK6pHFGFU/kCgx6Ui8=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo$M
+ ap.class
+SHA-256-Digest: U4PaJckNsuNKZXJaSqA3XwLqCW8kjiISVCL83YHRYtY=
+
+Name: org/spongepowered/tools/agent/MixinAgent.class
+SHA-256-Digest: 82Tb6f/Tx0213QgQzJQsAaGkwSDws6pmAPCAddbwsWI=
+
+Name: org/spongepowered/asm/lib/tree/analysis/SmallSet.class
+SHA-256-Digest: 7k1VyUnzHQdutDzTlUK5ikYVOgkxI5GyiWl5uEQ+u2U=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$Ana
+ lyzerState.class
+SHA-256-Digest: 6FLv5V2+4re0t1WzQgAvjAjteOL5Dd9YR2IFePbf20w=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$
+ 2.class
+SHA-256-Digest: 9kwAn/89csy8fQQj2NysnBxPVPCMrOvatY2zYtxQ+Xw=
+
+Name: org/spongepowered/asm/lib/tree/VarInsnNode.class
+SHA-256-Digest: sLN88yF8yd4zwMnpoGJ8tkrDDzbapyd5kRIYzs/c1no=
+
+Name: org/spongepowered/asm/mixin/extensibility/IMixinInfo.class
+SHA-256-Digest: 1QXvn2mDugIyDw/WKTpKePlUmIB5t8iP6vxXuTfYwUg=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CallbackInjector.
+ class
+SHA-256-Digest: F+cscKkdy8aQIgSgn5TzNDkWNBRNk/zrXRjZx0Rv5p8=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InvalidMemberDescri
+ ptorException.class
+SHA-256-Digest: V6eS2o6VoqzozEOdbeq9k6394NNzeBLI6UGQr3qDKso=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$MixinClassNode
+ .class
+SHA-256-Digest: 3FBsPa2jd9T+C/cQ2XeNcWROD66JfsJupnusGCc+FB4=
+
+Name: org/spongepowered/asm/mixin/transformer/throwables/MixinTargetAl
+ readyLoadedException.class
+SHA-256-Digest: yBBtzcL6VQTcK9oDh5/HsweFq4noNdF0ZGhkJM0v0yc=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$HorizontalRule.class
+SHA-256-Digest: Ptc7Ly50B+kVHb14/0YXELju8pGAxT/Ft33yaKDsoww=
+
+Name: org/spongepowered/asm/mixin/Pseudo.class
+SHA-256-Digest: VxLvmzMHCt2AP1hRIeHLqAtR5equvVvvXQZwe0bmCzA=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$CentredText.class
+SHA-256-Digest: 8f4MPCYJDfqW5P8tZeFC1PzGd5FRpdwwax68FdU9ono=
+
+Name: org/spongepowered/asm/lib/tree/MultiANewArrayInsnNode.class
+SHA-256-Digest: 4i6z1GkFBFBG7/AYknLbyKoVOewCxge6o2kUkLHM7E4=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorInterface
+ .class
+SHA-256-Digest: P4EfZNPP7axemXEp8Bs6zlkouM2r1+F3az7q7GznpUc=
+
+Name: org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal.cla
+ ss
+SHA-256-Digest: PuSjNUrmHSVxWKaALOGujMP5oAtWL2AZx0gHwBu6pJg=
+
+Name: org/spongepowered/asm/lib/AnnotationVisitor.class
+SHA-256-Digest: k68J3Qk5WWoXWd+5Nt04cH5EIg1sbxOl4yfpPaky6mg=
+
+Name: META-INF/services/javax.annotation.processing.Processor
+SHA-256-Digest: mH4sz7NKmhrYg3nO4rbG2uNuev8YVuaLIN+UW65LQ0o=
+
+Name: org/spongepowered/tools/obfuscation/ReferenceManager.class
+SHA-256-Digest: vGhRtPRjyrJf4EFvBNznZtbtOi01w2+UUTScZGAmxFY=
+
+Name: org/spongepowered/asm/util/Bytecode$Visibility.class
+SHA-256-Digest: cCGOyxaH1Pq7TCybH1IxXffU7ofVfijIjsK2zLHYqJU=
+
+Name: org/spongepowered/asm/util/ClassSignature$TokenHandle.class
+SHA-256-Digest: N/tmiDZpvM1o7llwFxYPe3aJ9mrOQkr4eDRGrbLc2NI=
+
+Name: org/spongepowered/tools/obfuscation/mirror/TypeHandleSimulated.c
+ lass
+SHA-256-Digest: ql+FmMj3MvGztMXTwrKuhgX9VKkpoXgcofIzhZScOHE=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPreProcessorInterfa
+ ce.class
+SHA-256-Digest: Iz4JZpRtNi06g3zuETqcKzKaUiOm582qhMGuEZDoNa8=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IOptionProvider.c
+ lass
+SHA-256-Digest: AmZ5W9g+HsL0DbkTUecM0UOAr0WfZ9Py4gH3SVgQ/1M=
+
+Name: org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListS
+ lice.class
+SHA-256-Digest: hFZuotEzlmEGuukDcohcvZOOi1+aOATCZrviThBhLZU=
+
+Name: org/spongepowered/asm/launch/platform/MixinPlatformManager.class
+SHA-256-Digest: BKHudyrk/LVq2S4NIW2CY/TE9zNfCLLJdYm/qykMU8g=
+
+Name: org/spongepowered/asm/mixin/transformer/Config.class
+SHA-256-Digest: WOSebPS7w6wcD42GaktA58FzwaQL3/hI55pCigIHtCk=
+
+Name: org/spongepowered/asm/lib/tree/ClassNode.class
+SHA-256-Digest: o+shWsUVR6Z3W2eI1WvWUfKkuZy4Wj2Y9K3XHQut5EU=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$Reloaded.class
+SHA-256-Digest: tQW/5b+PMSyRG9+JEp9ZhsNpaZWey6q3ei1xk7k1V8s=
+
+Name: org/spongepowered/tools/obfuscation/mapping/mcp/MappingProviderS
+ rg$1.class
+SHA-256-Digest: yNeYF1Uuvybjpw+sOLf23W7oFNd59Uz6y7dQOXyAtqs=
+
+Name: org/spongepowered/asm/bridge/RemapperAdapterFML.class
+SHA-256-Digest: /I8fuIOKQW0dmWzEOsOpWAHSdKhoU5SccfrDlV+gh70=
+
+Name: org/spongepowered/tools/obfuscation/mapping/mcp/MappingWriterSrg
+ .class
+SHA-256-Digest: ScJ7kbHjMqADg7RNMgelrVTcrWQcZsyRirRcKn+3feU=
+
+Name: org/spongepowered/asm/util/PrettyPrinter.class
+SHA-256-Digest: 6hWcLfF8WguEJx7DmNAJ13rtugNNqf/afzQnZW5uC2M=
+
+Name: org/spongepowered/asm/util/ObfuscationUtil$IClassRemapper.class
+SHA-256-Digest: 4I2KH0DsVnQTanf0lLp405ikJ9dbvw7z5IsDZn9k8lg=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$Member.class
+SHA-256-Digest: 7EPGqu+mGWCmZhlcUBylVLBKwRPd8YoyeZVeoMhU7C4=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$Union.class
+SHA-256-Digest: VBenOC40p1eWekor7PvtumrLGrBLetoRAVih3JyizaY=
+
+Name: META-INF/services/org.spongepowered.tools.obfuscation.service.IO
+ bfuscationService
+SHA-256-Digest: dY3s6AESv7DI2MFS3A+r9X5DufxhUogvdodOllzfw7w=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$1.clas
+ s
+SHA-256-Digest: cgR7sYctH9+hWFtT9DImzJhRth86Tnk402FIbadKMW8=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationType.class
+SHA-256-Digest: M1zEt7m2YN/jdgMtff0/c8Y850/TFeqnC7P78Tbh52k=
+
+Name: org/spongepowered/asm/mixin/gen/Invoker.class
+SHA-256-Digest: 0k9diLhtTz5wCWRHWCElbUzfu3XugxY9rj5Ttm8e918=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder.cla
+ ss
+SHA-256-Digest: IWqSVXNLJh8nfn0x5IN/SXQEX+SLrwqRYGKBlwKmlPU=
+
+Name: org/spongepowered/asm/lib/AnnotationWriter.class
+SHA-256-Digest: 88m3WtmsB2X4vsd9amNcJTLxYVyWto2Uu0u8ox9D/l4=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeStringInvoke.
+ class
+SHA-256-Digest: co7iWRfae4/XhorzxNG5VN7wXQYCzaLsPlQ+uRpYxTY=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$SuperC
+ lassElement.class
+SHA-256-Digest: ++5A8qU7N5NppWYZZyLlxkKI03ImM4avFSQli09bEAg=
+
+Name: org/spongepowered/asm/util/throwables/ConstraintViolationExcepti
+ on.class
+SHA-256-Digest: FoIKCS9UOLqN6RMZciuYb2ICEx6zWcIEBbuALV9/tAA=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$1.class
+SHA-256-Digest: MH4bMDMEvz8U6aZy5hcj/cX0Rz4D893EOQRR/lxYg6M=
+
+Name: org/spongepowered/asm/service/IMixinService.class
+SHA-256-Digest: qrJ4Fq8SCSTUOkVMdG+RE1Zqea20AGGoP5PhwRi4h0o=
+
+Name: org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler$
+ 1.class
+SHA-256-Digest: asx8+8UySA/R9+Kf4vbXCsvvtcUVGkcUmygQVptIF04=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/ITargetClassContext.
+ class
+SHA-256-Digest: SqjNQTo2MsgvCEqCBLft8D4mnsdiDQtg1W7v8Ch7pOw=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$State.class
+SHA-256-Digest: 2SI2XHF7rW4i9+TvYpmqlTwoFLOAeL2wghtP7vQHIIo=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeConstant.clas
+ s
+SHA-256-Digest: BnSyRJ/jYZlEYmPhVAJj7MapBff0bIyKQPJcB9z3Fo0=
+
+Name: org/spongepowered/asm/lib/signature/SignatureWriter.class
+SHA-256-Digest: 0m/bUv4zg0Vw62KY65BmGqWEIvyWhipdSaZdaIAnh20=
+
+Name: org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler.cla
+ ss
+SHA-256-Digest: 3OaytvyRCmX+dLteJm72i6i9+5By4CbH/SAoj5DbgFM=
+
+Name: org/spongepowered/asm/mixin/extensibility/IEnvironmentTokenProvi
+ der.class
+SHA-256-Digest: MQrFg+QK5llEnzKpwYKXwnSGXGQoJbWDVBE3iefgUds=
+
+Name: org/spongepowered/tools/obfuscation/Mappings$UniqueMappings.clas
+ s
+SHA-256-Digest: /s17qYMQka2zWR9N8BFrai21YIvHgSueLuV1Jhhp9q0=
+
+Name: org/spongepowered/asm/mixin/transformer/TargetClassContext.class
+SHA-256-Digest: WamY1XksVeQwiQc7dtbpBOFhGtxX+3DojuLcT7+EYrM=
+
+Name: org/spongepowered/asm/service/IGlobalPropertyService.class
+SHA-256-Digest: d1v+EWqW05npfXBxDR+ofuwGe7YYBEyS6GXAEjLj5R4=
+
+Name: org/spongepowered/asm/mixin/injection/throwables/InvalidSliceExc
+ eption.class
+SHA-256-Digest: Dkkfv2dV6BUnigEhkvaBNRjzt1F75X6JOcm5WevBUKI=
+
+Name: org/spongepowered/asm/service/IMixinServiceBootstrap.class
+SHA-256-Digest: XUV9A6+7epSye4OROKXwdzT4qREN/z9sHFXvwDKOXV8=
+
+Name: org/spongepowered/asm/lib/util/CheckAnnotationAdapter.class
+SHA-256-Digest: XUrrynwdsk8evYxPi3PuoPrBr7OEbnqHPWRnYYfcLwI=
+
+Name: org/spongepowered/asm/mixin/injection/code/MethodSlices.class
+SHA-256-Digest: Y3qJUmziveISBpsFcq2/FTTR1lUIgOeaqu2x5VxKDDc=
+
+Name: org/spongepowered/asm/mixin/injection/struct/ModifyVariableInjec
+ tionInfo.class
+SHA-256-Digest: G6J7Qbzh14+CbGN+MsVhCHmZF9AkZYoLEW+4JisqPM0=
+
+Name: org/spongepowered/asm/lib/signature/SignatureVisitor.class
+SHA-256-Digest: 7F/8BmwLm3P9/4UXTn1N9Q4/ON+OITmHzyeAq3Z830A=
+
+Name: org/spongepowered/tools/obfuscation/mapping/IMappingProvider.cla
+ ss
+SHA-256-Digest: Eef4JuWBUas+1ugGyRFyynoY+QNzz8R25mS/anBiJi8=
+
+Name: org/spongepowered/asm/lib/tree/analysis/Subroutine.class
+SHA-256-Digest: 2VK0SxKcXAmnbVOJw6E18cnVj18Cq/WM+PtWLQwVmxs=
+
+Name: org/spongepowered/asm/mixin/injection/Redirect.class
+SHA-256-Digest: J0YkP6pOHzcbSAEifgOF0NJxAFh1GOuMqdDY8QzdiMk=
+
+Name: org/spongepowered/tools/obfuscation/mcp/ObfuscationEnvironmentMC
+ P.class
+SHA-256-Digest: 76kFMSgnJyfo1qz63VTEwqFzq839jOK2JfodKR1Zx/o=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$Intersectio
+ n.class
+SHA-256-Digest: VBoMjBuSH5Fm0UWmlvNi2REtxw30ARZwTzoNkKwhvNw=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint.class
+SHA-256-Digest: zjVuTMvLZLwJKUlQNygk8Jaag7gMRH5pqTlQPDxPxa8=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectionInfo.class
+SHA-256-Digest: ghT+vcxFGTR3jy6FxSitg7ujzGmORldfnS9a+ex75K0=
+
+Name: org/spongepowered/asm/lib/util/ASMifier.class
+SHA-256-Digest: Te9et9iJHk+k/JqLd2vXDQKJJk9Ug7Rm6oZHifUmRF0=
+
+Name: org/spongepowered/asm/mixin/EnvironmentStateTweaker.class
+SHA-256-Digest: b+8xkGJEU4xxbObB/UefU40chmt1h9HhaKgmBj1fUYc=
+
+Name: org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapper.c
+ lass
+SHA-256-Digest: RzodpV8Np5IVj5Sg+fgdVWhlaEZZZQHvpR5RsUxPpms=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.c
+ lass
+SHA-256-Digest: 4NhhDOVHrhbg4m0btm8CR/LUThdkp5eL3TLtZ2apqDE=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/IClassGenerator.clas
+ s
+SHA-256-Digest: IfdWXhlU0SPDJrcpaMtLFjxZmTGHnBS2OTB/PoWkAgo=
+
+Name: org/spongepowered/tools/agent/MixinAgentClassLoader.class
+SHA-256-Digest: K3pWj8gLvmCS7Cyq29x0RwYwaHBkxmiJlBFvIQIM5D0=
+
+Name: org/spongepowered/asm/lib/commons/AnnotationRemapper.class
+SHA-256-Digest: Ge/B0PJxFeow824uV/o5JVPUIQswdAWOJTlPG6Hkme0=
+
+Name: org/spongepowered/asm/lib/tree/TryCatchBlockNode.class
+SHA-256-Digest: n2/16ZVrgREfIxdUQziHXvI2zZaoEzW6BAi0gTBPLS0=
+
+Name: org/spongepowered/asm/mixin/injection/points/AfterInvoke.class
+SHA-256-Digest: Pv+4rgT+1x6MPlkN3peHX4c5F7ds7MRda5TJYX9AJ+M=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureRemapper.clas
+ s
+SHA-256-Digest: nPQvNTb57+psA6/KwAnbYGoN/g5wLT6XavhpX9+/PD4=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Phase.class
+SHA-256-Digest: YoVWAXjQ1dy3/P2ucbiNYPeW+hEaeo6amdgTXcdXEv4=
+
+Name: org/spongepowered/tools/obfuscation/mapping/IMappingConsumer$Map
+ pingSet.class
+SHA-256-Digest: Yg6/Op7pkXo1X6BJqxeyDFq0898Bz+ePhj6QPINZ7gA=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo$1.class
+SHA-256-Digest: y8OHiwW8jh/u/XiTwcCiP8Pgt/Hwwxv3QI1lKmFIDHk=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$Member$Type.cl
+ ass
+SHA-256-Digest: sURTHqomEPSFqcFPWGsGpX1Cw4jdfwJHANC9qwB+b2c=
+
+Name: org/spongepowered/asm/mixin/injection/ModifyArg.class
+SHA-256-Digest: ImaWcjaoGdL1TFlArOmd0ttbe9x34So5UiqQQFcW7GY=
+
+Name: org/spongepowered/asm/mixin/transformer/meta/MixinMerged.class
+SHA-256-Digest: HVuMvuW96Ed/JB35lfbryTFu0Gwyz8odTXDQF/njcrE=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationDataProvider.clas
+ s
+SHA-256-Digest: Sx5g0GCtkjs5O+XQ0MZlROdmlfLsPJT3NMPJ3v2RcQc=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$Shift.class
+SHA-256-Digest: GaFmb7xaznsXTb8cjguiI3xhi33lXvhUs431rgI8MLk=
+
+Name: org/spongepowered/asm/bridge/RemapperAdapter.class
+SHA-256-Digest: pblerr8tjX46yRKry0748PQxk9LWCOHnrtKb53ttILw=
+
+Name: org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscri
+ minator$Context$Local.class
+SHA-256-Digest: TFq5aaI3S5At+IL4FFKPmQeD5tLbJcck48k4tsNh4ko=
+
+Name: org/spongepowered/asm/lib/package.html
+SHA-256-Digest: MHEPB0g7Mdj/PCRMSKUWbZ2Fw0j/deM/WY6B5ubghsU=
+
+Name: org/spongepowered/tools/obfuscation/mcp/ObfuscationServiceMCP.cl
+ ass
+SHA-256-Digest: WYldclNKD0G0NC04RoRHd0WzagoVEKMGOwT49qqjGIw=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ $AliasedElementName.class
+SHA-256-Digest: OLQ/L8E0fWsndgiRY15sZQp4LBUoGPhu9DlkV0ZdLKg=
+
+Name: org/spongepowered/tools/obfuscation/mirror/TypeUtils$1.class
+SHA-256-Digest: +RVvxI4FlCUCTnVQpIfozETwJ31SwV3eB42UDiddlCw=
+
+Name: org/spongepowered/asm/util/Counter.class
+SHA-256-Digest: +xA6KhXLL4K6cm/DUh6HSRa0syFqn9BzHZmA6cxhPck=
+
+Name: org/spongepowered/asm/service/MixinService.class
+SHA-256-Digest: 0hrOCsdlnuNTYSvfgJ3VO9nIvOawSTIYbixVUxzk1o8=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/ModifyArgInjector.c
+ lass
+SHA-256-Digest: 5WO6UjWBDgMF+rBFmOFAXoK/A38E7woVOiMjy7RWWus=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CancellationExcep
+ tion.class
+SHA-256-Digest: LCHz3wH+V/0ziU9FKV4v/dOCTiXgTA9mGbU8TYcU3lg=
+
+Name: org/spongepowered/asm/mixin/struct/MemberRef.class
+SHA-256-Digest: ehy+ONKIiPY8/eqH8l8gohRTCbrFsb1sEugag+29OCo=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher$Mix
+ inAppender.class
+SHA-256-Digest: 0PEaASib6qWCD3w4BQ1NLoiKQuajM2tj1/wj9oI3xic=
+
+Name: org/spongepowered/asm/mixin/Shadow.class
+SHA-256-Digest: HpEtbKKAnPn4d5+EJlZWqqZ5o0i84sXlkrPUOjoftBs=
+
+Name: org/spongepowered/asm/lib/util/TraceMethodVisitor.class
+SHA-256-Digest: i9UE1l56OzwIg0CJwk7iN4NlsEVn2lYALk7fxlEIcwA=
+
+Name: org/spongepowered/asm/mixin/injection/code/Injector$TargetNode.c
+ lass
+SHA-256-Digest: 89WCBuZ4/REzeIdP+Zc5nnF3R3Pyn6On6HM9trbvqTI=
+
+Name: org/spongepowered/asm/mixin/injection/Slice.class
+SHA-256-Digest: gA54sf0hYm/SQQoVZG3WOrhwLB9PrdZ3SNDLA94d9Zs=
+
+Name: org/spongepowered/asm/util/Bytecode.class
+SHA-256-Digest: wBKkbofMXl38ZNIQjrlFUHU4v1JBBm7uuPB/ehI4FV8=
+
+Name: org/spongepowered/asm/mixin/transformer/InnerClassGenerator$Inne
+ rClassAdapter.class
+SHA-256-Digest: dKdwmmcYpC7zfjt1pHqrzx3sgNPG0Klnjw2Wyp24wOk=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$Formal
+ ParamElement.class
+SHA-256-Digest: gYD0Y+S1fOO+HDQyh2dbkMU6cN2W1URNGKng6vvH5/4=
+
+Name: org/spongepowered/tools/obfuscation/mirror/FieldHandle.class
+SHA-256-Digest: iLfkuVcSxKtX6fPmvhPP55hZ/6eCVoRKoNx7WtsH0tM=
+
+Name: org/spongepowered/asm/launch/platform/MixinPlatformAgentFML.clas
+ s
+SHA-256-Digest: t04Ru2p+XnZeB0USODS8QNBVxgNCa6Z/S+Sn1wsqCgA=
+
+Name: org/spongepowered/asm/lib/tree/analysis/BasicValue.class
+SHA-256-Digest: ruQKmtZrULubV3DwAiOxAsBW1XwF89St2J5rE/NCoGw=
+
+Name: org/spongepowered/asm/service/IClassBytecodeProvider.class
+SHA-256-Digest: aVMbmtT5f8A8AgB0h6N2ReuqPskM5bn7S/HFhlsPWuY=
+
+Name: org/spongepowered/asm/mixin/injection/modify/AfterStoreLocal.cla
+ ss
+SHA-256-Digest: J00pCy83qEAltp4cnwEWDUhgGmReh6iLVGegu2uJjdY=
+
+Name: org/spongepowered/asm/mixin/injection/struct/MemberInfo.class
+SHA-256-Digest: ysFRU1SEV8f05Fo+MVvF26NCV2x5mkbqyKREHZ0BK4c=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$BoundE
+ lement.class
+SHA-256-Digest: moBelWD5XFPBGBzUpTAdzi9pG9X7gqVA6P8te6WRr9w=
+
+Name: org/spongepowered/tools/obfuscation/struct/Message.class
+SHA-256-Digest: NsxkKTPe+gu1OGCTul27PKnw4ZdNtp39XCN344rHO54=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeFinalReturn.c
+ lass
+SHA-256-Digest: AXdFEQGwZpbtjqeXo6lDs0Pzqv4JpOGsf1urk4KvZ5c=
+
+Name: org/spongepowered/asm/lib/tree/LocalVariableAnnotationNode.class
+SHA-256-Digest: d+Nyfg5m65Sa3ChwMRauPS+FWoF0ArVUJPxHlV+WjW8=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$Pop
+ Analyzer$PopFrame.class
+SHA-256-Digest: jE5KQrtxhGx3zojrIjFC2u8Mt40v56qqYrVX7+PcMT8=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeInvoke$Search
+ Type.class
+SHA-256-Digest: k9MUuOX8snbJV829YTjQc4GwAYe6pYUtLf2hK1AlB1g=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$Re
+ directedInvoke.class
+SHA-256-Digest: fgfMxzadQWNV+xE764Jm0Zdrxcog4PUBwykUnzYU4os=
+
+Name: org/spongepowered/asm/obfuscation/mapping/IMapping.class
+SHA-256-Digest: zQEr9TXV64gHvWYaZOzaKnj0bc6T8hjBTHUzCkidH8U=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Injector$AnnotatedElementInjectionPoint.class
+SHA-256-Digest: x0hXy+UYYD14j2dcofKTi/PqXq3CHYvhlATn0UYv5lU=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectionNodes.clas
+ s
+SHA-256-Digest: 3E3JemBoJieG2DrWXeQXbjE4gDojDwyY0qyUPfU7TbM=
+
+Name: org/spongepowered/asm/mixin/Unique.class
+SHA-256-Digest: D1R9fuc7zIFWILlIhTNdQX8l7xN1j/YCnrmKkf7sHUU=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser.class
+SHA-256-Digest: wDH3b8pHI6gR+IlpJQyyqIdTqvhSP0Oh6LAZleWhlZA=
+
+Name: org/spongepowered/asm/util/ReEntranceLock.class
+SHA-256-Digest: 9ctmvyYZOYceRyzRs/pd3ng57AHEJApTDD+JJOguJ2g=
+
+Name: org/spongepowered/asm/mixin/Debug.class
+SHA-256-Digest: r8tgBFouDWlWwUv8zA3Q9/BFc4t2WC0Lej6RwOdlHeM=
+
+Name: META-INF/services/org.spongepowered.asm.service.IMixinServiceBoo
+ tstrap
+SHA-256-Digest: GYP8jLd8QLPH0epBnDwm0YvMPnVZxbu/35uomXyd/p4=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$Field.class
+SHA-256-Digest: cad2FfrC31qNDUZ36en+cDEOFRpHCdwg7zKFaUJMzdY=
+
+Name: org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjec
+ tor$ContextualInjectionPoint.class
+SHA-256-Digest: u3Eo692LVDZMpjf2Fy+hywhSocagf8LNRrVLNKcW15k=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$Co
+ nstructorRedirectData.class
+SHA-256-Digest: K76goZul9cnYwDmUlmP2bbQNZgfO3x6VSHkL/+pGnkw=
+
+Name: org/spongepowered/tools/obfuscation/mirror/mapping/ResolvableMap
+ pingMethod.class
+SHA-256-Digest: XZ+iqvyRqu9qSVTUfE31LPOnSlJf9hRoQRUOfgMVO60=
+
+Name: org/spongepowered/asm/lib/tree/FieldInsnNode.class
+SHA-256-Digest: gub/HV/oh93tR03mxqQi4FRKH5S0dp6whMZZoWUTruk=
+
+Name: org/spongepowered/asm/lib/util/CheckSignatureAdapter.class
+SHA-256-Digest: lsHTlWLq2koJw+6ORIIy8LsmhKVckUnThcViry7u2K4=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$SubType.class
+SHA-256-Digest: 08YZOc8BJAB/X3Ml0vGvmVsZDFFd1KIoegld8bjZHPQ=
+
+Name: org/spongepowered/asm/lib/commons/SimpleRemapper.class
+SHA-256-Digest: 1CsvVBsv2AagObdl3uKeNvDdlaTTq0Z1/8aMOHmQB/w=
+
+Name: org/spongepowered/tools/obfuscation/mapping/IMappingConsumer.cla
+ ss
+SHA-256-Digest: J6KwB0vg9xOc+hO8HDzVu/CVSj1Krd4OVSL+jmm8B8I=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$MixinMethodNod
+ e.class
+SHA-256-Digest: bk7baFbWAI6+A1tW7Pe8AW6qq3bzpsbdx9GmC+TAazQ=
+
+Name: org/spongepowered/asm/lib/util/Textifiable.class
+SHA-256-Digest: oQPZyMewIh+gl6+i6gEvo8FpdIgSfSvhsYh7sYVF8nU=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$Table.class
+SHA-256-Digest: r+X9djtcKpSheqFEPfFrZQEDXinAarQb3aHk6Qdihtk=
+
+Name: org/spongepowered/asm/service/ServiceNotAvailableError.class
+SHA-256-Digest: uZeZR/6GeYsNzH8ABglx6Jj4u6pD4I1QHJfrBP2ybnI=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/extensions/Extension
+ CheckClass$ValidationFailedException.class
+SHA-256-Digest: cswhTZH6H0OwpKR0HmBbgXujPjMSbs3jiSnRi3P9qls=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$
+ ApplicatorPass.class
+SHA-256-Digest: zB2a4HvrtS4mItex5Gw3ABSBA3V4cESwWMyTnf9dYII=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPreProcessorAccesso
+ r.class
+SHA-256-Digest: 9M82ni79C7kgtN0/G+RJVIf2XQ4sjC2ads3r+xo+s+8=
+
+Name: org/spongepowered/asm/transformers/MixinClassWriter.class
+SHA-256-Digest: WcE7GZca7Eg9erGWJwKn48WsAaWpIWRchC3q5T8DaYQ=
+
+Name: org/spongepowered/asm/util/throwables/InvalidConstraintException
+ .class
+SHA-256-Digest: pXyK4bK5onegNddNFinK7zDyR/gJPAouKhsAR+UNsGs=
+
+Name: LICENSE.txt
+SHA-256-Digest: GWnaNaTsnST4IoD+aT1lbYkK1hqLR3FE6BhNCWlGOwg=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CallbackInfo.clas
+ s
+SHA-256-Digest: 9Hrr4NcIsA1V977v+T1LLdb4uNMv7UZ+3x35NmNUax0=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IObfuscationManag
+ er.class
+SHA-256-Digest: b5YtUNV61r08Y5liwuRO5mxCcQLAlF2ur7xMgwRyJqs=
+
+Name: org/spongepowered/asm/lib/tree/package.html
+SHA-256-Digest: ZQW6P+1YIpV5a0Shz57MrXLvRtN613oAW61wPEqMCGo=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$TypeAr
+ gElement.class
+SHA-256-Digest: f5fMSxr3hS6nqr+dDRxqx2Uns7E6hVTR/rXoDbsD2Xw=
+
+Name: org/spongepowered/asm/mixin/injection/Surrogate.class
+SHA-256-Digest: dIq0Y7icpS3qZg+RO6+mKr6+LhJZXpjBUZez8bpW0CM=
+
+Name: org/spongepowered/asm/lib/Label.class
+SHA-256-Digest: vuZ0Iv21DcENYYhDqeomkih6hlTwmA7KrFB2I8ondOQ=
+
+Name: org/spongepowered/asm/lib/tree/analysis/BasicVerifier.class
+SHA-256-Digest: I0D0T6qg+384B+BtGil3DP5M/dcKcvu0NHPqgMSf1MI=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectionNodes$Inje
+ ctionNode.class
+SHA-256-Digest: dgIFmv9Ix0NxaKif/WzwmnEFs04HeTW0UxLrEqrAuKs=
+
+Name: org/spongepowered/asm/mixin/throwables/ClassAlreadyLoadedExcepti
+ on.class
+SHA-256-Digest: 0Ps/Mv4F7M5outA3DDpxDIAWlzzaiAyO1s/xcmTq3yI=
+
+Name: org/spongepowered/asm/mixin/injection/struct/CallbackInjectionIn
+ fo.class
+SHA-256-Digest: 75Zv24KR252BZYE00XHrq+YVgOpv2BMcTb8sAM/Ze9Q=
+
+Name: org/spongepowered/asm/mixin/injection/code/InjectorTarget.class
+SHA-256-Digest: MgkOfTgaB92b6Se7W6Sj27jrtjPWnyFRqM7HLsTHjjU=
+
+Name: org/spongepowered/asm/launch/platform/MainAttributes.class
+SHA-256-Digest: JDDTTlirpdVCxSLfx4AGy/jaxd/JCd0qB3Dx+Tu1b0g=
+
+Name: org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListS
+ lice$SliceIterator.class
+SHA-256-Digest: KfNRWYdb8pFxwCzWyDs9NkJQwpYM0jYGO9rE5AyVpM8=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentCountEx
+ ception.class
+SHA-256-Digest: Ez9+j7U0rXO9tu8WKkEIWwga1nl0a0Jlh9xNYL4LfiQ=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$Column.class
+SHA-256-Digest: agg2Q1dc2fNYGWL+ji63BHpAh8/lX8uH8M40iGGKNz0=
+
+Name: org/spongepowered/asm/mixin/transformer/MethodMapper.class
+SHA-256-Digest: iv3phdTnmU+8XZlce/0s68rqw0C8aG2Skhg8CSJpytc=
+
+Name: org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler$Err
+ orAction.class
+SHA-256-Digest: Rt4LKkEP2QUqFa/vWkOMD/hgCzMlFUuNN5nomHSHtwA=
+
+Name: org/spongepowered/asm/mixin/Interface.class
+SHA-256-Digest: dcI2W5RTGa6wMIaxBGWvUNb8fDXHdfYwihq7kLXu3gM=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$TokenProviderWrappe
+ r.class
+SHA-256-Digest: 2Xhop8mIn2R1jyvIL5ib4QWkM7eAGHhiW4E1ei59ces=
+
+Name: org/spongepowered/asm/mixin/struct/MemberRef$Method.class
+SHA-256-Digest: Ql0osmkEf5nh7+6TPnkKOMnlHpLnyoVEF29ZTGT33ZI=
+
+Name: org/spongepowered/asm/lib/TypeReference.class
+SHA-256-Digest: nqF4ObO8fIg/Qf9q/AfKoJOJpeEuzp4cHAgMweBrDCI=
+
+Name: org/spongepowered/asm/launch/platform/MixinPlatformAgentDefault.
+ class
+SHA-256-Digest: drby+72EvVh5nb5aSFKlZ7IeBTDpYko96eXELS6dDns=
+
+Name: org/spongepowered/asm/mixin/injection/ModifyConstant.class
+SHA-256-Digest: +PpDf9h+6v6N099sP0Sn0YFCeLin+XPb4fo6SHADcSU=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Accessor$AnnotatedElementInvoker.class
+SHA-256-Digest: 5IG2LLVp1ng2MefmPwWjrpGvNtWba4HBUX5SQQ6bC9k=
+
+Name: org/spongepowered/asm/lib/tree/MethodNode.class
+SHA-256-Digest: EZDFpbw8ZT4ZykOOPzDjiGgL615Q4nxFeQYhr2VOFnI=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IObfuscationDataP
+ rovider.class
+SHA-256-Digest: D/Me49Q+2sZNt6n2bTWaRamh0viClN7g7/WSkBfEgRQ=
+
+Name: org/spongepowered/asm/lib/tree/IntInsnNode.class
+SHA-256-Digest: VuZ1sCau4LDTOXh76DWtPNsQYH4D4Lpf75ZlsQJAeVM=
+
+Name: org/spongepowered/asm/mixin/extensibility/IRemapper.class
+SHA-256-Digest: Jm7upHfBRTjIsPvIkSIBHiscx9wWVww9o9lyIkrB8/w=
+
+Name: org/spongepowered/asm/launch/platform/IMixinPlatformAgent.class
+SHA-256-Digest: AwjYnVWrmvGp5CAb2A9JUif8cAMjT1ig6CrqqNC943M=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassContext.class
+SHA-256-Digest: 2N0r3cku4BwNW5u19LtZuHdKxp/4PfgYmwXgrCaoWOc=
+
+Name: org/spongepowered/tools/obfuscation/mapping/common/MappingProvid
+ er.class
+SHA-256-Digest: KdKDc1WHttW1M5QSek/ePzJ+aUw8fjWjjw9duae/EIA=
+
+Name: org/spongepowered/asm/lib/FieldVisitor.class
+SHA-256-Digest: GYFfaFtvMbnS4gsElNkR1/9U334AbmibH/GPAzETmJQ=
+
+Name: org/spongepowered/tools/obfuscation/service/IObfuscationService.
+ class
+SHA-256-Digest: C/0+fd4tmPy0kb13lVlxGSU1jUx+QJe1Q96tB2uggzk=
+
+Name: org/spongepowered/asm/util/Annotations$1.class
+SHA-256-Digest: nqw4HpUeTVTyGPMkgdDMNFEfzEYST96xhB96YHEvRt4=
+
+Name: org/spongepowered/asm/lib/util/CheckMethodAdapter$1.class
+SHA-256-Digest: 2YypgOn+ppK7cVry/SNaqRh+MCIeALjGgVXh6U4uLLU=
+
+Name: org/spongepowered/asm/util/ClassSignature$Lazy.class
+SHA-256-Digest: dbGOJYrjZgPokk4n5rfKrgaB06wy31RdwQNtjOF+TJg=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$IVariableWidthEntry.cla
+ ss
+SHA-256-Digest: 5f/JfczpQ1xPQm/9LHVlfYCVXSJ3YEPcXU89o1faa38=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationManager.class
+SHA-256-Digest: 1YyOJEdO1AC6Lg51b0fQAaIHJO92r/6kD/w8PVWAmNg=
+
+Name: org/spongepowered/asm/mixin/injection/ModifyVariable.class
+SHA-256-Digest: LzaOfmdlH0ORDp9GGBbQAPxtt/lKalvl0Z5csDwm9yA=
+
+Name: org/spongepowered/asm/lib/TypePath.class
+SHA-256-Digest: +PD92F3zznYTq87AxZN9+xdKYIWJU9GiEiePDmQ/DFo=
+
+Name: org/spongepowered/asm/util/SignaturePrinter.class
+SHA-256-Digest: v5hLxI9idmpCd+r+QzyCmPzxz2nBa4nWdF+U2YKq9VE=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldSetter.cla
+ ss
+SHA-256-Digest: FCSAfLkYb1ysnSe0f4ZSZXnoDz56jEfW5VZlO7ka8gM=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Accessor.class
+SHA-256-Digest: qgcCicSPF6c//6L+tc+JaFTdj+u7b2gDPyLiSghoMFE=
+
+Name: org/spongepowered/tools/obfuscation/mapping/common/MappingWriter
+ .class
+SHA-256-Digest: 3KSILoqjJPh5zISnedIhqyq44d7w/aGM0UdA0EmAQCw=
+
+Name: org/spongepowered/asm/mixin/throwables/MixinException.class
+SHA-256-Digest: YuHuUnoRgLcAplwIziPEECfHi4LZ5Am5zv6V/wKUfys=
+
+Name: org/spongepowered/asm/obfuscation/mapping/common/MappingMethod.c
+ lass
+SHA-256-Digest: jx/r9Qv7zPd+t/YWBuJiUgBRuRVCoJ066s3vZMHbos4=
+
+Name: org/spongepowered/tools/obfuscation/Mappings$MappingConflictExce
+ ption.class
+SHA-256-Digest: 8DR+ROpEa1vJyK8D/4dynh2PTD3VR6ZvObtY9xtgOdY=
+
+Name: org/spongepowered/asm/mixin/transformer/throwables/MixinReloadEx
+ ception.class
+SHA-256-Digest: CidGiHr58x0Wb/EBQRPhat/MRVieDQ0UjpRYGaxN0Gk=
+
+Name: org/spongepowered/asm/obfuscation/mapping/common/MappingField.cl
+ ass
+SHA-256-Digest: 3Z7yVTRxSX7lJEAYtut5IONGvotNvi/1fzg4n4jANHA=
+
+Name: org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjec
+ tor$Context.class
+SHA-256-Digest: J8qSQNZ1wgy+zrfS6K7BsPHEQ4Rl6H5YVMC/TvGnhbQ=
+
+Name: org/spongepowered/asm/lib/ClassWriter.class
+SHA-256-Digest: hjTUH/gVrLsMG0clH+ooeuRhiJrfB4aSuFKQI7Q7dIw=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType.class
+SHA-256-Digest: hzLDj+U7mo0HTJCQBf6d5arCC9k16DclDcr+jFMO5rw=
+
+Name: org/spongepowered/asm/lib/Item.class
+SHA-256-Digest: pBLYHrYFUM+VOv+S1NQp9qWXbgLAEUiZaXp5uNDDr1E=
+
+Name: org/spongepowered/tools/obfuscation/mapping/IMappingConsumer$Map
+ pingSet$Pair.class
+SHA-256-Digest: 8XbuYxhUCcY5ndl6WSgYWMaYPMqIlpKF/wQVpllyQv0=
+
+Name: org/spongepowered/asm/util/ClassSignature$IToken.class
+SHA-256-Digest: AZ+0T2z2gEy5e6YbJN1PfrsovJUWhrLw2uAf/Z8g1bY=
+
+Name: org/spongepowered/asm/util/perf/Profiler$LiveSection.class
+SHA-256-Digest: oktd4fdboOqmRsTMU7LZXQavhJKwMrJIUBygpMgOtFM=
+
+Name: org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapperBo
+ otstrap.class
+SHA-256-Digest: Xu1AF3qqNY8MHzl726+U9A20gr+ZwlOCa3JR3vyA09k=
+
+Name: org/spongepowered/asm/mixin/struct/SourceMap.class
+SHA-256-Digest: H2ozQ2Zor4+XpBSXfR4hkt/wtEN5moRAsnXyp61C2f8=
+
+Name: org/spongepowered/asm/service/IClassProvider.class
+SHA-256-Digest: wqyI2wlJ8pvSmU1VzldVYIrEsuKlZLlnuGtQ2brg9mo=
+
+Name: org/spongepowered/asm/mixin/injection/points/JumpInsnPoint.class
+SHA-256-Digest: gxJgoKOIyiLnm5mnI1SwwjL3mUN7V4yfDbRauqIp5nA=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$1.class
+SHA-256-Digest: KTBVsl2HjQ0r8tml3Pws0H91YTG+n88A9Xvo4ClJx4s=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IMixinValidator$V
+ alidationPass.class
+SHA-256-Digest: 00AcYjKGQhEfdwtIYCoIkrRdM7du39Yd4V6afGy9RI0=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ $AnnotatedElement.class
+SHA-256-Digest: 5vrLA41Bq2Xg2bPjQDqbA+WUk7aaDah4EmSvePVpV88=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Option.class
+SHA-256-Digest: bxQ25KJZguNcFxTIl2CKoti9I5CN9ul+Bg6fegzAFS4=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPh
+ ase$1.class
+SHA-256-Digest: d9mJyCVncrA2U+mARb5aY6m5mlH0xjBlD29DKXG7I+8=
+
+Name: org/spongepowered/asm/mixin/transformer/Proxy.class
+SHA-256-Digest: H40ZQUTWz/Rp5fcuA7l8glLQHLY+bni9ibCyPsosr9Y=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CallbackInjector$
+ 1.class
+SHA-256-Digest: HsKT6g+7QmF6T/YuX5IDADAXxhR+cyHn8Y6o6UgIDM4=
+
+Name: org/spongepowered/asm/lib/ClassVisitor.class
+SHA-256-Digest: rFhaBXPkAdaTl8ZQabYqrz5LUbl8/6QB6oDcu1jMs84=
+
+Name: org/spongepowered/asm/lib/tree/InsnNode.class
+SHA-256-Digest: pjnVROBoD0PUsS0xF8kc67Geg3X1ptkEDabkbDInu/w=
+
+Name: org/spongepowered/asm/lib/commons/SignatureRemapper.class
+SHA-256-Digest: PRNHOhAqUkWcpkNxkyRshMW7uzFWuxAo8ggcYUwtTb8=
+
+Name: org/spongepowered/asm/util/ClassSignature.class
+SHA-256-Digest: 9BfY8UinL22rObhZ+pzYZsoM+i9OTUjjnCyeq8tpCv4=
+
+Name: org/spongepowered/asm/lib/tree/LdcInsnNode.class
+SHA-256-Digest: Z4/jLYfl9IvL1t9v6bSNdur0/5Ua/lkxni9lyfGMqBA=
+
+Name: org/spongepowered/asm/mixin/transformer/throwables/InvalidInterf
+ aceMixinException.class
+SHA-256-Digest: P9rKRhbDLLLIm2DChRL3o4k60CQDTqWMJYjippq7dQ4=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$Method.class
+SHA-256-Digest: /fWCsWVmBn+hIdT1qOhECR7VjYpmAmP7K9O6bL4TNEM=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard.
+ class
+SHA-256-Digest: gl0my0Pu9Cp9XEOjN4T9TBN6Vu8knzt2EAXE7qSuLO4=
+
+Name: org/spongepowered/asm/mixin/injection/struct/ModifyConstantInjec
+ tionInfo.class
+SHA-256-Digest: lfRLyHelI+PQAQdiAkCvCCjY1yUmwnBnvdknlyabEnw=
+
+Name: org/spongepowered/asm/mixin/refmap/IMixinContext.class
+SHA-256-Digest: DiLbta+PGw87oghgl9jvnUXc2mDs8omZViLC5JdRpzU=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ SoftImplements.class
+SHA-256-Digest: EN450M4JmAPewj1kfwwvZKCACr39Dpq5eHe/XPQVGh0=
+
+Name: org/spongepowered/asm/lib/util/TraceAnnotationVisitor.class
+SHA-256-Digest: efvG2SCbpIeZnrBKJRPCiT33j3i3y5uUM3+bFxPKHn0=
+
+Name: org/spongepowered/asm/mixin/transformer/throwables/InvalidMixinE
+ xception.class
+SHA-256-Digest: 9447aqrN5ENcx7qPdwbdQ5nXQe+hYkAYyq9ETCXJx30=
+
+Name: org/spongepowered/asm/util/throwables/SyntheticBridgeException$P
+ roblem.class
+SHA-256-Digest: P1819mF2WK5aw3I3DwSbXJPAuD+PalqBzYjY6RmBRbg=
+
+Name: org/spongepowered/asm/lib/util/Printer.class
+SHA-256-Digest: KwoPYCSQH83GG6NUKX5SI+HqJ3kEb07ZEzgFUxfhK+I=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPostProcessor.class
+SHA-256-Digest: ZNt7tpmPbpv7UXpuZkylAtvVIepudhOMNT0Z/jPizCw=
+
+Name: org/spongepowered/asm/lib/tree/AnnotationNode.class
+SHA-256-Digest: q+JQaOY5PJ+JYmSnEqWBvZ0RMjhWlisSEdoZq8BtUZ4=
+
+Name: org/spongepowered/asm/mixin/transformer/InnerClassGenerator.clas
+ s
+SHA-256-Digest: WD8gBVl9YUr34BG/UaXoHU3GLovd4Fae8atb8rLypvg=
+
+Name: org/spongepowered/asm/mixin/Intrinsic.class
+SHA-256-Digest: sCtKF5Fm32d8j7g1lwHZCQeLvl1TYPtI0xA0jaJYNDk=
+
+Name: org/spongepowered/asm/util/ITokenProvider.class
+SHA-256-Digest: uLGy5F3G04tK4HYOo0TlN0yIYPiVqRGiuv86HnvtmdQ=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentIndexOu
+ tOfBoundsException.class
+SHA-256-Digest: Hp+9rogU7z11rLcPxLa6seV7MNgAuGWVxHGkDQo8dU4=
+
+Name: org/spongepowered/asm/mixin/injection/At$Shift.class
+SHA-256-Digest: DvudOCv7RxIJxThdlXCbQXW6uVYgzq0JfL29UgwUtPs=
+
+Name: org/spongepowered/asm/util/VersionNumber.class
+SHA-256-Digest: B9JYVDKmWFOdgtxGA7XgUe7qvGW/rWky1raHcs2Gr4Q=
+
+Name: org/spongepowered/asm/util/Locals.class
+SHA-256-Digest: bjzQ36HLEe5I/CvLp81xs75AODMHQfIb1h5UqB3bqFk=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Shadow.class
+SHA-256-Digest: oMsYoG8S6CYzvLlwyCic1+zBX9pRC7Jjthtlf8ntF/o=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationP
+ rocessor$CompilerEnvironment.class
+SHA-256-Digest: 0ltFv+2DhJhpt5MxnnLBGUZCv6G23vad0Ez1p8jNssA=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPh
+ ase$2.class
+SHA-256-Digest: dqNSFtrzBxuz1K6qG1nSdmtM3jR/qlUSgofwb4oXvs4=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$ShiftByViol
+ ationBehaviour.class
+SHA-256-Digest: xROr6Df+nBNyoWFYEMUI6qq0tSY80Oy7PaMKUoqqWZM=
+
+Name: org/spongepowered/asm/lib/tree/analysis/AnalyzerException.class
+SHA-256-Digest: 5YZRB66vlvFEv/+NG+ii6PjbhOpVBREKrC2C7keH0kQ=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Side.class
+SHA-256-Digest: sYY9Oe11fMVNS58kLRlhizRjV9NmleVVqfrwJB9azKw=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/extensions/Extension
+ ClassExporter.class
+SHA-256-Digest: XZUCCG6iinDH89Jk7V6JBEJADG7cGHllihO6XA6GXE0=
+
+Name: org/spongepowered/tools/obfuscation/mirror/MethodHandle.class
+SHA-256-Digest: 9onIkxEALTttgTXRJQgU2TTNSqrLWMqskEsQ0ZB9/F4=
+
+Name: org/spongepowered/tools/obfuscation/MixinObfuscationProcessorInj
+ ection.class
+SHA-256-Digest: BGuNKgAJLJX03XsNd+wkc/JD4OIHtFDrL1pbFOM49b0=
+
+Name: org/spongepowered/tools/obfuscation/mirror/TypeHandle.class
+SHA-256-Digest: E3+o2QxNxXdOpN9luD/PAjEm8tDDJc4Ae5ZOq1taJ2Y=
+
+Name: org/spongepowered/asm/mixin/SoftOverride.class
+SHA-256-Digest: 8vzpOPdliV9xBKMihgajBLbXRb+C2olm0eeSN6aBdao=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CallbackInjector$
+ Callback.class
+SHA-256-Digest: 52KiKjFYosPH3xOF+lx4yICzXk/WM9Ffqa3yBfp4dpw=
+
+Name: org/spongepowered/asm/mixin/injection/Coerce.class
+SHA-256-Digest: ReSSTfdBWkYCv7H1qd6IYcIqvyE69fPAUkO/CJut+KE=
+
+Name: org/spongepowered/tools/obfuscation/mapping/IMappingWriter.class
+SHA-256-Digest: nd/fa/ibUw+lNdH6fHNudbzk6Lv4IBwhgbLcIaeexpQ=
+
+Name: org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper$1.cl
+ ass
+SHA-256-Digest: J9zU9EQQvcW9AoWWwJ8NiqrheIaOtF8OUkVrXKxNydQ=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/extensions/Extension
+ CheckInterfaces.class
+SHA-256-Digest: 77dDua5MDil1t+0PFgQRMJfUp9fBs+jJe7KpU66mL9Y=
+
+Name: org/spongepowered/asm/util/ClassSignature$TypeVar.class
+SHA-256-Digest: e8z/kpCICwvmGT/uoePBjt1Nhgz8L9INEPP2xnalZcg=
+
+Name: org/spongepowered/asm/lib/ClassReader.class
+SHA-256-Digest: zvYUpVR4Gr7at9IYPH08NmB5SqJ6hFC37Dfdg+EJHZU=
+
+Name: org/spongepowered/asm/util/Constants$ManifestAttributes.class
+SHA-256-Digest: jI1zerS48WDLpy2irIHtBehEoSzbrDvJQ1+R+FG58h4=
+
+Name: org/spongepowered/tools/obfuscation/mirror/TypeUtils.class
+SHA-256-Digest: Q8sIvhp+n18s/s+XZ+AbWk9P2F/49L4ZHmZp1DurXOY=
+
+Name: org/spongepowered/asm/mixin/struct/SourceMap$File.class
+SHA-256-Digest: XNmxI7dbzo0Iyg5CBnhPAxnyomFls387iuVTVQygR2I=
+
+Name: org/spongepowered/asm/lib/CurrentFrame.class
+SHA-256-Digest: 13QWyalMmRMwxv73jvGygDfIipivmkdOExbY4XGycBQ=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandar
+ d.class
+SHA-256-Digest: Hiz8fFoyvWtZNrAtzS4V2fF2KgJ4AsZEgIqSBFAq5R0=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$2.class
+SHA-256-Digest: oaAeCPtBzUTATn3NeEPvHXnKXxfJutif01HrKRCc+Oc=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$TokenE
+ lement.class
+SHA-256-Digest: upW1+H7WzJBbsJSAbqXR0HJpv8he2hK/XZaJlHMpF18=
+
+Name: org/spongepowered/asm/lib/tree/TypeAnnotationNode.class
+SHA-256-Digest: dGz4IusfhUyd98OqHEMp92dAACb8/aS/KYc8HxXiuVg=
+
+Name: org/spongepowered/asm/obfuscation/mapping/mcp/MappingFieldSrg.cl
+ ass
+SHA-256-Digest: Gr3pwPthwjc41nNVZAPmtMi/xzKXCnQf4vuF2katR1U=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo.class
+SHA-256-Digest: t1JfvveMCGTVJWXVq+iLB9heDV6YndHXNkIpU1XqPsY=
+
+Name: org/spongepowered/tools/obfuscation/service/ObfuscationServices.
+ class
+SHA-256-Digest: 1NvPzC9tH3h+9ZWJKoYrCFQ3ecWdTFfvXFo5+LAFSrc=
+
+Name: org/spongepowered/asm/launch/GlobalProperties$Keys.class
+SHA-256-Digest: V0C2mS7nh/wvMk5t+jvd+QgVB6+bHhWKE/VI/PLnmEM=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/arg/Args.class
+SHA-256-Digest: DUyKF5y1p4evbN6cJ5hmYM4fRUpRYHw2vOk6WvIVufw=
+
+Name: org/spongepowered/asm/util/asm/MethodVisitorEx.class
+SHA-256-Digest: HCIHa/E0GkMrCLWWXmbDUvwtDDksJekTT6Lu5o/K49E=
+
+Name: org/spongepowered/asm/lib/tree/FieldNode.class
+SHA-256-Digest: JKQd0GsE/UR/2YmXU9Zh8rvtZCU/gr2M8QZHNDEN7Vw=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorGeneratorField.class
+SHA-256-Digest: 3eNQ6sK0kgI01+/iQl6JL+OCv7OD+ctjPvjYjnpGEXo=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationP
+ rocessor.class
+SHA-256-Digest: RjhhUrrz2U2StEwIsLZpmnds6mSpiMAJJgq6V4ORXfg=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixin.class
+SHA-256-Digest: fElllX/nyHIuLde4r9lfy2OHmR6F+qzZgqj94mag8rw=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Injector$AnnotatedElementInjector.class
+SHA-256-Digest: VLEGvF/EEBM5EEi44i/nmLKKqE2BRVBKZ5oJ6ciruLU=
+
+Name: org/spongepowered/asm/lib/commons/FieldRemapper.class
+SHA-256-Digest: Dg/yOeQEdyzph/Mc0cKQc5WTEK+ydXGZyu0xwR5OhUo=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Interf
+ ace.class
+SHA-256-Digest: JedAXRUUt1fCvmrVxk/GQ5DQ+YFySPXqrLet/lFzL8k=
+
+Name: org/spongepowered/asm/mixin/injection/callback/Cancellable.class
+SHA-256-Digest: CpNgZf0qiO/B0O9T9BrUk/5ff7WaKEW5vGFPoosJBq0=
+
+Name: org/spongepowered/asm/util/Annotations.class
+SHA-256-Digest: bhRwvplJO6o5tZ6Dlyvzpi8FARll+mrpHBT+KnmXyn0=
+
+Name: org/spongepowered/asm/service/mojang/LaunchClassLoaderUtil.class
+SHA-256-Digest: ULSfi58Ps6L4ZN1KGPOA82N3GhdZJ2fYeIC6pAjUuGA=
+
+Name: org/spongepowered/asm/lib/tree/TypeInsnNode.class
+SHA-256-Digest: pHHga1h4RaoypU0LC0m3vpyYbBES+KUaUilUBe7+HpQ=
+
+Name: org/spongepowered/asm/lib/util/ASMifiable.class
+SHA-256-Digest: C3B4Sd4LKnr8T983fAG5bds6ZB7zDRlMkiF8xY7KpII=
+
+Name: org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler.
+ class
+SHA-256-Digest: RsYwzk4N7tqi/MvjwKUaZ4x5jCIeUYJKxFycjQ/psBs=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinConfig$OverwriteOpt
+ ions.class
+SHA-256-Digest: l3af376NAcSq4ECgtJcfmrqK2f8omSGCn08bJ5ylu0s=
+
+Name: org/spongepowered/tools/obfuscation/validation/ParentValidator.c
+ lass
+SHA-256-Digest: Jpf++spEYiESLdfFt8EL78y9dexEQoI+jj4/OlUF04s=
+
+Name: org/spongepowered/asm/mixin/gen/Accessor.class
+SHA-256-Digest: CATv2nPErIautCltHHlS3Yt9+OH6rlcf3QGv1lprUp4=
+
+Name: META-INF/services/org.spongepowered.asm.service.IMixinService
+SHA-256-Digest: BrQASvwg8Ov/g9Q7yCArJGz65TjxWv2PEvz8o4n3MC4=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$SearchType.cla
+ ss
+SHA-256-Digest: M+TKGfA9mASMBauFhvrEfkI7d5Roq7sr3ONSmSi/N1s=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinConfig$IListener.cl
+ ass
+SHA-256-Digest: icCsDsyPluFyca5DoiKHW2ySOHfWz0Oxe3F/JRMLKGA=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IObfuscationEnvir
+ onment.class
+SHA-256-Digest: FDujEEsKyEDDKV5X1rFo4c7PQbNQsU7xb0+OZw9OKnk=
+
+Name: org/spongepowered/asm/lib/tree/MethodInsnNode.class
+SHA-256-Digest: ZsGujyqyWe776zCWIfb5jVRACDAVGeXPlhQrxUiG7Nc=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/IExtension.class
+SHA-256-Digest: Q7fNooWtA02SUUbkv1TAsIPHQaxYHZ5vSSL0VeEPa54=
+
+Name: org/spongepowered/asm/lib/Handle.class
+SHA-256-Digest: FhLaJdoJIxLNPWMcGYLp0g1UsaCa09G75918KuOGfkU=
+
+Name: org/spongepowered/tools/obfuscation/struct/InjectorRemap.class
+SHA-256-Digest: YvCwpIl31pTapZDtvnL3WDGsp36HEjMqg9US7ES6gPU=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$Traversal.clas
+ s
+SHA-256-Digest: wSDwLRsE9UDTIGVX6/WtXu/6tqBXLIrPs7tE9QE5k9w=
+
+Name: org/spongepowered/asm/mixin/injection/callback/CallbackInfoRetur
+ nable.class
+SHA-256-Digest: pozlIFDhrTIZ1hNhdd4ucvVBvC+kLdgq9C0PNNABoxw=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$CompositeIn
+ jectionPoint.class
+SHA-256-Digest: /QivcGzAFg/ntyR0voOlwUSZEIhrDDUuZT2H5AIQZxE=
+
+Name: org/spongepowered/asm/mixin/struct/MemberRef$Field.class
+SHA-256-Digest: sn64jO7onnj+2JutcyJFGXJw7ypgcqQHkZPj9LQXqbA=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$Alignment.class
+SHA-256-Digest: 9CXCfC4thuaypi18BDl4ZQW4qsjuLVosln6lUQ75oVA=
+
+Name: org/spongepowered/asm/mixin/injection/throwables/InjectionValida
+ tionException.class
+SHA-256-Digest: Rwogu9TxM8Xu/dw3pV9hdNPBJZhVg6kAHvPJX/PM4zQ=
+
+Name: org/spongepowered/asm/mixin/injection/ModifyArgs.class
+SHA-256-Digest: uW42Ii/AmynssqiLokYp2arj8Ju6vxwbYT1DVjaM96c=
+
+Name: org/spongepowered/asm/util/perf/Profiler$SubSection.class
+SHA-256-Digest: KX+JbDLvzqCqmXVRY9auXS72Xsf/YcKrmqCqlIVJjeI=
+
+Name: org/spongepowered/asm/obfuscation/mapping/IMapping$Type.class
+SHA-256-Digest: QOCjfpH0HJU7Khdy6hj7822bvJ9L/xV/G/sGopv6tLc=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/InvokeInjector.clas
+ s
+SHA-256-Digest: mi/wu3rfqjfsQxTd8PA6RgH2elApaT3HHxXdzE65mBQ=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/arg/ArgsClassGenera
+ tor.class
+SHA-256-Digest: 0Cq0hPQaX6wFJRZpzWWmW6RFc4Gunw4JuXvmIQa3LKk=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPostProcessor$1.cla
+ ss
+SHA-256-Digest: HX2cFwvhK8XczcIWIEwtPnquwBFcam4tQAVGBW6Di9g=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Shadow$AnnotatedElementShadow.class
+SHA-256-Digest: khn8ZkTQGV6H+yQSqs7o1agZ9EpMSNwELcuXC0oTBAU=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Injector.class
+SHA-256-Digest: VKYTAP53xQXg3vL3J05G/hSZ2Rp3rQ1VLQd4fNNXma4=
+
+Name: org/spongepowered/asm/launch/MixinInitialisationError.class
+SHA-256-Digest: AoEkZDBuvWVeb7zuNsAUdXhHQT5hw7fDGFF7/RIvSlg=
+
+Name: org/spongepowered/asm/launch/MixinTweaker.class
+SHA-256-Digest: DwpWXctKuA47CO15q+vawgj1xf4Y7afIcf3382dXfWY=
+
+Name: org/spongepowered/asm/lib/Type.class
+SHA-256-Digest: lP4bsyL5gdIrA/f9OjHAqB7cob0UT/Wb/3UQRuGvxJA=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorGeneratorMethodProxy.cla
+ ss
+SHA-256-Digest: K5dZx6nY9Wzb5Z47sLypDLPt0QXZkFpYjGPGgYy8dew=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$Pop
+ Analyzer.class
+SHA-256-Digest: Wk3yDydmKTdWL0K5ApS+STYpj7EgTYjuvdLWx5tyg+w=
+
+Name: org/spongepowered/asm/lib/tree/analysis/Interpreter.class
+SHA-256-Digest: quZOkmDdrf2yspz3Ej+paQQkVyzdzr3bDjMhv00LVhk=
+
+Name: org/spongepowered/asm/lib/tree/MethodNode$1.class
+SHA-256-Digest: WSKuwRm5kbuIfqEqiodBH9I9uYGO/G6KywnB2/gR0+g=
+
+Name: org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscri
+ minator$Context.class
+SHA-256-Digest: tWgltubQK1eHiRoWfxkyD3g7f/gDvWqCd0LqKPXG1PU=
+
+Name: org/spongepowered/tools/obfuscation/ReferenceManager$ReferenceCo
+ nflictException.class
+SHA-256-Digest: CYoLC62pzR0PMNO0Td//oXbBBxAIGznn29NrLH/9YqM=
+
+Name: org/spongepowered/tools/obfuscation/mirror/AnnotationHandle.clas
+ s
+SHA-256-Digest: QIPBCzF/jOxnNBWIjDX8c8pXX9ETzCpHBLsOqRZmYEY=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/ModifyConstantInjec
+ tor.class
+SHA-256-Digest: PEMvFZBRWUyQXQveptWZ6A4syg5iKMkBm0C6cY79SIs=
+
+Name: org/spongepowered/asm/mixin/struct/MemberRef$Handle.class
+SHA-256-Digest: 3haEfUCAycbs2sOp8dT+D3NwB4OuebcNkdHqlDDV4hY=
+
+Name: org/spongepowered/asm/lib/util/TraceClassVisitor.class
+SHA-256-Digest: 7qvFb8c/DGMh88/qJqqzAZ8xzm5jiLd20YpbsLuBtmI=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment.class
+SHA-256-Digest: /lzzX3ZLNfWHYLDTUKy/u8RVTc6XMUw1CVzbd6Hwdl4=
+
+Name: org/spongepowered/asm/mixin/injection/throwables/InvalidInjectio
+ nPointException.class
+SHA-256-Digest: zB4SnGhzbG20BslYTO6lnO9D0fEsjk3GAiBO71iOTg4=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$
+ 1.class
+SHA-256-Digest: sMJP1tzPMAdFe2Ien8iv6DD/ye/c8jdqyZkyrVYMTak=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/IHotSwap.class
+SHA-256-Digest: 5OyR8ROJssXNMrALyrZ62Z0TfwLqaH1YXC3Rj7WZ7Bk=
+
+Name: org/spongepowered/asm/lib/tree/InsnList.class
+SHA-256-Digest: Yi0CsWlx/982Fmq3wrkxPi8V1THw0FYdOLmV4UQBtcs=
+
+Name: org/spongepowered/asm/mixin/injection/code/MethodSlice.class
+SHA-256-Digest: hVFOhzwccLTQmBY4nNrNcnBuqnG/eJj8xUrk0ZuA2zk=
+
+Name: org/spongepowered/asm/lib/tree/LookupSwitchInsnNode.class
+SHA-256-Digest: 9zo2ma9L2XUtl8Dpn/zJZ8Erv1zkM2YmI3bRkSJamAw=
+
+Name: org/spongepowered/asm/mixin/transformer/throwables/MixinTransfor
+ merError.class
+SHA-256-Digest: /jWfxJCnznXhd0W2JZ72c3Kx6vPsT8mmOqC+8od/zOI=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$IPrettyPrintable.class
+SHA-256-Digest: Y74gYOwLFB6tBcx4m9eyBAYIHXGv/s8RArTXduz60gs=
+
+Name: org/spongepowered/asm/lib/Frame.class
+SHA-256-Digest: KdEsl0/osqCyVVZf7AIIaQZH+P0/dnGm+cWWRisqSug=
+
+Name: org/spongepowered/asm/mixin/injection/IInjectionPointContext.cla
+ ss
+SHA-256-Digest: nb12bODg9jNRYQDibUU4jbUfzdg9c7UCgr8eL5Kgpsg=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/RedirectInjector.cl
+ ass
+SHA-256-Digest: IEvJOhKwDnsRuR12fXlK9fP4cpTB0A9JAtG8I9s7Q24=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeNew.class
+SHA-256-Digest: KrRiJ4T1Wsd7jck4aD0Mp7SHYZMwU+7AeHkIbY78mdQ=
+
+Name: org/spongepowered/asm/mixin/injection/struct/Target.class
+SHA-256-Digest: dzaqYa2VnwSVzF+6RD7YmeZrU72GBMWrvvOkDX2tukM=
+
+Name: org/spongepowered/asm/mixin/refmap/IReferenceMapper.class
+SHA-256-Digest: 86ylLuG4/ceU1T4LJ5btvD1cy7ol1iU9IueC0GwD/Ek=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$KeyValue.class
+SHA-256-Digest: lzj7s7jKbkO9ZxAQFNAOGpqqxcpsUBB0Wps+iPz5yhc=
+
+Name: org/spongepowered/asm/mixin/Dynamic.class
+SHA-256-Digest: Q8p4/Jos2g3a22Kx8MJmMD23zn/YBcS5aHs7Q6/zzpM=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/Extensions.class
+SHA-256-Digest: Ivh1BM7OOrU9lw0LWDOMfOkKGiJPmaKu/9zTrB6qbjc=
+
+Name: org/spongepowered/asm/lib/tree/analysis/package.html
+SHA-256-Digest: T9WbZkwyjedtNA+6RKqAUHE4/Zac+L51ULsU+oXnSdY=
+
+Name: org/spongepowered/asm/lib/tree/InvokeDynamicInsnNode.class
+SHA-256-Digest: YB37FuUxitopr4Al6HXggaqB4o21QV4SXE5znBxjIuw=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldGetter.cla
+ ss
+SHA-256-Digest: 1FQlRymC4qOeLN7Wc2gA8ySDwnuO0T9JkJ+79QQpMV8=
+
+Name: org/spongepowered/asm/mixin/injection/Constant$Condition.class
+SHA-256-Digest: CyomeFuPsfn9An6sBsK5mNK0xfBPczdhV1tVebhj1Gg=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixins.class
+SHA-256-Digest: LJgArDgN2xLQUeqBl8GxZSxAV1AjkAe2FDJ/Nn0eknc=
+
+Name: org/spongepowered/asm/lib/tree/LabelNode.class
+SHA-256-Digest: Nye3T4EgJskbCmWqxWzgH5/0+Ubu3BfIjRleACyJyHs=
+
+Name: org/spongepowered/asm/mixin/injection/points/MethodHead.class
+SHA-256-Digest: WpXcBV/mAZEYZu8o1b0H9EQwPJXDbedziyUsB6Hv/TM=
+
+Name: org/spongepowered/asm/lib/Opcodes.class
+SHA-256-Digest: WoDt17Drw88DVaJQ5DvLlyilPjKTRNrgimXLL1LPOgU=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectionPointData.
+ class
+SHA-256-Digest: pORLUzTNWw9gfuBmiYkCHw3I2FI8tDB76oxRumzjpAc=
+
+Name: org/spongepowered/asm/mixin/gen/InvokerInfo.class
+SHA-256-Digest: sWSy9CD1WtXIAD0zn1q4TwLczCLoLk63qEpyf9uQlxE=
+
+Name: org/spongepowered/asm/lib/Context.class
+SHA-256-Digest: c22YtlFKM9tl4DbPjpxhibakfcoEnfFVRR5Qzj5t0dQ=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/ITypeHandleProvid
+ er.class
+SHA-256-Digest: 5Ixn0ohiwwqju2GS0CHaPfNpa+V2kjDBqqLei9Iw7RU=
+
+Name: org/spongepowered/asm/lib/tree/InsnList$InsnListIterator.class
+SHA-256-Digest: keo58LvtP806y9de4SWL1edzvZv4yQ04FXJ4wrih+24=
+
+Name: org/spongepowered/asm/lib/util/package.html
+SHA-256-Digest: 3witpC5bsRgQdLdB14BY7XxKNkjypiUCvyhUeYENeQw=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Shadow$AnnotatedElementShadowField.class
+SHA-256-Digest: yqH82pbH8iPpjEM1/LCd2QPwvULi+7TCBEESkspkdY4=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Accessor$1.class
+SHA-256-Digest: ck9FqOmF8sLigYocT6iRFzmeIM2k8kAVakR3O/xmC1U=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo.class
+SHA-256-Digest: hfknksZfu3AuvkKT37wZ7Rzqu+3EORfPd7Ql7PEbPPQ=
+
+Name: org/spongepowered/asm/mixin/injection/struct/ModifyArgsInjection
+ Info.class
+SHA-256-Digest: N65Snl3HArZWpMpoQ26KLY9IfV9eoAKfs60BU2PWeP8=
+
+Name: org/spongepowered/asm/mixin/injection/throwables/InvalidInjectio
+ nException.class
+SHA-256-Digest: +luQqLEJtcUxd7sxAfs91Txg9z02jHWIRxAt35kObzE=
+
+Name: org/spongepowered/asm/lib/tree/IincInsnNode.class
+SHA-256-Digest: LNrVzAgCXkV447gc+zyCoBuUh0+kuQq8Z+62Jk8DQOA=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher.cla
+ ss
+SHA-256-Digest: 1yWaUHg1QmJ9edcuBM15pfPXQ0Dzzy4796HIyjOw8V0=
+
+Name: org/spongepowered/asm/util/perf/Profiler.class
+SHA-256-Digest: nIgjiUfGpqycOvUE+IlbiZu+0QAUplOYkzLTaAa4/vk=
+
+Name: org/spongepowered/tools/obfuscation/service/ObfuscationTypeDescr
+ iptor.class
+SHA-256-Digest: +7Pspv0DxoEfSAMHz/JGPNvnMeUMNj/V3k/tb6tUYKs=
+
+Name: org/spongepowered/asm/mixin/injection/modify/InvalidImplicitDisc
+ riminatorException.class
+SHA-256-Digest: 0rYP7zxT3FgVXKkZ3cputF53CKY8KkPkLmosuUT7i0w=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$
+ 3.class
+SHA-256-Digest: CQR/TP36Aoao+LEKKwdXr900yYagxSYK1/LCxEQZVJQ=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTransformer$1.class
+SHA-256-Digest: 1DPJVCsCIMgdlp7NaQJbYebOP5skx04HaG/Ahqh4FHA=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationEnvironment$Remap
+ perProxy.class
+SHA-256-Digest: vOO8KxkDf/vmgUFQZ4bi6VgjPa1Ir5noXWUZHdxa4jU=
+
+Name: org/spongepowered/asm/util/ConstraintParser$Constraint.class
+SHA-256-Digest: Pr4oEjn1dxju4NWjKwsxQXCEqPE7GDXjOWslmklYEYU=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IMixinValidator.c
+ lass
+SHA-256-Digest: FNqSgLI6+Xm9AZHYOhIyg3ZyUmy3Q+GsUEzwSFeS7Ik=
+
+Name: org/spongepowered/asm/mixin/struct/SpecialMethodInfo.class
+SHA-256-Digest: rSj+w3XpAAmDQVqGgpqLWDfWco0Dv7XXSuwORJlalDc=
+
+Name: org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompilerA
+ sync.class
+SHA-256-Digest: IyF9Oyctpv4CZunV+DswCC9tnyi4uSzXzQpr67Ugi6M=
+
+Name: org/spongepowered/asm/mixin/transformer/ext/extensions/Extension
+ CheckClass.class
+SHA-256-Digest: hErBJ7Jevb9fU7sl+G6amagX7eZj3+ay3l9naEzg24Q=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinConfig.class
+SHA-256-Digest: BLTsuGvm/TDnCbWFYG3tFbWCZFneqbRTZDsDvYlg/vM=
+
+Name: org/spongepowered/asm/service/mojang/Blackboard.class
+SHA-256-Digest: fGLMChSKerGq2TepamJG0nIzfiHQ+tabwSdLH5qREFU=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Access
+ or.class
+SHA-256-Digest: Ha83+QFTq8D75I5DTrzAArxhTgiJtCnIJURRRay+MVY=
+
+Name: org/spongepowered/asm/util/asm/MixinVerifier.class
+SHA-256-Digest: /9jc3lFcIODEwPSqN2AQOGSTRR2EpC+UYUrrraCytaA=
+
+Name: org/spongepowered/asm/lib/commons/Remapper.class
+SHA-256-Digest: By7Mew1Jv6p6jpwfC47uUpVhYc2GRIzUaN+s+7aqMC8=
+
+Name: org/spongepowered/asm/lib/util/CheckFieldAdapter.class
+SHA-256-Digest: u+1G3nKxms2wnIt5foPlg7qpnHtCcW7oHN3QBtk+E8E=
+
+Name: org/spongepowered/asm/lib/FieldWriter.class
+SHA-256-Digest: vHGTCfU8VoUJ6/QJDMnPcuCpSvmZIedy6QYHazDONS0=
+
+Name: org/spongepowered/asm/mixin/throwables/MixinPrepareError.class
+SHA-256-Digest: n2QXFAhNqk9/7olTo/Q54NJMwuvjHBXPAAjuyGlQ/eE=
+
+Name: org/spongepowered/asm/util/throwables/LVTGeneratorException.clas
+ s
+SHA-256-Digest: BfVNwesYdBzKm2NcxjmOyz47unKZv5kZjs0dSV/YM2Y=
+
+Name: org/spongepowered/asm/mixin/gen/throwables/InvalidAccessorExcept
+ ion.class
+SHA-256-Digest: AAHOCKWSD0wdPryRYnTva1XUQn9qg9m0F93yKNxyA8o=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$Ana
+ lysisResultException.class
+SHA-256-Digest: h6WhNUir/tT1rme5oO76rAlD9azIK3krY8SEDvdj3fY=
+
+Name: org/spongepowered/tools/obfuscation/MixinObfuscationProcessor.cl
+ ass
+SHA-256-Digest: gDVfSgsXAFjWsI4E/khqWG4AQW+bm2h7hcEPux6VSds=
+
+Name: org/spongepowered/asm/mixin/transformer/InnerClassGenerator$Inne
+ rClassInfo.class
+SHA-256-Digest: GJYgONYoQraYj6+Hvpfsxkk2qSHtTB1wKMUm9M4cR3Q=
+
+Name: org/spongepowered/asm/util/JavaVersion.class
+SHA-256-Digest: 0awVAUfSbzvUgQc/KkgIqxkXtiXc9Un6Y7IvboJpptI=
+
+Name: org/spongepowered/asm/lib/tree/analysis/Frame.class
+SHA-256-Digest: gkU/iNL8jUcYz6WrS1myYvoa3//F8S/clCzEE4sxdaU=
+
+Name: org/spongepowered/asm/mixin/injection/struct/ModifyArgInjectionI
+ nfo.class
+SHA-256-Digest: 5ulPqcXrRvdWcLWoTln4FzjQ/8J1Y7qNe0HggswARJQ=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandar
+ d$SpecialMethod.class
+SHA-256-Digest: pbr8GOA3ETA+g9O7ZpvMCnO9jCX+mgLHfCbjzUYgvVA=
+
+Name: org/spongepowered/asm/mixin/injection/Inject.class
+SHA-256-Digest: r4yDEaSfL5pMcWei44Xsu7Dtge9B+VGEugCyOpqXnNE=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$3.clas
+ s
+SHA-256-Digest: /vVoNMYb98FotgV13lWk9euubx/rQlnqvvjWwQj/CuQ=
+
+Name: META-INF/services/org.spongepowered.asm.service.IGlobalPropertyS
+ ervice
+SHA-256-Digest: McXYPPY3KPP8r0eNCBOKeFok4W/lAgYPnmpQRsh/4Fs=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinConfig$1.class
+SHA-256-Digest: KVrBGBxMFKq6a2p81E0jE4O8v/zSJhQ0WN+87XW2pMw=
+
+Name: org/spongepowered/tools/obfuscation/SupportedOptions.class
+SHA-256-Digest: Yi5ZXfaRl8eZuvsl1mU5BpooFTD4ZHQVagHtKt7tMtM=
+
+Name: org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo.c
+ lass
+SHA-256-Digest: Xuwd3485YVQ/v0bUm0nGEBgE9ZXiPNKGkhjHIRmtxig=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$Row.class
+SHA-256-Digest: m9moOul32BmudEum0YLZO6ym5QJYmiOvtQcrbEU1KOQ=
+
+Name: org/spongepowered/asm/mixin/Mixins.class
+SHA-256-Digest: Bk9djsc8DbuxML0eAVS0hDG3GVz5U8mKq1hTo7+VcKU=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationEnvironment.class
+SHA-256-Digest: 75EOndq10JFw38V8fvN+dnsJk6aOMrNIG86EW5C2g5M=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$FrameData.clas
+ s
+SHA-256-Digest: ZaIZcpoegEG9xtAIKwwYJbolAqVqb6o+49ZIWEUcIKA=
+
+Name: org/spongepowered/asm/lib/ByteVector.class
+SHA-256-Digest: NBJh6fjqCo34IyS8QUdnSs8ybQc9OKdUdOOdVqTIUQI=
+
+Name: org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscri
+ minator.class
+SHA-256-Digest: wiMnvrR4L/sZ17hLtCDWFwh1p9Ear9DQi53AkKSAUzM=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IReferenceManager
+ .class
+SHA-256-Digest: OJVQ2A/h4xpIRcNA7zZS3k0OC7P4P03KTvcNAsyVspM=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Accessor$AnnotatedElementAccessor.class
+SHA-256-Digest: M4cmHone3NcCthNTMpAI+YE6rnidobmGdEWVduyK+k8=
+
+Name: org/spongepowered/asm/transformers/TreeTransformer.class
+SHA-256-Digest: DrliguAVO8cn3yodmM/L97VHQcCk1wF9NnYPkbTw74s=
+
+Name: org/spongepowered/asm/mixin/Final.class
+SHA-256-Digest: a9NQSaPIgpoUQtRRIQlHwsXbV01GGwxG/7zfUMo/o2E=
+
+Name: org/spongepowered/asm/mixin/injection/throwables/InjectionError.
+ class
+SHA-256-Digest: xDEmi0nBcrFNJHTP+08K3Bm/tFngSRQQRhGLeKTa47M=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Side$1.class
+SHA-256-Digest: RpsZQIwEoaXMT8g9jwFdlvMYxssrw7I0pv45p5r3+gg=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$Signat
+ ureElement.class
+SHA-256-Digest: nJ68OxV0aU+A8F8hNmeuY9/89PGD8ZW8lwu2W5VGSk8=
+
+Name: org/spongepowered/asm/mixin/Overwrite.class
+SHA-256-Digest: 4nmR/RjPfRGaWViYXVZd0qDczne+gldWwgcf3b/a2CA=
+
+Name: org/spongepowered/asm/util/throwables/SyntheticBridgeException.c
+ lass
+SHA-256-Digest: ZMefF5WkO8dXEVzrOXKmLgwfUFHs8/ubv4HW32ssR4k=
+
+Name: org/spongepowered/asm/lib/util/CheckClassAdapter.class
+SHA-256-Digest: eoIO3aXIOpzjgF5JCedeEIvVcGZcI8CTypQ/aXvd3Ns=
+
+Name: org/spongepowered/asm/util/Constants.class
+SHA-256-Digest: 5nv7izvwE16dkYE3hDNiUrj1UphqtK/gvBuWngSCrvM=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$Me
+ ta.class
+SHA-256-Digest: YO22LJxHzYXAC2CALlAF0kVxCPz5jV4kgKwZrVoY/K4=
+
+Name: org/spongepowered/asm/lib/tree/analysis/SimpleVerifier.class
+SHA-256-Digest: Ez2ndULWshXr4fLaDCnXw+861nDS379St6d304E8nds=
+
+Name: org/spongepowered/asm/service/ILegacyClassTransformer.class
+SHA-256-Digest: yfTcp7NPOh5C+gcQp/y5X1u4q1l3xiAMSxxgbOlK4AQ=
+
+Name: org/spongepowered/asm/lib/signature/package.html
+SHA-256-Digest: wDJfBVdvBQhIgvgXguCIyjxCxWyx9nZ3rYG091d5bA0=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel.
+ class
+SHA-256-Digest: 3Wsy3PMGWFLg8WgOwevkbBkjIJjMuqHMOxSf61QKRKw=
+
+Name: org/spongepowered/tools/obfuscation/mapping/mcp/MappingProviderS
+ rg.class
+SHA-256-Digest: CAYmBKyhPs90zE3XRyNDSa2Xi0trhx4NZEVO908pYRQ=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTargetContext.class
+SHA-256-Digest: yNPCCYDVBJqC9Q9Bfw+eZs2Bm05Ee+esANy/V+JOH7o=
+
+Name: org/spongepowered/tools/obfuscation/mirror/MemberHandle.class
+SHA-256-Digest: ELRiZLIICtaFW/BhxMleSekt/msF5mD+9YpTdzfa+7M=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinConfig$InjectorOpti
+ ons.class
+SHA-256-Digest: PjjVvk8Nf3fz4sNeJTzwcGh58hgIv81CwJtgrHztMKA=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTransformer.class
+SHA-256-Digest: xR4L2KSDp3qocjTHM9q7kOFfyKI/4XKhSFGPrAjWKQY=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ .class
+SHA-256-Digest: j2JXuYk03c9MNQxnotus0zaIgIugc8ddlM/6oai66fA=
+
+Name: org/spongepowered/asm/obfuscation/RemapperChain.class
+SHA-256-Digest: oeftEVLaYfsxmF9woeh42ovzex+vGDfX0rDYvlkSGYA=
+
+Name: org/spongepowered/asm/lib/tree/FrameNode.class
+SHA-256-Digest: LV7p1ps0mZ2Qhqd3hsMWlt7rDbiI5TiKbDo7AzvNhDI=
+
+Name: org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal$Sea
+ rchState.class
+SHA-256-Digest: z5f0D31/A24L1sxRwnTitN3pTUUaUbocpUG7MASVwVU=
+
+Name: org/spongepowered/asm/mixin/extensibility/IMixinConfig.class
+SHA-256-Digest: Gb+WSggQyHgE0GgPY2IKDiSBJfQvjtrI/dnof5VDpSY=
+
+Name: org/spongepowered/asm/mixin/Implements.class
+SHA-256-Digest: Yc6/1aYtX5sLXLCZkAogXB+RfKU+X4hX+YCE1uVOCa0=
+
+Name: org/spongepowered/asm/mixin/injection/code/Injector.class
+SHA-256-Digest: PJQDua/GWcaCYY42DNU8DT21PMWa8krCQpn5DOILRD0=
+
+Name: org/spongepowered/tools/obfuscation/Mappings.class
+SHA-256-Digest: w2kZJCE1gmqSTJOsGQ/VObAdhnQCkE1AyK+6ukesTg4=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeInvoke.class
+SHA-256-Digest: kurxyLr3hFnG+3RZj3XuzXtpMUJGmw9T5dNOlJa9038=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$
+ InitialiserInjectionMode.class
+SHA-256-Digest: qlteH0kvhK6dlkiJYMYKqFwskJr1m96NaNMdb0KomS0=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$2.clas
+ s
+SHA-256-Digest: hoYy0F84qXZz2hmzuR2VR7jIGpyFnLAqaQRKxkC36vs=
+
+Name: org/spongepowered/asm/util/ClassSignature$SignatureParser$Interf
+ aceElement.class
+SHA-256-Digest: 144mEp+iZUCkKImMZsY4MkKU93oMRJExgoqi9bmzTQA=
+
+Name: org/spongepowered/asm/mixin/struct/SourceMap$Stratum.class
+SHA-256-Digest: jRWOM7xHDZqOKqdcrDcvCgNxK61HaA221mb9lNwKq7o=
+
+Name: org/spongepowered/tools/obfuscation/mirror/TypeReference.class
+SHA-256-Digest: LovwHwgauUZtUN4l3kpj1Yam2JcXPNADXwO3KqQ86/U=
+
+Name: org/spongepowered/asm/mixin/injection/Group.class
+SHA-256-Digest: QDdKbelZRJckReMXmEjbgTnSOoZqk9dfnxhAZxYXz+Y=
+
+Name: org/spongepowered/asm/util/ConstraintParser.class
+SHA-256-Digest: sY/n71D2UGLHUjEZqhDe1kHwmszYe611AUySQW0aYjY=
+
+Name: org/spongepowered/asm/lib/tree/JumpInsnNode.class
+SHA-256-Digest: HTPSUrw03XOl8Z3aDL4kjU4qed2A5WZjF7pUItnnVPU=
+
+Name: org/spongepowered/asm/lib/commons/ClassRemapper.class
+SHA-256-Digest: Im48SDE5PlNP1BjiBYSU1+wth+Pv2V9TIKJy5jxlb/U=
+
+Name: org/spongepowered/asm/lib/Edge.class
+SHA-256-Digest: FYNIVa2CYWufZO/qtMwvTM047G/XgH4dRTK8XKUjYvk=
+
+Name: org/spongepowered/tools/obfuscation/TargetMap.class
+SHA-256-Digest: er3PxqQmb9jMg5gQJi9zkYdSATHpXeTeAw4+MA+c+fo=
+
+Name: org/spongepowered/asm/mixin/injection/At.class
+SHA-256-Digest: 0HadSDoDTPDk2tWiMMpJr1g7skSljEC5CGDANDy1Aok=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo$InterfaceMetho
+ d.class
+SHA-256-Digest: Bw5O4oNEHkhVIYYomfMjzJ96BYUQN68PEjspz8QEQPM=
+
+Name: org/spongepowered/asm/service/ITransformer.class
+SHA-256-Digest: gLdDcvXgj1McdEl0U/smngFOoVX0F6F4HL654b8XCk4=
+
+Name: org/spongepowered/asm/lib/signature/SignatureReader.class
+SHA-256-Digest: BxUNjh71IxEtHWgqmWABArWFXnd9pCUQAiNQlCMpidg=
+
+Name: org/spongepowered/tools/obfuscation/interfaces/IJavadocProvider.
+ class
+SHA-256-Digest: 4rJq9R6mRt1coMPAjylFiPViBj+ziNBSw6bo3zz0tXY=
+
+Name: org/spongepowered/asm/mixin/transformer/ClassInfo.class
+SHA-256-Digest: k+KoWDoMdUbbCwoPMKMz10ZLjQKvSUrd3LLCd6Z5IiU=
+
+Name: org/spongepowered/asm/lib/tree/LineNumberNode.class
+SHA-256-Digest: g1rYcV5SbTQ2FmoTalvufpw43VrPw9SeIwWN5rcZ3/s=
+
+Name: org/spongepowered/asm/lib/tree/analysis/SourceInterpreter.class
+SHA-256-Digest: 9dItSmJiPKp/RRrBMu9ClA1U8qOW3+UqmTWguR2l8nE=
+
+Name: org/spongepowered/asm/util/throwables/SyntheticBridgeException$1
+ .class
+SHA-256-Digest: kxEwBSE2y9qlWZvE1vY8uQHB7QdU6jWttpyViNmr9P4=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$Selector.cl
+ ass
+SHA-256-Digest: /pncbvHF2eqA6nhwuYMfiQVDh/DHhFYiaVSG2rYRwDg=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Side$2.class
+SHA-256-Digest: D0BrTZ6YkEATZ1kgSbuCdwieEJgyz+0pBiQ0mjBT/Ic=
+
+Name: org/spongepowered/asm/service/mojang/LegacyTransformerHandle.cla
+ ss
+SHA-256-Digest: 6W62+YgE0HI8JwKXplBt9cR4ZPNagM77+wHUxsIKRUQ=
+
+Name: org/spongepowered/asm/lib/tree/analysis/Analyzer.class
+SHA-256-Digest: ELslzY3fyTUujK+kI1rXhGy/308ORC+YTpyDGL3WWg0=
+
+Name: org/spongepowered/asm/mixin/injection/points/BeforeReturn.class
+SHA-256-Digest: cVZrxiYewpXFbZQbK/ul1DVoLjDT6BsX83DltEp2oiE=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ $ShadowElementName.class
+SHA-256-Digest: A9OpFGfP4eYcSFCAnzV6YtSK4/k+HCgZ/pi2pT0vvU0=
+
+Name: org/spongepowered/tools/obfuscation/MixinObfuscationProcessorTar
+ gets.class
+SHA-256-Digest: 7hxrfFUdZukyh+yjetXpsaKnjv4e+EpfC4jik3z9Vno=
+
+Name: org/spongepowered/asm/lib/tree/analysis/BasicInterpreter.class
+SHA-256-Digest: h/cmDea8uGzcknWrv8qc88dEemqsj4uUeMygKCCbpik=
+
+Name: org/spongepowered/asm/lib/tree/InnerClassNode.class
+SHA-256-Digest: J24QQkcrOOAtel6fl29PDxa18Lre8oBE61TXx9i6FUc=
+
+Name: org/spongepowered/tools/agent/MixinAgent$Transformer.class
+SHA-256-Digest: Y9zVAnBVMp3RVUhK5B0h1GDiC5X0/NfA7cN4yNR/vIg=
+
+Name: org/spongepowered/asm/mixin/injection/InjectionPoint$AtCode.clas
+ s
+SHA-256-Digest: 6YL1sBQqREMHc7nbYIErVD70sMVv3XqUCm18a8uX0NM=
+
+Name: org/spongepowered/asm/launch/GlobalProperties.class
+SHA-256-Digest: NROg8IEdhKePgem0PkrsjpCjQPf5RAcYleMHJ1Q7sQ8=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Option$Inherit.clas
+ s
+SHA-256-Digest: VlY2cvptxLu0m7dQrItoT5OrIJZKjHzlV3ddCPGX7FA=
+
+Name: org/spongepowered/asm/mixin/throwables/MixinApplyError.class
+SHA-256-Digest: MupuSNWD9RHcRzwY+XJuSubA9nGRreibopOoazSPh7k=
+
+Name: org/spongepowered/asm/lib/tree/analysis/Value.class
+SHA-256-Digest: PYWIPHnAEkkGWc1XE9lyh18ffkw6U1SqIWtwZjwHzT4=
+
+Name: org/spongepowered/tools/obfuscation/ObfuscationData.class
+SHA-256-Digest: YifC+UYbWD7/+FAJi11ZX9WKHdPAi5s7PwhcvRLBgXU=
+
+Name: org/spongepowered/asm/lib/tree/TableSwitchInsnNode.class
+SHA-256-Digest: lYw4DqkxBHpm9zVv09hVwwWHKl//YxHTnKlzmewn6Mw=
+
+Name: org/spongepowered/asm/lib/tree/analysis/SourceValue.class
+SHA-256-Digest: 48Pbox98bySgEqYBAv53716SwGhQnk1pu7JHu7Fmo/s=
+
+Name: org/spongepowered/asm/mixin/transformer/InterfaceInfo.class
+SHA-256-Digest: Y931lY3ZVWkhdRqIG8/gK9op1J0yCHRBcUJhU5SG1n0=
+
+Name: org/spongepowered/asm/mixin/injection/invoke/ModifyArgsInjector.
+ class
+SHA-256-Digest: S3tneg3ZwBtvUs6lzHybCXbJt8qQvMbOi9Qk9yYVMCM=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Overwrite$AnnotatedElementOverwrite.class
+SHA-256-Digest: Rawiq/nqlLVyY59MsPML1P0pX5wXGg6XGkujoDDmuFs=
+
+Name: org/spongepowered/asm/lib/util/CheckMethodAdapter.class
+SHA-256-Digest: L7lLdC91lUeQhVrhkGPn1vdp29GetCru76R5vJSo8K0=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$
+ 1.class
+SHA-256-Digest: p3XEc/BwukvRoJlb7xgp2P/iDrZAd9ZQxsw+dqwDL4Q=
+
+Name: org/spongepowered/asm/lib/util/Textifier.class
+SHA-256-Digest: NNaaczn85i9gerVa2SpX9PsMGP8+FqEv8PhabemG250=
+
+Name: org/spongepowered/asm/launch/platform/MixinContainer.class
+SHA-256-Digest: PsVk+zJR6vi+/mkUYFZF5LSteAszsHnQZyA+niSQWxo=
+
+Name: org/spongepowered/asm/lib/util/TraceFieldVisitor.class
+SHA-256-Digest: 0mQ+BGNew2pSCri7XaOiAd2sUR0qCRrBo2AQrng4sjk=
+
+Name: org/spongepowered/asm/lib/commons/MethodRemapper.class
+SHA-256-Digest: lSfZAqQ8PDybGZUZeBYwfdL56SRICYVqCw3JxxwVUDw=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPh
+ ase.class
+SHA-256-Digest: zbWuME1B40u+SkRO94XVHoEhIvzgn30Oj4aYiaWvLC8=
+
+Name: org/spongepowered/asm/lib/util/TraceSignatureVisitor.class
+SHA-256-Digest: ZR8Phwz24VsUh5DhFbvoHoXmnLhzL7BSM7LuFwwP+zw=
+
+Name: org/spongepowered/asm/mixin/Mutable.class
+SHA-256-Digest: 9ULn12iPMrh/+Cgopgn1vCbkAbpAdLtob+RcdhSExso=
+
+Name: org/spongepowered/asm/mixin/MixinEnvironment$Side$3.class
+SHA-256-Digest: uofa1MdoQJ5jIe00RMTblvE4BI7BN7L3Zbc+fjDU78o=
+
+Name: org/spongepowered/asm/util/PrettyPrinter$ISpecialEntry.class
+SHA-256-Digest: e1OaDBmeV2LFx/avbp0YdiS2zbZf0mHH9KBmWd8OM5k=
+
+Name: org/spongepowered/asm/lib/MethodWriter.class
+SHA-256-Digest: 1Y0uTekLesaK+ZNz7T8aWeyYGG2tz9DoB6sZeEhznNo=
+
+Name: org/spongepowered/asm/lib/tree/AbstractInsnNode.class
+SHA-256-Digest: PszL9eL6VkvRTTlBW02Gw/UaB/KS4ceX6sIYLV9tIc8=
+
+Name: org/spongepowered/asm/mixin/Mixin.class
+SHA-256-Digest: gBK5IQ5RzzD4Rqba+xeezNitYZQIkUCNDrSYW978e60=
+
+Name: org/spongepowered/tools/obfuscation/MixinValidator.class
+SHA-256-Digest: DG5E6MekTm46yVysMSpG/WzaUAHJR1HjW59YXAFRocA=
+
+Name: org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$
+ Range.class
+SHA-256-Digest: adH0B/DMn0aMgobunYz2kayBtPiImhI8IgXrF6/Ifsk=
+
+Name: org/spongepowered/asm/launch/MixinBootstrap.class
+SHA-256-Digest: E8WmwD7kyFC08uM7X2sBf+UntCKnlvO1XmcniUhydL4=
+
+Name: org/spongepowered/asm/launch/platform/MixinPlatformAgentAbstract
+ .class
+SHA-256-Digest: RslOGaL9qoJKAqpm/dmUipYjHm3vV3PRyXePLcun/50=
+
+Name: org/spongepowered/asm/mixin/injection/code/ReadOnlyInsnList.clas
+ s
+SHA-256-Digest: ETAENZ7NP7qL9STD4NIn6uiu7OMr6qsJpizJgPjFKrU=
+
+Name: org/spongepowered/asm/mixin/injection/Constant.class
+SHA-256-Digest: cdbWGU9s/MoObklHpn4FA29DHd4rT5HF0uCMyO5sL+E=
+
+Name: org/spongepowered/asm/util/ClassSignature$Token.class
+SHA-256-Digest: jJK8XbR627Qd5kgtGHFtxadtLEdUFBXV1QiT+PRbHek=
+
+Name: org/spongepowered/asm/util/ObfuscationUtil.class
+SHA-256-Digest: m5NIJLwVwg+KbGZ4V88G6atTkob8gQb15r8kFpyH7sI=
+
+Name: org/spongepowered/asm/lib/tree/ParameterNode.class
+SHA-256-Digest: H+KdynHUlSAPyZ9SobPdthTBzy46JSrZCYh0bxAZchM=
+
+Name: org/spongepowered/asm/mixin/injection/struct/RedirectInjectionIn
+ fo.class
+SHA-256-Digest: 0po1/gALb7EV8tgumeRhOK0X92gPt7HL3w7D1fK0hzQ=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Shadow$AnnotatedElementShadowMethod.class
+SHA-256-Digest: m0uOqkKgALvpM1mJYaMImIZdN+FSB07dc1r3VFCgdBo=
+
+Name: org/spongepowered/asm/mixin/gen/AccessorGenerator.class
+SHA-256-Digest: EWJNYOicgCnAV1ZmgopyqtwI7UKZWYZDHi0I6XTnlyY=
+
+Name: org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjec
+ tor.class
+SHA-256-Digest: t74ZGLkNA43fIlj4DBYMLkWnbDOPFimIPMd9sQXD/x8=
+
+Name: org/spongepowered/asm/mixin/refmap/ReferenceMapper.class
+SHA-256-Digest: CuSsxVMoLOfu/lv7SkfJ/2eKLaIujOsl5vKQLHty11A=
+
+Name: org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler
+ Overwrite.class
+SHA-256-Digest: K3YahgV8RgKQkzlEfqNGRlmGH+62rHROOISY2qGcrds=
+
+Name: org/spongepowered/asm/util/perf/Profiler$Section.class
+SHA-256-Digest: Bk8tHydp7Am1SfwYHUdQrX5MiXtunZrpWZmACuSwvJc=
+
+Name: org/spongepowered/tools/obfuscation/validation/TargetValidator.c
+ lass
+SHA-256-Digest: zdtn5xfzS0pUpwxSsQYXa0Q6OolgyqJwPSzOOGxSt1Q=
+
+Name: org/spongepowered/asm/mixin/extensibility/IMixinConfigPlugin.cla
+ ss
+SHA-256-Digest: +W9IdDjiDQaKWxO+mw3/LuGNEMM3zOUnRHsLrPMEEZQ=
+
+Name: org/spongepowered/asm/lib/tree/LocalVariableNode.class
+SHA-256-Digest: HWV+k0KS7pgiemioPkx7XkpNkfRd1s+le5aRBUioUWk=
+
+Name: org/spongepowered/asm/mixin/Interface$Remap.class
+SHA-256-Digest: V/AO9guEMbZOHYLJqsflqrRpIaBkZng04dxyZiiFwN8=
+
+Name: org/spongepowered/asm/lib/Attribute.class
+SHA-256-Digest: XVwtl+9T4wNyJOrE0zGKmQXl0ToG1W2feWV+/koDcl4=
+
+PS C:\Users\robli\AppData\Local\Temp\mixin-manifest-check> Pop-Location

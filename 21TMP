@@ -1,0 +1,1422 @@
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $work = "C:\Users\robli\Documents\COPILOTPALAREWORK\Palaforge-Hybride"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $archive = Join-Path $work "mods\Palapass-Mod-8.2.2.pala"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $javap = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\javap.exe"
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> $classes = @(
+>>     "fr.paladium.palapass.common.pojo.quest.Quest",
+>>     "fr.paladium.palapass.common.pojo.quest.QuestTier",
+>>     "fr.paladium.palapass.common.quest.misc.WalkDistanceQuest",
+>>     "fr.paladium.palapass.common.quest.misc.FishingQuest",
+>>     "fr.paladium.palapass.common.quest.misc.EnterWorldQuest",
+>>     "fr.paladium.palapass.common.quest.misc.VisitServerQuest"
+>> )
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride>
+PS C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride> foreach ($class in $classes) {
+>>     Write-Host "`n========== $class : CHAMPS ET METHODES ==========" -ForegroundColor Cyan
+>>     & $javap -classpath $archive -p $class
+>>
+>>     Write-Host "`n========== $class : BYTECODE ==========" -ForegroundColor Yellow
+>>     & $javap -classpath $archive -c -p $class
+>> }
+
+========== fr.paladium.palapass.common.pojo.quest.Quest : CHAMPS ET METHODES ==========
+Compiled from "Quest.java"
+public class fr.paladium.palapass.common.pojo.quest.Quest {
+  private java.lang.String questUUID;
+  private java.lang.String text;
+  private java.lang.String description;
+  private java.lang.String icon;
+  private fr.paladium.palapass.common.pojo.quest.EnumQuestsType questType;
+  private fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration questDuration;
+  private java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier> tiers;
+  private int quantity;
+  private int earnedPoints;
+  private java.lang.String itemStack;
+  private java.lang.String world;
+  private java.lang.String worldName;
+  private java.lang.String entityType;
+  private java.lang.String equipmentSetName;
+  private java.lang.String slotHelmetItem;
+  private java.lang.String slotChestplateItem;
+  private java.lang.String slotLeggingsItem;
+  private java.lang.String slotBootsItem;
+  private java.lang.String regexServer;
+  private java.lang.String serverName;
+  private java.lang.String modifierItemType;
+  private java.lang.String formattedSpellName;
+  private java.lang.String spellName;
+  public fr.paladium.palapass.common.pojo.quest.Quest(java.lang.String);
+  private double getMultiplierByPermission(net.minecraft.entity.player.EntityPlayer);
+  public void questProgress(net.minecraft.entity.player.EntityPlayer, int, java.lang.String);
+  public void questProgress(net.minecraft.entity.player.EntityPlayer, int, java.lang.String, boolean);
+  private void sendProgress(net.minecraft.entity.player.EntityPlayerMP, java.lang.String, int, int);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String getQuestUUID();
+  public java.lang.String getText();
+  public java.lang.String getDescription();
+  public java.lang.String getIcon();
+  public fr.paladium.palapass.common.pojo.quest.EnumQuestsType getQuestType();
+  public fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration getQuestDuration();
+  public java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier> getTiers();
+  public int getQuantity();
+  public int getEarnedPoints();
+  public java.lang.String getItemStack();
+  public java.lang.String getWorld();
+  public java.lang.String getWorldName();
+  public java.lang.String getEntityType();
+  public java.lang.String getEquipmentSetName();
+  public java.lang.String getSlotHelmetItem();
+  public java.lang.String getSlotChestplateItem();
+  public java.lang.String getSlotLeggingsItem();
+  public java.lang.String getSlotBootsItem();
+  public java.lang.String getRegexServer();
+  public java.lang.String getServerName();
+  public java.lang.String getModifierItemType();
+  public java.lang.String getFormattedSpellName();
+  public java.lang.String getSpellName();
+  public void setQuestUUID(java.lang.String);
+  public void setText(java.lang.String);
+  public void setDescription(java.lang.String);
+  public void setIcon(java.lang.String);
+  public void setQuestType(fr.paladium.palapass.common.pojo.quest.EnumQuestsType);
+  public void setQuestDuration(fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration);
+  public void setTiers(java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier>);
+  public void setQuantity(int);
+  public void setEarnedPoints(int);
+  public void setItemStack(java.lang.String);
+  public void setWorld(java.lang.String);
+  public void setWorldName(java.lang.String);
+  public void setEntityType(java.lang.String);
+  public void setEquipmentSetName(java.lang.String);
+  public void setSlotHelmetItem(java.lang.String);
+  public void setSlotChestplateItem(java.lang.String);
+  public void setSlotLeggingsItem(java.lang.String);
+  public void setSlotBootsItem(java.lang.String);
+  public void setRegexServer(java.lang.String);
+  public void setServerName(java.lang.String);
+  public void setModifierItemType(java.lang.String);
+  public void setFormattedSpellName(java.lang.String);
+  public void setSpellName(java.lang.String);
+  public fr.paladium.palapass.common.pojo.quest.Quest();
+}
+
+========== fr.paladium.palapass.common.pojo.quest.Quest : BYTECODE ==========
+Compiled from "Quest.java"
+public class fr.paladium.palapass.common.pojo.quest.Quest {
+  private java.lang.String questUUID;
+
+  private java.lang.String text;
+
+  private java.lang.String description;
+
+  private java.lang.String icon;
+
+  private fr.paladium.palapass.common.pojo.quest.EnumQuestsType questType;
+
+  private fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration questDuration;
+
+  private java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier> tiers;
+
+  private int quantity;
+
+  private int earnedPoints;
+
+  private java.lang.String itemStack;
+
+  private java.lang.String world;
+
+  private java.lang.String worldName;
+
+  private java.lang.String entityType;
+
+  private java.lang.String equipmentSetName;
+
+  private java.lang.String slotHelmetItem;
+
+  private java.lang.String slotChestplateItem;
+
+  private java.lang.String slotLeggingsItem;
+
+  private java.lang.String slotBootsItem;
+
+  private java.lang.String regexServer;
+
+  private java.lang.String serverName;
+
+  private java.lang.String modifierItemType;
+
+  private java.lang.String formattedSpellName;
+
+  private java.lang.String spellName;
+
+  public fr.paladium.palapass.common.pojo.quest.Quest(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokespecial #39                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #41                 // Field questUUID:Ljava/lang/String;
+       9: return
+
+  private double getMultiplierByPermission(net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: aload_1
+       1: invokestatic  #52                 // Method fr/paladium/permissionbridge/common/data/PermissibleEntity.from:(Lnet/minecraft/entity/Entity;)Lfr/paladium/permissionbridge/common/data/PermissibleEntity;
+       4: astore_2
+       5: invokestatic  #58                 // Method fr/paladium/permissionbridge/common/manager/PermissionManager.inst:()Lfr/paladium/permissionbridge/common/manager/PermissionManager;
+       8: aload_2
+       9: ldc           #60                 // String palapass.points.value.
+      11: ldc           #62                 // class java/lang/Integer
+      13: invokevirtual #66                 // Method fr/paladium/permissionbridge/common/manager/PermissionManager.getPermission:(Lfr/paladium/permissionbridge/common/data/PermissibleEntity;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/Optional;
+      16: iconst_0
+      17: invokestatic  #70                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: invokevirtual #76                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #62                 // class java/lang/Integer
+      26: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+      29: istore_3
+      30: invokestatic  #58                 // Method fr/paladium/permissionbridge/common/manager/PermissionManager.inst:()Lfr/paladium/permissionbridge/common/manager/PermissionManager;
+      33: aload_2
+      34: ldc           #82                 // String palapass.points.bonus.
+      36: ldc           #62                 // class java/lang/Integer
+      38: invokevirtual #66                 // Method fr/paladium/permissionbridge/common/manager/PermissionManager.getPermission:(Lfr/paladium/permissionbridge/common/data/PermissibleEntity;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/Optional;
+      41: iconst_0
+      42: invokestatic  #70                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      45: invokevirtual #76                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      48: checkcast     #62                 // class java/lang/Integer
+      51: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+      54: istore        4
+      56: iload_3
+      57: iload         4
+      59: iadd
+      60: istore        5
+      62: iload         5
+      64: ifne          69
+      67: dconst_0
+      68: dreturn
+      69: iload         5
+      71: i2d
+      72: ldc2_w        #85                 // double 100.0d
+      75: ddiv
+      76: dreturn
+
+  public void questProgress(net.minecraft.entity.player.EntityPlayer, int, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: aload_3
+       4: iconst_1
+       5: invokevirtual #98                 // Method questProgress:(Lnet/minecraft/entity/player/EntityPlayer;ILjava/lang/String;Z)V
+       8: return
+
+  public void questProgress(net.minecraft.entity.player.EntityPlayer, int, java.lang.String, boolean);
+    Code:
+       0: aload_1
+       1: invokevirtual #104                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+       4: ldc           #106                // String palapass.player
+       6: invokestatic  #112                // Method fr/paladium/palaforgeutils/lib/bukkit/BukkitUtils.hasPermission:(Ljava/util/UUID;Ljava/lang/String;)Z
+       9: ifne          13
+      12: return
+      13: aload_1
+      14: invokestatic  #118                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+      17: astore        5
+      19: aload         5
+      21: aload_0
+      22: invokevirtual #122                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getQuestProgress:(Lfr/paladium/palapass/common/pojo/quest/Quest;)Lfr/paladium/palapass/common/network/data/QuestProgressData;
+      25: astore        6
+      27: aload         6
+      29: ifnonnull     33
+      32: return
+      33: aload         6
+      35: aload         6
+      37: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+      40: iload_2
+      41: iadd
+      42: invokevirtual #131                // Method fr/paladium/palapass/common/network/data/QuestProgressData.setProgress:(I)V
+      45: aload_0
+      46: getfield      #133                // Field questDuration:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsDuration;
+      49: getstatic     #138                // Field fr/paladium/palapass/common/pojo/quest/EnumQuestsDuration.SEASON:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsDuration;
+      52: if_acmpne     583
+      55: new           #140                // class java/util/ArrayList
+      58: dup
+      59: invokespecial #141                // Method java/util/ArrayList."<init>":()V
+      62: astore        7
+      64: iconst_0
+      65: istore        8
+      67: iload         8
+      69: aload_0
+      70: getfield      #145                // Field tiers:Ljava/util/List;
+      73: invokeinterface #148,  1          // InterfaceMethod java/util/List.size:()I
+      78: if_icmpge     144
+      81: aload_0
+      82: getfield      #145                // Field tiers:Ljava/util/List;
+      85: iload         8
+      87: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      92: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+      95: astore        9
+      97: aload         6
+      99: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     102: aload         9
+     104: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     107: if_icmplt     138
+     110: aload         6
+     112: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     115: iload_2
+     116: isub
+     117: aload         9
+     119: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     122: if_icmpge     138
+     125: aload         7
+     127: iload         8
+     129: invokestatic  #70                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     132: invokeinterface #160,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     137: pop
+     138: iinc          8, 1
+     141: goto          67
+     144: aload         7
+     146: invokeinterface #164,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     151: astore        8
+     153: aload         8
+     155: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     160: ifeq          331
+     163: aload         8
+     165: invokeinterface #174,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     170: checkcast     #62                 // class java/lang/Integer
+     173: astore        9
+     175: aload_0
+     176: getfield      #145                // Field tiers:Ljava/util/List;
+     179: aload         9
+     181: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+     184: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     189: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     192: astore        10
+     194: aload         10
+     196: invokevirtual #177                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getPoints:()I
+     199: istore        11
+     201: dconst_0
+     202: dstore        12
+     204: aload         5
+     206: invokevirtual #180                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.isPremium:()Z
+     209: ifeq          217
+     212: ldc2_w        #181                // double 0.1d
+     215: dstore        12
+     217: dload         12
+     219: aload_0
+     220: aload_1
+     221: invokespecial #186                // Method getMultiplierByPermission:(Lnet/minecraft/entity/player/EntityPlayer;)D
+     224: dadd
+     225: dstore        12
+     227: dload         12
+     229: dconst_0
+     230: dcmpl
+     231: ifle          246
+     234: iload         11
+     236: iload         11
+     238: i2d
+     239: dload         12
+     241: dmul
+     242: d2i
+     243: iadd
+     244: istore        11
+     246: getstatic     #192                // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.TIER_COMPLETED:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+     249: new           #194                // class java/lang/StringBuilder
+     252: dup
+     253: invokespecial #195                // Method java/lang/StringBuilder."<init>":()V
+     256: ldc           #197                // String Vous avez complÚtÚ le palier
+     258: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     261: aload         9
+     263: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+     266: iconst_1
+     267: iadd
+     268: invokevirtual #204                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     271: ldc           #206                // String  (+
+     273: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     276: iload         11
+     278: invokevirtual #204                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     281: ldc           #208                // String )
+     283: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     286: invokevirtual #212                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     289: aload_1
+     290: checkcast     #214                // class net/minecraft/entity/player/EntityPlayerMP
+     293: iconst_2
+     294: anewarray     #4                  // class java/lang/Object
+     297: dup
+     298: iconst_0
+     299: aload         9
+     301: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+     304: iconst_1
+     305: iadd
+     306: invokestatic  #217                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+     309: aastore
+     310: dup
+     311: iconst_1
+     312: iload         11
+     314: invokestatic  #217                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+     317: aastore
+     318: invokevirtual #221                // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.notificationOrDefault:(Ljava/lang/String;Lnet/minecraft/entity/player/EntityPlayerMP;[Ljava/lang/Object;)V
+     321: aload         5
+     323: iload         11
+     325: invokevirtual #224                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.addPoints:(I)V
+     328: goto          153
+     331: aload         7
+     333: invokeinterface #227,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     338: ifne          402
+     341: aload         7
+     343: aload         7
+     345: invokeinterface #148,  1          // InterfaceMethod java/util/List.size:()I
+     350: iconst_1
+     351: isub
+     352: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     357: checkcast     #62                 // class java/lang/Integer
+     360: invokevirtual #80                 // Method java/lang/Integer.intValue:()I
+     363: aload_0
+     364: getfield      #145                // Field tiers:Ljava/util/List;
+     367: invokeinterface #148,  1          // InterfaceMethod java/util/List.size:()I
+     372: iconst_1
+     373: isub
+     374: if_icmpne     402
+     377: aload         6
+     379: iconst_1
+     380: invokevirtual #231                // Method fr/paladium/palapass/common/network/data/QuestProgressData.setCompleted:(Z)V
+     383: getstatic     #237                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+     386: new           #239                // class fr/paladium/palapass/common/event/PlayerFinishPassQuestEvent
+     389: dup
+     390: aload_1
+     391: aload_0
+     392: invokespecial #242                // Method fr/paladium/palapass/common/event/PlayerFinishPassQuestEvent."<init>":(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/palapass/common/pojo/quest/Quest;)V
+     395: invokevirtual #248                // Method cpw/mods/fml/common/eventhandler/EventBus.post:(Lcpw/mods/fml/common/eventhandler/Event;)Z
+     398: pop
+     399: goto          580
+     402: aload_0
+     403: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     406: iconst_0
+     407: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     412: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     415: astore        8
+     417: aload_0
+     418: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     421: invokeinterface #164,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     426: astore        9
+     428: aload         9
+     430: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     435: ifeq          473
+     438: aload         9
+     440: invokeinterface #174,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     445: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     448: astore        10
+     450: aload         6
+     452: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     455: aload         10
+     457: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     460: if_icmpge     470
+     463: aload         10
+     465: astore        8
+     467: goto          473
+     470: goto          428
+     473: aload         8
+     475: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     478: aload_0
+     479: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     482: iconst_0
+     483: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     488: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     491: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     494: if_icmpne     556
+     497: aload         6
+     499: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     502: aload_0
+     503: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     506: aload_0
+     507: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     510: invokeinterface #148,  1          // InterfaceMethod java/util/List.size:()I
+     515: iconst_1
+     516: isub
+     517: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     522: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     525: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     528: if_icmplt     556
+     531: aload_0
+     532: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     535: aload_0
+     536: invokevirtual #252                // Method getTiers:()Ljava/util/List;
+     539: invokeinterface #148,  1          // InterfaceMethod java/util/List.size:()I
+     544: iconst_1
+     545: isub
+     546: invokeinterface #151,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     551: checkcast     #153                // class fr/paladium/palapass/common/pojo/quest/QuestTier
+     554: astore        8
+     556: iload         4
+     558: ifeq          580
+     561: aload_0
+     562: aload_1
+     563: checkcast     #214                // class net/minecraft/entity/player/EntityPlayerMP
+     566: aload_3
+     567: aload         6
+     569: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     572: aload         8
+     574: invokevirtual #156                // Method fr/paladium/palapass/common/pojo/quest/QuestTier.getAmount:()I
+     577: invokespecial #256                // Method sendProgress:(Lnet/minecraft/entity/player/EntityPlayerMP;Ljava/lang/String;II)V
+     580: goto          749
+     583: aload         6
+     585: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     588: aload_0
+     589: getfield      #258                // Field quantity:I
+     592: if_icmplt     726
+     595: aload         6
+     597: iconst_1
+     598: invokevirtual #231                // Method fr/paladium/palapass/common/network/data/QuestProgressData.setCompleted:(Z)V
+     601: aload_0
+     602: getfield      #260                // Field earnedPoints:I
+     605: istore        7
+     607: dconst_0
+     608: dstore        8
+     610: aload         5
+     612: invokevirtual #180                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.isPremium:()Z
+     615: ifeq          623
+     618: ldc2_w        #181                // double 0.1d
+     621: dstore        8
+     623: dload         8
+     625: aload_0
+     626: aload_1
+     627: invokespecial #186                // Method getMultiplierByPermission:(Lnet/minecraft/entity/player/EntityPlayer;)D
+     630: dadd
+     631: dstore        8
+     633: dload         8
+     635: dconst_0
+     636: dcmpl
+     637: ifle          652
+     640: iload         7
+     642: iload         7
+     644: i2d
+     645: dload         8
+     647: dmul
+     648: d2i
+     649: iadd
+     650: istore        7
+     652: getstatic     #263                // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.QUEST_COMPLETED_STATS:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+     655: new           #194                // class java/lang/StringBuilder
+     658: dup
+     659: invokespecial #195                // Method java/lang/StringBuilder."<init>":()V
+     662: ldc_w         #265                // String Vous avez terminÚ la quÛte (+
+     665: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     668: iload         7
+     670: invokevirtual #204                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     673: ldc           #208                // String )
+     675: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     678: invokevirtual #212                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     681: aload_1
+     682: checkcast     #214                // class net/minecraft/entity/player/EntityPlayerMP
+     685: iconst_1
+     686: anewarray     #4                  // class java/lang/Object
+     689: dup
+     690: iconst_0
+     691: iload         7
+     693: invokestatic  #217                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+     696: aastore
+     697: invokevirtual #221                // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.notificationOrDefault:(Ljava/lang/String;Lnet/minecraft/entity/player/EntityPlayerMP;[Ljava/lang/Object;)V
+     700: aload         5
+     702: iload         7
+     704: invokevirtual #224                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.addPoints:(I)V
+     707: getstatic     #237                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lcpw/mods/fml/common/eventhandler/EventBus;
+     710: new           #239                // class fr/paladium/palapass/common/event/PlayerFinishPassQuestEvent
+     713: dup
+     714: aload_1
+     715: aload_0
+     716: invokespecial #242                // Method fr/paladium/palapass/common/event/PlayerFinishPassQuestEvent."<init>":(Lnet/minecraft/entity/player/EntityPlayer;Lfr/paladium/palapass/common/pojo/quest/Quest;)V
+     719: invokevirtual #248                // Method cpw/mods/fml/common/eventhandler/EventBus.post:(Lcpw/mods/fml/common/eventhandler/Event;)Z
+     722: pop
+     723: goto          749
+     726: iload         4
+     728: ifeq          749
+     731: aload_0
+     732: aload_1
+     733: checkcast     #214                // class net/minecraft/entity/player/EntityPlayerMP
+     736: aload_3
+     737: aload         6
+     739: invokevirtual #127                // Method fr/paladium/palapass/common/network/data/QuestProgressData.getProgress:()I
+     742: aload_0
+     743: getfield      #258                // Field quantity:I
+     746: invokespecial #256                // Method sendProgress:(Lnet/minecraft/entity/player/EntityPlayerMP;Ljava/lang/String;II)V
+     749: aload         5
+     751: invokevirtual #268                // Method fr/paladium/palapass/common/network/data/PalapassPlayer.sync:()V
+     754: return
+
+  private void sendProgress(net.minecraft.entity.player.EntityPlayerMP, java.lang.String, int, int);
+    Code:
+       0: aload_2
+       1: ldc_w         #287                // String {VALUE}/{QUANTITY}
+       4: ldc_w         #289                // String
+       7: invokevirtual #293                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      10: ldc_w         #295                // String {VALUE}
+      13: ldc_w         #289                // String
+      16: invokevirtual #293                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      19: ldc_w         #297                // String {QUANTITY}
+      22: ldc_w         #289                // String
+      25: invokevirtual #293                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      28: ldc_w         #299                // String º.
+      31: ldc_w         #289                // String
+      34: invokevirtual #303                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #306                // Method java/lang/String.trim:()Ljava/lang/String;
+      40: astore        5
+      42: new           #194                // class java/lang/StringBuilder
+      45: dup
+      46: invokespecial #195                // Method java/lang/StringBuilder."<init>":()V
+      49: ldc_w         #308                // String Palapass :
+      52: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      55: aload         5
+      57: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      60: invokevirtual #212                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      63: invokestatic  #314                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.info:(Ljava/lang/String;)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+      66: ldc_w         #316                // String palapass:quest
+      69: invokevirtual #319                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.key:(Ljava/lang/String;)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+      72: new           #321                // class net/minecraft/util/ResourceLocation
+      75: dup
+      76: ldc_w         #323                // String palapass
+      79: ldc_w         #325                // String textures/gui/icons/palapass.png
+      82: invokespecial #328                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      85: invokevirtual #331                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.icon:(Lnet/minecraft/util/ResourceLocation;)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+      88: new           #194                // class java/lang/StringBuilder
+      91: dup
+      92: invokespecial #195                // Method java/lang/StringBuilder."<init>":()V
+      95: iload_3
+      96: invokevirtual #204                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      99: ldc_w         #333                // String /
+     102: invokevirtual #201                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     105: iload         4
+     107: invokevirtual #204                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     110: invokevirtual #212                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     113: invokevirtual #336                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.badge:(Ljava/lang/String;)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+     116: iload_3
+     117: i2d
+     118: iload         4
+     120: i2d
+     121: invokevirtual #340                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.progress:(DD)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+     124: aload_1
+     125: invokevirtual #344                // Method fr/paladium/helios/api/actionbar/ActionBarMessage.send:(Lnet/minecraft/entity/player/EntityPlayerMP;)Lfr/paladium/helios/api/actionbar/ActionBarMessage;
+     128: pop
+     129: return
+
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: instanceof    #2                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      11: ifne          16
+      14: iconst_0
+      15: ireturn
+      16: aload_1
+      17: checkcast     #2                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      20: astore_2
+      21: aload_2
+      22: ifnull        32
+      25: aload_0
+      26: getfield      #41                 // Field questUUID:Ljava/lang/String;
+      29: ifnonnull     34
+      32: iconst_0
+      33: ireturn
+      34: aload_0
+      35: getfield      #41                 // Field questUUID:Ljava/lang/String;
+      38: aload_2
+      39: getfield      #41                 // Field questUUID:Ljava/lang/String;
+      42: invokevirtual #350                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      45: ireturn
+
+  public int hashCode();
+    Code:
+       0: iconst_1
+       1: anewarray     #4                  // class java/lang/Object
+       4: dup
+       5: iconst_0
+       6: aload_0
+       7: getfield      #41                 // Field questUUID:Ljava/lang/String;
+      10: aastore
+      11: invokestatic  #360                // Method java/util/Objects.hash:([Ljava/lang/Object;)I
+      14: ireturn
+
+  public java.lang.String getQuestUUID();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field questUUID:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getText();
+    Code:
+       0: aload_0
+       1: getfield      #364                // Field text:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getDescription();
+    Code:
+       0: aload_0
+       1: getfield      #367                // Field description:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getIcon();
+    Code:
+       0: aload_0
+       1: getfield      #370                // Field icon:Ljava/lang/String;
+       4: areturn
+
+  public fr.paladium.palapass.common.pojo.quest.EnumQuestsType getQuestType();
+    Code:
+       0: aload_0
+       1: getfield      #374                // Field questType:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       4: areturn
+
+  public fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration getQuestDuration();
+    Code:
+       0: aload_0
+       1: getfield      #133                // Field questDuration:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsDuration;
+       4: areturn
+
+  public java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier> getTiers();
+    Code:
+       0: aload_0
+       1: getfield      #145                // Field tiers:Ljava/util/List;
+       4: areturn
+
+  public int getQuantity();
+    Code:
+       0: aload_0
+       1: getfield      #258                // Field quantity:I
+       4: ireturn
+
+  public int getEarnedPoints();
+    Code:
+       0: aload_0
+       1: getfield      #260                // Field earnedPoints:I
+       4: ireturn
+
+  public java.lang.String getItemStack();
+    Code:
+       0: aload_0
+       1: getfield      #381                // Field itemStack:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getWorld();
+    Code:
+       0: aload_0
+       1: getfield      #384                // Field world:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getWorldName();
+    Code:
+       0: aload_0
+       1: getfield      #387                // Field worldName:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getEntityType();
+    Code:
+       0: aload_0
+       1: getfield      #390                // Field entityType:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getEquipmentSetName();
+    Code:
+       0: aload_0
+       1: getfield      #393                // Field equipmentSetName:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getSlotHelmetItem();
+    Code:
+       0: aload_0
+       1: getfield      #396                // Field slotHelmetItem:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getSlotChestplateItem();
+    Code:
+       0: aload_0
+       1: getfield      #399                // Field slotChestplateItem:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getSlotLeggingsItem();
+    Code:
+       0: aload_0
+       1: getfield      #402                // Field slotLeggingsItem:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getSlotBootsItem();
+    Code:
+       0: aload_0
+       1: getfield      #405                // Field slotBootsItem:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getRegexServer();
+    Code:
+       0: aload_0
+       1: getfield      #408                // Field regexServer:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getServerName();
+    Code:
+       0: aload_0
+       1: getfield      #411                // Field serverName:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getModifierItemType();
+    Code:
+       0: aload_0
+       1: getfield      #414                // Field modifierItemType:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getFormattedSpellName();
+    Code:
+       0: aload_0
+       1: getfield      #417                // Field formattedSpellName:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getSpellName();
+    Code:
+       0: aload_0
+       1: getfield      #420                // Field spellName:Ljava/lang/String;
+       4: areturn
+
+  public void setQuestUUID(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #41                 // Field questUUID:Ljava/lang/String;
+       5: return
+
+  public void setText(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #364                // Field text:Ljava/lang/String;
+       5: return
+
+  public void setDescription(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #367                // Field description:Ljava/lang/String;
+       5: return
+
+  public void setIcon(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #370                // Field icon:Ljava/lang/String;
+       5: return
+
+  public void setQuestType(fr.paladium.palapass.common.pojo.quest.EnumQuestsType);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #374                // Field questType:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       5: return
+
+  public void setQuestDuration(fr.paladium.palapass.common.pojo.quest.EnumQuestsDuration);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #133                // Field questDuration:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsDuration;
+       5: return
+
+  public void setTiers(java.util.List<fr.paladium.palapass.common.pojo.quest.QuestTier>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #145                // Field tiers:Ljava/util/List;
+       5: return
+
+  public void setQuantity(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #258                // Field quantity:I
+       5: return
+
+  public void setEarnedPoints(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #260                // Field earnedPoints:I
+       5: return
+
+  public void setItemStack(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #381                // Field itemStack:Ljava/lang/String;
+       5: return
+
+  public void setWorld(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #384                // Field world:Ljava/lang/String;
+       5: return
+
+  public void setWorldName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #387                // Field worldName:Ljava/lang/String;
+       5: return
+
+  public void setEntityType(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #390                // Field entityType:Ljava/lang/String;
+       5: return
+
+  public void setEquipmentSetName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #393                // Field equipmentSetName:Ljava/lang/String;
+       5: return
+
+  public void setSlotHelmetItem(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #396                // Field slotHelmetItem:Ljava/lang/String;
+       5: return
+
+  public void setSlotChestplateItem(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #399                // Field slotChestplateItem:Ljava/lang/String;
+       5: return
+
+  public void setSlotLeggingsItem(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #402                // Field slotLeggingsItem:Ljava/lang/String;
+       5: return
+
+  public void setSlotBootsItem(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #405                // Field slotBootsItem:Ljava/lang/String;
+       5: return
+
+  public void setRegexServer(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #408                // Field regexServer:Ljava/lang/String;
+       5: return
+
+  public void setServerName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #411                // Field serverName:Ljava/lang/String;
+       5: return
+
+  public void setModifierItemType(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #414                // Field modifierItemType:Ljava/lang/String;
+       5: return
+
+  public void setFormattedSpellName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #417                // Field formattedSpellName:Ljava/lang/String;
+       5: return
+
+  public void setSpellName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #420                // Field spellName:Ljava/lang/String;
+       5: return
+
+  public fr.paladium.palapass.common.pojo.quest.Quest();
+    Code:
+       0: aload_0
+       1: invokespecial #39                 // Method java/lang/Object."<init>":()V
+       4: return
+}
+
+========== fr.paladium.palapass.common.pojo.quest.QuestTier : CHAMPS ET METHODES ==========
+Compiled from "QuestTier.java"
+public class fr.paladium.palapass.common.pojo.quest.QuestTier {
+  private final int amount;
+  private final int points;
+  public int getAmount();
+  public int getPoints();
+  public fr.paladium.palapass.common.pojo.quest.QuestTier(int, int);
+}
+
+========== fr.paladium.palapass.common.pojo.quest.QuestTier : BYTECODE ==========
+Compiled from "QuestTier.java"
+public class fr.paladium.palapass.common.pojo.quest.QuestTier {
+  private final int amount;
+
+  private final int points;
+
+  public int getAmount();
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field amount:I
+       4: ireturn
+
+  public int getPoints();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field points:I
+       4: ireturn
+
+  public fr.paladium.palapass.common.pojo.quest.QuestTier(int, int);
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #12                 // Field amount:I
+       9: aload_0
+      10: iload_2
+      11: putfield      #17                 // Field points:I
+      14: return
+}
+
+========== fr.paladium.palapass.common.quest.misc.WalkDistanceQuest : CHAMPS ET METHODES ==========
+Compiled from "WalkDistanceQuest.java"
+public class fr.paladium.palapass.common.quest.misc.WalkDistanceQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+  private final java.util.Map<java.util.UUID, java.lang.Double> distances;
+  public fr.paladium.palapass.common.quest.misc.WalkDistanceQuest();
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, int);
+  public void onLeave(cpw.mods.fml.common.gameevent.PlayerEvent$PlayerLoggedOutEvent);
+  private boolean isWalking(net.minecraft.entity.player.EntityPlayer);
+  private void walk(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.palaforgeutils.lib.travel.TravelMode, double, double, double);
+  static {};
+}
+
+========== fr.paladium.palapass.common.quest.misc.WalkDistanceQuest : BYTECODE ==========
+Compiled from "WalkDistanceQuest.java"
+public class fr.paladium.palapass.common.quest.misc.WalkDistanceQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+
+  private final java.util.Map<java.util.UUID, java.lang.Double> distances;
+
+  public fr.paladium.palapass.common.quest.misc.WalkDistanceQuest();
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method fr/paladium/palapass/common/pojo/quest/Quest."<init>":()V
+       4: aload_0
+       5: new           #26                 // class java/util/HashMap
+       8: dup
+       9: invokespecial #27                 // Method java/util/HashMap."<init>":()V
+      12: putfield      #29                 // Field distances:Ljava/util/Map;
+      15: invokestatic  #35                 // Method fr/paladium/palaforgeutils/lib/travel/TravelTracker.inst:()Lfr/paladium/palaforgeutils/lib/travel/TravelTracker;
+      18: ldc           #37                 // String palapass:walk
+      20: aload_0
+      21: invokedynamic #56,  0             // InvokeDynamic #0:test:(Lfr/paladium/palapass/common/quest/misc/WalkDistanceQuest;)Ljava/util/function/Predicate;
+      26: aload_0
+      27: invokedynamic #66,  0             // InvokeDynamic #1:travel:(Lfr/paladium/palapass/common/quest/misc/WalkDistanceQuest;)Lfr/paladium/palaforgeutils/lib/travel/TravelHandler;
+      32: invokevirtual #70                 // Method fr/paladium/palaforgeutils/lib/travel/TravelTracker.track:(Ljava/lang/String;Ljava/util/function/Predicate;Lfr/paladium/palaforgeutils/lib/travel/TravelHandler;)Lfr/paladium/palaforgeutils/lib/travel/TravelTracker;
+      35: pop
+      36: return
+
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #80                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+       4: getstatic     #82                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       7: invokevirtual #86                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getNonCompletedQuestsOfType:(Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;)Ljava/util/List;
+      10: astore_2
+      11: aload_2
+      12: invokeinterface #92,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore_3
+      18: aload_3
+      19: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          62
+      27: aload_3
+      28: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: checkcast     #4                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      36: astore        4
+      38: getstatic     #108                // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.TRAVEL_DISTANCE_PROGRESS:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+      41: aload_0
+      42: ldc           #110                // String Distance parcourue ºc{VALUE}/{QUANTITY}
+      44: invokevirtual #114                // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.textOrDefault:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;)Ljava/lang/String;
+      47: astore        5
+      49: aload         4
+      51: aload_0
+      52: iload_1
+      53: aload         5
+      55: iconst_0
+      56: invokevirtual #118                // Method fr/paladium/palapass/common/pojo/quest/Quest.questProgress:(Lnet/minecraft/entity/player/EntityPlayer;ILjava/lang/String;Z)V
+      59: goto          18
+      62: return
+
+  public void onLeave(cpw.mods.fml.common.gameevent.PlayerEvent$PlayerLoggedOutEvent);
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field distances:Ljava/util/Map;
+       4: aload_1
+       5: getfield      #135                // Field cpw/mods/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+       8: invokevirtual #141                // Method net/minecraft/entity/player/EntityPlayer.func_110124_au:()Ljava/util/UUID;
+      11: invokeinterface #147,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: pop
+      17: return
+
+  private boolean isWalking(net.minecraft.entity.player.EntityPlayer);
+    Code:
+       0: aload_1
+       1: invokestatic  #80                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+       4: astore_2
+       5: aload_2
+       6: ifnull        28
+       9: aload_2
+      10: getstatic     #82                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+      13: invokevirtual #86                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getNonCompletedQuestsOfType:(Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;)Ljava/util/List;
+      16: invokeinterface #152,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      21: ifne          28
+      24: iconst_1
+      25: goto          29
+      28: iconst_0
+      29: ireturn
+
+  private void walk(net.minecraft.entity.player.EntityPlayerMP, fr.paladium.palaforgeutils.lib.travel.TravelMode, double, double, double);
+    Code:
+       0: aload_2
+       1: getstatic     #160                // Field fr/paladium/palaforgeutils/lib/travel/TravelMode.WALK:Lfr/paladium/palaforgeutils/lib/travel/TravelMode;
+       4: if_acmpeq     8
+       7: return
+       8: aload_1
+       9: invokevirtual #163                // Method net/minecraft/entity/player/EntityPlayerMP.func_110124_au:()Ljava/util/UUID;
+      12: astore        9
+      14: aload_0
+      15: getfield      #29                 // Field distances:Ljava/util/Map;
+      18: aload         9
+      20: dconst_0
+      21: invokestatic  #169                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      24: invokeinterface #173,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      29: checkcast     #165                // class java/lang/Double
+      32: invokevirtual #177                // Method java/lang/Double.doubleValue:()D
+      35: dload_3
+      36: dload         7
+      38: invokestatic  #183                // Method java/lang/Math.hypot:(DD)D
+      41: dadd
+      42: dstore        10
+      44: dload         10
+      46: ldc2_w        #184                // double 50.0d
+      49: dcmpg
+      50: ifge          71
+      53: aload_0
+      54: getfield      #29                 // Field distances:Ljava/util/Map;
+      57: aload         9
+      59: dload         10
+      61: invokestatic  #169                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      64: invokeinterface #188,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      69: pop
+      70: return
+      71: aload_0
+      72: getfield      #29                 // Field distances:Ljava/util/Map;
+      75: aload         9
+      77: dload         10
+      79: ldc2_w        #184                // double 50.0d
+      82: dsub
+      83: invokestatic  #169                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      86: invokeinterface #188,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      91: pop
+      92: aload_1
+      93: bipush        50
+      95: invokestatic  #192                // Method trigger:(Lnet/minecraft/entity/player/EntityPlayer;I)V
+      98: return
+
+  static {};
+    Code:
+       0: getstatic     #207                // Field fr/paladium/palapass/common/pojo/quest/EnumQuestsType.WALK_DISTANCE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       3: putstatic     #82                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       6: return
+}
+
+========== fr.paladium.palapass.common.quest.misc.FishingQuest : CHAMPS ET METHODES ==========
+Compiled from "FishingQuest.java"
+public class fr.paladium.palapass.common.quest.misc.FishingQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+  public fr.paladium.palapass.common.quest.misc.FishingQuest();
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, net.minecraft.item.ItemStack, int);
+  static {};
+}
+
+========== fr.paladium.palapass.common.quest.misc.FishingQuest : BYTECODE ==========
+Compiled from "FishingQuest.java"
+public class fr.paladium.palapass.common.quest.misc.FishingQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+
+  public fr.paladium.palapass.common.quest.misc.FishingQuest();
+    Code:
+       0: aload_0
+       1: invokespecial #11                 // Method fr/paladium/palapass/common/pojo/quest/Quest."<init>":()V
+       4: return
+
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, net.minecraft.item.ItemStack, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #21                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+       4: getstatic     #23                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       7: invokevirtual #27                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getNonCompletedQuestsOfType:(Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;)Ljava/util/List;
+      10: astore_3
+      11: aload_3
+      12: invokeinterface #33,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore        4
+      19: aload         4
+      21: invokeinterface #39,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      26: ifeq          141
+      29: aload         4
+      31: invokeinterface #43,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: checkcast     #4                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      39: astore        5
+      41: aload         5
+      43: invokevirtual #47                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getItemStack:()Ljava/lang/String;
+      46: invokestatic  #53                 // Method fr/paladium/palapass/common/utils/ConfigItemUtils.getItemStackFromString:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+      49: astore        6
+      51: aload_1
+      52: aload         6
+      54: invokevirtual #59                 // Method net/minecraft/item/ItemStack.func_77969_a:(Lnet/minecraft/item/ItemStack;)Z
+      57: ifne          82
+      60: aload_1
+      61: invokevirtual #62                 // Method net/minecraft/item/ItemStack.func_77984_f:()Z
+      64: ifeq          138
+      67: aload_1
+      68: invokevirtual #66                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      71: aload         6
+      73: invokevirtual #66                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      76: invokevirtual #72                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      79: ifeq          138
+      82: getstatic     #78                 // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.FISHING_ITEM_PROGRESS:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+      85: aload_0
+      86: new           #80                 // class java/lang/StringBuilder
+      89: dup
+      90: invokespecial #81                 // Method java/lang/StringBuilder."<init>":()V
+      93: ldc           #83                 // String PÛcher des
+      95: invokevirtual #87                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      98: aload_1
+      99: invokevirtual #90                 // Method net/minecraft/item/ItemStack.func_82833_r:()Ljava/lang/String;
+     102: invokevirtual #87                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     105: ldc           #92                 // String  ºc{VALUE}/{QUANTITY}
+     107: invokevirtual #87                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     110: invokevirtual #95                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     113: iconst_1
+     114: anewarray     #68                 // class java/lang/Object
+     117: dup
+     118: iconst_0
+     119: aload_1
+     120: invokevirtual #90                 // Method net/minecraft/item/ItemStack.func_82833_r:()Ljava/lang/String;
+     123: aastore
+     124: invokevirtual #99                 // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.textOrDefault:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     127: astore        7
+     129: aload         5
+     131: aload_0
+     132: iload_2
+     133: aload         7
+     135: invokevirtual #103                // Method fr/paladium/palapass/common/pojo/quest/Quest.questProgress:(Lnet/minecraft/entity/player/EntityPlayer;ILjava/lang/String;)V
+     138: goto          19
+     141: return
+
+  static {};
+    Code:
+       0: getstatic     #123                // Field fr/paladium/palapass/common/pojo/quest/EnumQuestsType.FISHING:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       3: putstatic     #23                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       6: return
+}
+
+========== fr.paladium.palapass.common.quest.misc.EnterWorldQuest : CHAMPS ET METHODES ==========
+Compiled from "EnterWorldQuest.java"
+public class fr.paladium.palapass.common.quest.misc.EnterWorldQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+  public fr.paladium.palapass.common.quest.misc.EnterWorldQuest();
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, java.lang.String);
+  public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent);
+  static {};
+}
+
+========== fr.paladium.palapass.common.quest.misc.EnterWorldQuest : BYTECODE ==========
+Compiled from "EnterWorldQuest.java"
+public class fr.paladium.palapass.common.quest.misc.EnterWorldQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+
+  public fr.paladium.palapass.common.quest.misc.EnterWorldQuest();
+    Code:
+       0: aload_0
+       1: invokespecial #11                 // Method fr/paladium/palapass/common/pojo/quest/Quest."<init>":()V
+       4: return
+
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #21                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+       4: getstatic     #23                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       7: invokevirtual #27                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getNonCompletedQuestsOfType:(Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;)Ljava/util/List;
+      10: astore_2
+      11: aload_2
+      12: invokeinterface #33,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore_3
+      18: aload_3
+      19: invokeinterface #39,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          111
+      27: aload_3
+      28: invokeinterface #43,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: checkcast     #4                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      36: astore        4
+      38: aload         4
+      40: invokevirtual #47                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getWorld:()Ljava/lang/String;
+      43: aload_1
+      44: invokevirtual #53                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      47: ifeq          108
+      50: getstatic     #59                 // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.VISIT_WORLD_PROGRESS:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+      53: aload_0
+      54: new           #61                 // class java/lang/StringBuilder
+      57: dup
+      58: invokespecial #62                 // Method java/lang/StringBuilder."<init>":()V
+      61: ldc           #64                 // String Aller dans le monde
+      63: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      66: aload         4
+      68: invokevirtual #71                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getWorldName:()Ljava/lang/String;
+      71: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      74: ldc           #73                 // String  ºc{VALUE}/{QUANTITY}
+      76: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      79: invokevirtual #76                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      82: iconst_1
+      83: anewarray     #78                 // class java/lang/Object
+      86: dup
+      87: iconst_0
+      88: aload         4
+      90: invokevirtual #71                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getWorldName:()Ljava/lang/String;
+      93: aastore
+      94: invokevirtual #82                 // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.textOrDefault:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      97: astore        5
+      99: aload         4
+     101: aload_0
+     102: iconst_1
+     103: aload         5
+     105: invokevirtual #86                 // Method fr/paladium/palapass/common/pojo/quest/Quest.questProgress:(Lnet/minecraft/entity/player/EntityPlayer;ILjava/lang/String;)V
+     108: goto          18
+     111: return
+
+  public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent);
+    Code:
+       0: aload_1
+       1: getfield      #109                // Field net/minecraftforge/event/entity/EntityJoinWorldEvent.entity:Lnet/minecraft/entity/Entity;
+       4: instanceof    #111                // class net/minecraft/entity/player/EntityPlayer
+       7: ifne          11
+      10: return
+      11: aload_1
+      12: getfield      #109                // Field net/minecraftforge/event/entity/EntityJoinWorldEvent.entity:Lnet/minecraft/entity/Entity;
+      15: checkcast     #111                // class net/minecraft/entity/player/EntityPlayer
+      18: astore_2
+      19: aload_2
+      20: aload_1
+      21: getfield      #114                // Field net/minecraftforge/event/entity/EntityJoinWorldEvent.world:Lnet/minecraft/world/World;
+      24: getfield      #120                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+      27: invokevirtual #125                // Method net/minecraft/world/WorldProvider.func_80007_l:()Ljava/lang/String;
+      30: invokestatic  #127                // Method trigger:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;)V
+      33: return
+
+  static {};
+    Code:
+       0: getstatic     #136                // Field fr/paladium/palapass/common/pojo/quest/EnumQuestsType.ENTER_WORLD:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       3: putstatic     #23                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       6: return
+}
+
+========== fr.paladium.palapass.common.quest.misc.VisitServerQuest : CHAMPS ET METHODES ==========
+Compiled from "VisitServerQuest.java"
+public class fr.paladium.palapass.common.quest.misc.VisitServerQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+  public fr.paladium.palapass.common.quest.misc.VisitServerQuest();
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, java.lang.String);
+  public void onJoin(cpw.mods.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+  static {};
+}
+
+========== fr.paladium.palapass.common.quest.misc.VisitServerQuest : BYTECODE ==========
+Compiled from "VisitServerQuest.java"
+public class fr.paladium.palapass.common.quest.misc.VisitServerQuest extends fr.paladium.palapass.common.pojo.quest.Quest {
+  private static final fr.paladium.palapass.common.pojo.quest.EnumQuestsType TYPE;
+
+  public fr.paladium.palapass.common.quest.misc.VisitServerQuest();
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method fr/paladium/palapass/common/pojo/quest/Quest."<init>":()V
+       4: return
+
+  public static void trigger(net.minecraft.entity.player.EntityPlayer, java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #26                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.get:(Lnet/minecraft/entity/player/EntityPlayer;)Lfr/paladium/palapass/common/network/data/PalapassPlayer;
+       4: getstatic     #28                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       7: invokevirtual #32                 // Method fr/paladium/palapass/common/network/data/PalapassPlayer.getNonCompletedQuestsOfType:(Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;)Ljava/util/List;
+      10: astore_2
+      11: aload_1
+      12: invokevirtual #38                 // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      15: astore_3
+      16: aload_2
+      17: invokeinterface #44,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      22: astore        4
+      24: aload         4
+      26: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      31: ifeq          122
+      34: aload         4
+      36: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      41: checkcast     #4                  // class fr/paladium/palapass/common/pojo/quest/Quest
+      44: astore        5
+      46: aload_3
+      47: aload         5
+      49: invokevirtual #57                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getRegexServer:()Ljava/lang/String;
+      52: invokevirtual #38                 // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      55: invokevirtual #61                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      58: ifeq          119
+      61: getstatic     #67                 // Field fr/paladium/palapass/common/constants/PalapassTranslateEnum.VISIT_SERVER_PROGRESS:Lfr/paladium/palapass/common/constants/PalapassTranslateEnum;
+      64: aload_0
+      65: new           #69                 // class java/lang/StringBuilder
+      68: dup
+      69: invokespecial #70                 // Method java/lang/StringBuilder."<init>":()V
+      72: ldc           #72                 // String Aller dans un serveur
+      74: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: aload         5
+      79: invokevirtual #79                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getServerName:()Ljava/lang/String;
+      82: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      85: ldc           #81                 // String  ºc{VALUE}/{QUANTITY}
+      87: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      90: invokevirtual #84                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      93: iconst_1
+      94: anewarray     #86                 // class java/lang/Object
+      97: dup
+      98: iconst_0
+      99: aload         5
+     101: invokevirtual #79                 // Method fr/paladium/palapass/common/pojo/quest/Quest.getServerName:()Ljava/lang/String;
+     104: aastore
+     105: invokevirtual #90                 // Method fr/paladium/palapass/common/constants/PalapassTranslateEnum.textOrDefault:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     108: astore        6
+     110: aload         5
+     112: aload_0
+     113: iconst_1
+     114: aload         6
+     116: invokevirtual #94                 // Method fr/paladium/palapass/common/pojo/quest/Quest.questProgress:(Lnet/minecraft/entity/player/EntityPlayer;ILjava/lang/String;)V
+     119: goto          24
+     122: return
+
+  public void onJoin(cpw.mods.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+    Code:
+       0: aload_1
+       1: getfield      #115                // Field cpw/mods/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+       4: invokestatic  #120                // Method fr/paladium/palaforgeutils/lib/server/Server.getRawServerType:()Ljava/lang/String;
+       7: invokestatic  #122                // Method trigger:(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/String;)V
+      10: return
+
+  static {};
+    Code:
+       0: getstatic     #130                // Field fr/paladium/palapass/common/pojo/quest/EnumQuestsType.SERVER_VISIT:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       3: putstatic     #28                 // Field TYPE:Lfr/paladium/palapass/common/pojo/quest/EnumQuestsType;
+       6: return
+}

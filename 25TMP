@@ -1,0 +1,793 @@
+PS C:\Users\robli\Downloads> $server = "C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride"
+PS C:\Users\robli\Downloads> $jar = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot\bin\jar.exe"
+PS C:\Users\robli\Downloads> $mixins = "$server\mods\PalaMixins-2.17.2.pala"
+PS C:\Users\robli\Downloads> $log = "$server\logs\latest.log"
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Write-Host "`n=== CONFIGURATION DES MIXINS DANS PALAMIXINS ===" -ForegroundColor Cyan
+
+=== CONFIGURATION DES MIXINS DANS PALAMIXINS ===
+PS C:\Users\robli\Downloads> & $jar tf $mixins |
+>>     Select-String -Pattern "mixin|\.json$|NetworkRegistry"
+
+fr/paladium/palamixins/
+fr/paladium/palamixins/coremod/
+fr/paladium/palamixins/coremod/LoadingPlugin.class
+fr/paladium/palamixins/event/
+fr/paladium/palamixins/event/SlotCanTakeEvent.class
+fr/paladium/palamixins/event/BlockAnvilActivatedEvent.class
+fr/paladium/palamixins/event/server/
+fr/paladium/palamixins/event/server/CriticalHitEvent$CriticalType.class
+fr/paladium/palamixins/event/server/CriticalHitEvent.class
+fr/paladium/palamixins/event/server/AdvancedServerChatEvent.class
+fr/paladium/palamixins/event/server/ServerSwitchAttackEvent.class
+fr/paladium/palamixins/event/server/chat/
+fr/paladium/palamixins/event/server/chat/ServerChatReceiveEvent.class
+fr/paladium/palamixins/event/server/TileEntityDescriptionPacketEvent.class
+fr/paladium/palamixins/event/bukkit/
+fr/paladium/palamixins/event/bukkit/BukkitPluginsLoadEvent.class
+fr/paladium/palamixins/event/bukkit/BukkitPluginsLoadEvent$Post.class
+fr/paladium/palamixins/event/bukkit/BukkitPluginsEnableEvent.class
+fr/paladium/palamixins/event/bukkit/BukkitPluginsEnableEvent$Post.class
+fr/paladium/palamixins/event/bukkit/BukkitPluginsEnableEvent$Pre.class
+fr/paladium/palamixins/event/bukkit/BukkitPluginsLoadEvent$Pre.class
+fr/paladium/palamixins/event/common/
+fr/paladium/palamixins/event/common/enchantment/
+fr/paladium/palamixins/event/common/enchantment/EnchantmentKnockbackModifierEvent.class
+fr/paladium/palamixins/event/common/item/
+fr/paladium/palamixins/event/common/item/ItemSwingEvent.class
+fr/paladium/palamixins/event/common/item/ItemUpdateEvent.class
+fr/paladium/palamixins/event/common/item/ItemArmorTickEvent.class
+fr/paladium/palamixins/event/common/block/
+fr/paladium/palamixins/event/common/block/BlockLogBreakEvent.class
+fr/paladium/palamixins/event/common/block/BlockChangeEvent.class
+fr/paladium/palamixins/event/common/block/ITrackedBlock.class
+fr/paladium/palamixins/event/common/entity/
+fr/paladium/palamixins/event/common/entity/EntityIsInsideOpaqueBlockEvent.class
+fr/paladium/palamixins/event/common/entity/WitherBreakBlockEvent$Post.class
+fr/paladium/palamixins/event/common/entity/PlayerArmorEquipEvent.class
+fr/paladium/palamixins/event/common/entity/PlayerArmorEquipEvent$Post.class
+fr/paladium/palamixins/event/common/entity/WitherBreakBlockEvent$Pre.class
+fr/paladium/palamixins/event/common/entity/PlayerArmorEquipEvent$1.class
+fr/paladium/palamixins/event/common/entity/PlayerArmorEquipEvent$Pre.class
+fr/paladium/palamixins/event/common/entity/WitherBreakBlockEvent.class
+fr/paladium/palamixins/event/common/entity/WitherBreakBlockEvent$1.class
+fr/paladium/palamixins/event/common/fml/
+fr/paladium/palamixins/event/common/fml/FMLModListEvent.class
+fr/paladium/palamixins/event/client/
+fr/paladium/palamixins/event/client/util/
+fr/paladium/palamixins/event/client/util/PlayerMovementInputEvent.class
+fr/paladium/palamixins/event/client/util/PlayerMovementInputEvent$Post.class
+fr/paladium/palamixins/event/client/util/PlayerMovementInputEvent$Pre.class
+fr/paladium/palamixins/event/client/DrawHoveringTextEvent$Post.class
+fr/paladium/palamixins/event/client/DrawHoveringTextEvent$PreItem.class
+fr/paladium/palamixins/event/client/RenderFrameEndEvent.class
+fr/paladium/palamixins/event/client/KeyTypedEvent.class
+fr/paladium/palamixins/event/client/RenderRecordOverlayEvent$Post.class
+fr/paladium/palamixins/event/client/RenderRecordOverlayEvent$Pre.class
+fr/paladium/palamixins/event/client/model/
+fr/paladium/palamixins/event/client/model/ModelBipedSetRotationAnglesEvent.class
+fr/paladium/palamixins/event/client/RenderItemOverlayEvent.class
+fr/paladium/palamixins/event/client/RenderCameraOrientEvent.class
+fr/paladium/palamixins/event/client/RenderRecordOverlayEvent.class
+fr/paladium/palamixins/event/client/KeyTypedEvent$Post.class
+fr/paladium/palamixins/event/client/network/
+fr/paladium/palamixins/event/client/network/ClientHandleTabCompleteEvent.class
+fr/paladium/palamixins/event/client/block/
+fr/paladium/palamixins/event/client/block/RenderBlockEntitiesEvent.class
+fr/paladium/palamixins/event/client/block/IRenderedBlock.class
+fr/paladium/palamixins/event/client/block/BlockRenderEvent.class
+fr/paladium/palamixins/event/client/block/ChunkFillEvent.class
+fr/paladium/palamixins/event/client/RenderToolHightlightEvent$Pre.class
+fr/paladium/palamixins/event/client/RenderToolHightlightEvent.class
+fr/paladium/palamixins/event/client/RenderCameraBobbingEvent.class
+fr/paladium/palamixins/event/client/DrawHoveringTextEvent$PreTab.class
+fr/paladium/palamixins/event/client/DrawHoveringTextEvent.class
+fr/paladium/palamixins/event/client/ClientClickBlockEvent.class
+fr/paladium/palamixins/event/client/KeyTypedEvent$Pre.class
+fr/paladium/palamixins/event/client/PlayerTurnEvent.class
+fr/paladium/palamixins/event/client/chat/
+fr/paladium/palamixins/event/client/chat/ClientChatEvent.class
+fr/paladium/palamixins/event/client/chat/ClientChatMessagePrintEvent.class
+fr/paladium/palamixins/event/client/RenderToolHightlightEvent$Post.class
+fr/paladium/palamixins/event/PlayerCraftEvent.class
+fr/paladium/palamixins/Constants.class
+fr/paladium/palamixins/PalaMixins.class
+fr/paladium/palamixins/start/
+fr/paladium/palamixins/start/PalaMixinsStarter.class
+fr/paladium/palamixins/start/PalaMixinsGradleClient.class
+fr/paladium/palamixins/start/PalaMixinsGradleServer.class
+fr/paladium/palamixins/accessor/
+fr/paladium/palamixins/accessor/common/
+fr/paladium/palamixins/accessor/common/network/
+fr/paladium/palamixins/accessor/common/network/C01PacketChatMessageAccessor.class
+fr/paladium/palamixins/accessor/common/fml/
+fr/paladium/palamixins/accessor/common/fml/NetworkRegistryAccessor.class
+fr/paladium/palamixins/accessor/common/fml/NetworkDispatcherAccessor.class
+fr/paladium/palamixins/accessor/client/
+fr/paladium/palamixins/accessor/client/multiplayer/
+fr/paladium/palamixins/accessor/client/multiplayer/ChunkProviderClientAccessor.class
+fr/paladium/palamixins/accessor/client/multiplayer/WorldClientAccessor.class
+fr/paladium/palamixins/accessor/client/model/
+fr/paladium/palamixins/accessor/client/model/ModelRendererAccessor.class
+fr/paladium/palamixins/accessor/client/network/
+fr/paladium/palamixins/accessor/client/network/S26PacketMapChunkBulkAccessor.class
+fr/paladium/palamixins/accessor/client/network/NetHandlerPlayClientAccessor.class
+fr/paladium/palamixins/accessor/client/world/
+fr/paladium/palamixins/accessor/client/world/ChunkAccessor.class
+fr/paladium/palamixins/accessor/client/renderer/
+fr/paladium/palamixins/accessor/client/renderer/WorldRendererAccessor.class
+fr/paladium/palamixins/accessor/client/renderer/RenderGlobalAccessor.class
+fr/paladium/palamixins/accessor/client/fml/
+fr/paladium/palamixins/accessor/client/fml/FMLClientHandlerAccessor.class
+fr/paladium/palamixins/mixin/
+fr/paladium/palamixins/mixin/server/
+fr/paladium/palamixins/mixin/server/bukkit/
+fr/paladium/palamixins/mixin/server/bukkit/MixinMinecraftServer.class
+fr/paladium/palamixins/mixin/server/network/
+fr/paladium/palamixins/mixin/server/network/MixinNetHandlerPlayServer.class
+fr/paladium/palamixins/mixin/server/network/MixinNetworkManager.class
+fr/paladium/palamixins/mixin/server/network/MixinC17PacketCustomPayload.class
+fr/paladium/palamixins/mixin/server/world/
+fr/paladium/palamixins/mixin/server/world/MixinExplosion.class
+fr/paladium/palamixins/mixin/server/entity/
+fr/paladium/palamixins/mixin/server/entity/MixinEntityPlayerMP.class
+fr/paladium/palamixins/mixin/common/
+fr/paladium/palamixins/mixin/common/minecraftforge/
+fr/paladium/palamixins/mixin/common/minecraftforge/MixinForgeHooks.class
+fr/paladium/palamixins/mixin/common/container/
+fr/paladium/palamixins/mixin/common/container/MixinContainerWorkbench.class
+fr/paladium/palamixins/mixin/common/container/MixinContainerBrewingStand.class
+fr/paladium/palamixins/mixin/common/container/MixinContainerFurnace.class
+fr/paladium/palamixins/mixin/common/container/MixinContainer.class
+fr/paladium/palamixins/mixin/common/container/MixinContainerDispenser.class
+fr/paladium/palamixins/mixin/common/container/MixinContainerPlayer.class
+fr/paladium/palamixins/mixin/common/network/
+fr/paladium/palamixins/mixin/common/network/MixinC01PacketChatMessage.class
+fr/paladium/palamixins/mixin/common/enchantment/
+fr/paladium/palamixins/mixin/common/enchantment/MixinEnchantmentHelper.class
+fr/paladium/palamixins/mixin/common/enchantment/MixinEnchantmentThorns.class
+fr/paladium/palamixins/mixin/common/item/
+fr/paladium/palamixins/mixin/common/item/MixinItemStack.class
+fr/paladium/palamixins/mixin/common/item/MixinItemArmor.class
+fr/paladium/palamixins/mixin/common/block/
+fr/paladium/palamixins/mixin/common/block/MixinBlockLog.class
+fr/paladium/palamixins/mixin/common/block/MixinBlockAnvil.class
+fr/paladium/palamixins/mixin/common/inventory/
+fr/paladium/palamixins/mixin/common/inventory/MixinInventoryCrafting.class
+fr/paladium/palamixins/mixin/common/inventory/MixinSlot.class
+fr/paladium/palamixins/mixin/common/inventory/MixinSlotCrafting.class
+fr/paladium/palamixins/mixin/common/world/
+fr/paladium/palamixins/mixin/common/world/MixinChunk.class
+fr/paladium/palamixins/mixin/common/entity/
+fr/paladium/palamixins/mixin/common/entity/MixinEntityPlayer.class
+fr/paladium/palamixins/mixin/common/entity/IMixinEntity.class
+fr/paladium/palamixins/mixin/common/entity/MixinEntityLivingBase.class
+fr/paladium/palamixins/mixin/common/entity/MixinEntityWither.class
+fr/paladium/palamixins/mixin/common/entity/MixinInventoryPlayer.class
+fr/paladium/palamixins/mixin/common/fml/
+fr/paladium/palamixins/mixin/common/fml/MixinNetworkRegistry.class
+fr/paladium/palamixins/mixin/common/fml/MixinHandshakeMessageHandler.class
+fr/paladium/palamixins/mixin/common/fml/MixinNetworkDispatcher.class
+fr/paladium/palamixins/mixin/client/
+fr/paladium/palamixins/mixin/client/util/
+fr/paladium/palamixins/mixin/client/util/MixinMovementInputFromOptions.class
+fr/paladium/palamixins/mixin/client/gui/
+fr/paladium/palamixins/mixin/client/gui/MixinGuiScreen.class
+fr/paladium/palamixins/mixin/client/gui/MixinGuiIngameForge.class
+fr/paladium/palamixins/mixin/client/gui/MixinGuiContainer.class
+fr/paladium/palamixins/mixin/client/gui/MixinGuiControls.class
+fr/paladium/palamixins/mixin/client/gui/MixinGuiChat.class
+fr/paladium/palamixins/mixin/client/gui/MixinAccessorGuiChat.class
+fr/paladium/palamixins/mixin/client/gui/MixinGuiNewChat.class
+fr/paladium/palamixins/mixin/client/multiplayer/
+fr/paladium/palamixins/mixin/client/multiplayer/MixinPlayerControllerMP.class
+fr/paladium/palamixins/mixin/client/multiplayer/MixinWorldClient.class
+fr/paladium/palamixins/mixin/client/multiplayer/MixinGuiConnecting.class
+fr/paladium/palamixins/mixin/client/multiplayer/MixinChunkProviderClient.class
+fr/paladium/palamixins/mixin/client/model/
+fr/paladium/palamixins/mixin/client/model/MixinModelRenderer.class
+fr/paladium/palamixins/mixin/client/model/MixinModelBiped.class
+fr/paladium/palamixins/mixin/client/shader/
+fr/paladium/palamixins/mixin/client/shader/MixinShader.class
+fr/paladium/palamixins/mixin/client/network/
+fr/paladium/palamixins/mixin/client/network/MixinS26PacketMapChunkBulk.class
+fr/paladium/palamixins/mixin/client/network/MixinNetworkManager.class
+fr/paladium/palamixins/mixin/client/network/MixinNetHandlerPlayClient.class
+fr/paladium/palamixins/mixin/client/MixinMinecraft.class
+fr/paladium/palamixins/mixin/client/diagnostic/
+fr/paladium/palamixins/mixin/client/diagnostic/MixinWorldClient.class
+fr/paladium/palamixins/mixin/client/diagnostic/MixinRenderManager.class
+fr/paladium/palamixins/mixin/client/diagnostic/MixinNetHandlerPlayClient.class
+fr/paladium/palamixins/mixin/client/diagnostic/MixinChunkProviderClient.class
+fr/paladium/palamixins/mixin/client/diagnostic/MixinWorld.class
+fr/paladium/palamixins/mixin/client/diagnostic/MixinRenderGlobal.class
+fr/paladium/palamixins/mixin/client/world/
+fr/paladium/palamixins/mixin/client/world/MixinChunkClient.class
+fr/paladium/palamixins/mixin/client/world/MixinAccessorChunkCache.class
+fr/paladium/palamixins/mixin/client/renderer/
+fr/paladium/palamixins/mixin/client/renderer/MixinTileEntityRendererDispatcher.class
+fr/paladium/palamixins/mixin/client/renderer/MixinRenderItem.class
+fr/paladium/palamixins/mixin/client/renderer/MixinThreadDownloadImageData.class
+fr/paladium/palamixins/mixin/client/renderer/MixinWorldRendererOptiFine.class
+fr/paladium/palamixins/mixin/client/renderer/MixinChunkCacheOptiFine.class
+fr/paladium/palamixins/mixin/client/renderer/MixinAccessorFrustrum.class
+fr/paladium/palamixins/mixin/client/renderer/MixinRenderBlocks.class
+fr/paladium/palamixins/mixin/client/renderer/MixinRenderManager.class
+fr/paladium/palamixins/mixin/client/renderer/MixinActiveRenderInfo.class
+fr/paladium/palamixins/mixin/client/renderer/MixinWorldRenderer.class
+fr/paladium/palamixins/mixin/client/renderer/MixinEntityRenderer.class
+fr/paladium/palamixins/mixin/client/renderer/MixinRenderPlayer.class
+fr/paladium/palamixins/mixin/client/renderer/MixinFrustrum.class
+fr/paladium/palamixins/mixin/client/renderer/MixinRenderGlobal.class
+fr/paladium/palamixins/mixin/client/renderer/MixinAccessorClippingHelperImpl.class
+fr/paladium/palamixins/mixin/client/renderer/MixinTextureUtil.class
+fr/paladium/palamixins/mixin/client/fml/
+fr/paladium/palamixins/mixin/client/fml/MixinFMLClientHandler.class
+fr/paladium/palamixins/internal/
+fr/paladium/palamixins/internal/util/
+fr/paladium/palamixins/internal/util/ForgeEnv.class
+fr/paladium/palamixins/internal/util/ExtraChatData.class
+fr/paladium/palamixins/internal/server/
+fr/paladium/palamixins/internal/server/ChannelAttributeListener.class
+fr/paladium/palamixins/internal/server/ServerChatContext.class
+fr/paladium/palamixins/internal/server/EnchantmentHelperListener.class
+fr/paladium/palamixins/internal/server/ServerListener.class
+fr/paladium/palamixins/internal/server/PlayerAbilitiesListener.class
+fr/paladium/palamixins/internal/server/ServerWorldTransition.class
+fr/paladium/palamixins/internal/server/ServerPacketScope.class
+fr/paladium/palamixins/internal/server/ServerSwitchGuard.class
+fr/paladium/palamixins/internal/client/
+fr/paladium/palamixins/internal/client/ClientSectionReadiness.class
+fr/paladium/palamixins/internal/client/ClientChunkBuilder.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache$Blob.class
+fr/paladium/palamixins/internal/client/ClientPlayerDiagnostic$Report.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache$1.class
+fr/paladium/palamixins/internal/client/ClientFrustumCuller$Visibility.class
+fr/paladium/palamixins/internal/client/ClientChunkAnimator.class
+fr/paladium/palamixins/internal/client/ClientChannelListener.class
+fr/paladium/palamixins/internal/client/ClientWorldTransition.class
+fr/paladium/palamixins/internal/client/ClientGuiActivity.class
+fr/paladium/palamixins/internal/client/ClientChunkCache.class
+fr/paladium/palamixins/internal/client/ClientFrustumClipping.class
+fr/paladium/palamixins/internal/client/ClientCameraOrientation.class
+fr/paladium/palamixins/internal/client/ClientPlayerDiagnostic$1.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache$Key.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache$Batch.class
+fr/paladium/palamixins/internal/client/ClientListener.class
+fr/paladium/palamixins/internal/client/RenderDistanceListener.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache.class
+fr/paladium/palamixins/internal/client/ClientFrustumCuller.class
+fr/paladium/palamixins/internal/client/ClientChunkBlobCache$Restore.class
+fr/paladium/palamixins/internal/client/ClientPlayerDiagnostic.class
+mixins.palamixins.json
+mixins.palamixins.refmap.json
+META-INF/services/org.spongepowered.asm.service.IMixinService
+META-INF/services/org.spongepowered.asm.service.IMixinServiceBootstrap
+org/spongepowered/asm/launch/MixinBootstrap.class
+org/spongepowered/asm/launch/MixinInitialisationError.class
+org/spongepowered/asm/launch/platform/IMixinPlatformAgent.class
+org/spongepowered/asm/launch/platform/MixinContainer.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentAbstract.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentDefault.class
+org/spongepowered/asm/launch/platform/MixinPlatformManager.class
+org/spongepowered/asm/mixin/
+org/spongepowered/asm/mixin/Debug.class
+org/spongepowered/asm/mixin/Dynamic.class
+org/spongepowered/asm/mixin/extensibility/
+org/spongepowered/asm/mixin/extensibility/IEnvironmentTokenProvider.class
+org/spongepowered/asm/mixin/extensibility/IMixinConfig.class
+org/spongepowered/asm/mixin/extensibility/IMixinConfigPlugin.class
+org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler$ErrorAction.class
+org/spongepowered/asm/mixin/extensibility/IMixinErrorHandler.class
+org/spongepowered/asm/mixin/extensibility/IMixinInfo.class
+org/spongepowered/asm/mixin/extensibility/IRemapper.class
+org/spongepowered/asm/mixin/Final.class
+org/spongepowered/asm/mixin/gen/
+org/spongepowered/asm/mixin/gen/Accessor.class
+org/spongepowered/asm/mixin/gen/AccessorGenerator.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorField.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldGetter.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorFieldSetter.class
+org/spongepowered/asm/mixin/gen/AccessorGeneratorMethodProxy.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$1.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$1.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$2.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType$3.class
+org/spongepowered/asm/mixin/gen/AccessorInfo$AccessorType.class
+org/spongepowered/asm/mixin/gen/AccessorInfo.class
+org/spongepowered/asm/mixin/gen/Invoker.class
+org/spongepowered/asm/mixin/gen/InvokerInfo.class
+org/spongepowered/asm/mixin/gen/throwables/
+org/spongepowered/asm/mixin/gen/throwables/InvalidAccessorException.class
+org/spongepowered/asm/mixin/Implements.class
+org/spongepowered/asm/mixin/injection/
+org/spongepowered/asm/mixin/injection/At$Shift.class
+org/spongepowered/asm/mixin/injection/At.class
+org/spongepowered/asm/mixin/injection/callback/
+org/spongepowered/asm/mixin/injection/callback/CallbackInfo.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector$1.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector$Callback.class
+org/spongepowered/asm/mixin/injection/callback/CallbackInjector.class
+org/spongepowered/asm/mixin/injection/callback/Cancellable.class
+org/spongepowered/asm/mixin/injection/callback/CancellationException.class
+org/spongepowered/asm/mixin/injection/callback/LocalCapture.class
+org/spongepowered/asm/mixin/injection/code/
+org/spongepowered/asm/mixin/injection/code/Injector$TargetNode.class
+org/spongepowered/asm/mixin/injection/code/Injector.class
+org/spongepowered/asm/mixin/injection/code/InjectorTarget.class
+org/spongepowered/asm/mixin/injection/code/ISliceContext.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListSlice$SliceIterator.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice$InsnListSlice.class
+org/spongepowered/asm/mixin/injection/code/MethodSlice.class
+org/spongepowered/asm/mixin/injection/code/MethodSlices.class
+org/spongepowered/asm/mixin/injection/code/ReadOnlyInsnList.class
+org/spongepowered/asm/mixin/injection/Coerce.class
+org/spongepowered/asm/mixin/injection/Constant$Condition.class
+org/spongepowered/asm/mixin/injection/Constant.class
+org/spongepowered/asm/mixin/injection/Group.class
+org/spongepowered/asm/mixin/injection/IInjectionPointContext.class
+org/spongepowered/asm/mixin/injection/Inject.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$AtCode.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$CompositeInjectionPoint.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Intersection.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Selector.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Shift.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$ShiftByViolationBehaviour.class
+org/spongepowered/asm/mixin/injection/InjectionPoint$Union.class
+org/spongepowered/asm/mixin/injection/InjectionPoint.class
+org/spongepowered/asm/mixin/injection/invoke/
+org/spongepowered/asm/mixin/injection/invoke/arg/
+org/spongepowered/asm/mixin/injection/invoke/arg/Args.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgsClassGenerator.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentCountException.class
+org/spongepowered/asm/mixin/injection/invoke/arg/ArgumentIndexOutOfBoundsException.class
+org/spongepowered/asm/mixin/injection/invoke/InvokeInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyArgInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyArgsInjector.class
+org/spongepowered/asm/mixin/injection/invoke/ModifyConstantInjector.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$ConstructorRedirectData.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$Meta.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector$RedirectedInvoke.class
+org/spongepowered/asm/mixin/injection/invoke/RedirectInjector.class
+org/spongepowered/asm/mixin/injection/invoke/util/
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$AnalysisResultException.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$AnalyzerState.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$PopAnalyzer$PopFrame.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder$PopAnalyzer.class
+org/spongepowered/asm/mixin/injection/invoke/util/InsnFinder.class
+org/spongepowered/asm/mixin/injection/modify/
+org/spongepowered/asm/mixin/injection/modify/AfterStoreLocal.class
+org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal$SearchState.class
+org/spongepowered/asm/mixin/injection/modify/BeforeLoadLocal.class
+org/spongepowered/asm/mixin/injection/modify/InvalidImplicitDiscriminatorException.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator$Context$Local.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator$Context.class
+org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector$Context.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector$ContextualInjectionPoint.class
+org/spongepowered/asm/mixin/injection/modify/ModifyVariableInjector.class
+org/spongepowered/asm/mixin/injection/ModifyArg.class
+org/spongepowered/asm/mixin/injection/ModifyArgs.class
+org/spongepowered/asm/mixin/injection/ModifyConstant.class
+org/spongepowered/asm/mixin/injection/ModifyVariable.class
+org/spongepowered/asm/mixin/injection/points/
+org/spongepowered/asm/mixin/injection/points/AfterInvoke.class
+org/spongepowered/asm/mixin/injection/points/BeforeConstant.class
+org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.class
+org/spongepowered/asm/mixin/injection/points/BeforeFinalReturn.class
+org/spongepowered/asm/mixin/injection/points/BeforeInvoke$SearchType.class
+org/spongepowered/asm/mixin/injection/points/BeforeInvoke.class
+org/spongepowered/asm/mixin/injection/points/BeforeNew.class
+org/spongepowered/asm/mixin/injection/points/BeforeReturn.class
+org/spongepowered/asm/mixin/injection/points/BeforeStringInvoke.class
+org/spongepowered/asm/mixin/injection/points/JumpInsnPoint.class
+org/spongepowered/asm/mixin/injection/points/MethodHead.class
+org/spongepowered/asm/mixin/injection/Redirect.class
+org/spongepowered/asm/mixin/injection/Slice.class
+org/spongepowered/asm/mixin/injection/struct/
+org/spongepowered/asm/mixin/injection/struct/CallbackInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/InjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode.class
+org/spongepowered/asm/mixin/injection/struct/InjectionNodes.class
+org/spongepowered/asm/mixin/injection/struct/InjectionPointData.class
+org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo$Map.class
+org/spongepowered/asm/mixin/injection/struct/InjectorGroupInfo.class
+org/spongepowered/asm/mixin/injection/struct/InvalidMemberDescriptorException.class
+org/spongepowered/asm/mixin/injection/struct/MemberInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyArgInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyArgsInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyConstantInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/ModifyVariableInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/RedirectInjectionInfo.class
+org/spongepowered/asm/mixin/injection/struct/Target.class
+org/spongepowered/asm/mixin/injection/Surrogate.class
+org/spongepowered/asm/mixin/injection/throwables/
+org/spongepowered/asm/mixin/injection/throwables/InjectionError.class
+org/spongepowered/asm/mixin/injection/throwables/InjectionValidationException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException.class
+org/spongepowered/asm/mixin/injection/throwables/InvalidSliceException.class
+org/spongepowered/asm/mixin/Interface$Remap.class
+org/spongepowered/asm/mixin/Interface.class
+org/spongepowered/asm/mixin/Intrinsic.class
+org/spongepowered/asm/mixin/Mixin.class
+org/spongepowered/asm/mixin/MixinEnvironment$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$2.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel$3.class
+org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel.class
+org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher$MixinAppender.class
+org/spongepowered/asm/mixin/MixinEnvironment$MixinLogWatcher.class
+org/spongepowered/asm/mixin/MixinEnvironment$Option$Inherit.class
+org/spongepowered/asm/mixin/MixinEnvironment$Option.class
+org/spongepowered/asm/mixin/MixinEnvironment$Phase.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$1.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$2.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side$3.class
+org/spongepowered/asm/mixin/MixinEnvironment$Side.class
+org/spongepowered/asm/mixin/MixinEnvironment$TokenProviderWrapper.class
+org/spongepowered/asm/mixin/MixinEnvironment.class
+org/spongepowered/asm/mixin/Mixins.class
+org/spongepowered/asm/mixin/Mutable.class
+org/spongepowered/asm/mixin/Overwrite.class
+org/spongepowered/asm/mixin/Pseudo.class
+org/spongepowered/asm/mixin/refmap/
+org/spongepowered/asm/mixin/refmap/IMixinContext.class
+org/spongepowered/asm/mixin/refmap/IReferenceMapper.class
+org/spongepowered/asm/mixin/refmap/ReferenceMapper.class
+org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper$1.class
+org/spongepowered/asm/mixin/refmap/RemappingReferenceMapper.class
+org/spongepowered/asm/mixin/Shadow.class
+org/spongepowered/asm/mixin/SoftOverride.class
+org/spongepowered/asm/mixin/struct/
+org/spongepowered/asm/mixin/struct/MemberRef$Field.class
+org/spongepowered/asm/mixin/struct/MemberRef$Handle.class
+org/spongepowered/asm/mixin/struct/MemberRef$Method.class
+org/spongepowered/asm/mixin/struct/MemberRef.class
+org/spongepowered/asm/mixin/struct/SourceMap$File.class
+org/spongepowered/asm/mixin/struct/SourceMap$Stratum.class
+org/spongepowered/asm/mixin/struct/SourceMap.class
+org/spongepowered/asm/mixin/struct/SpecialMethodInfo.class
+org/spongepowered/asm/mixin/throwables/
+org/spongepowered/asm/mixin/throwables/ClassAlreadyLoadedException.class
+org/spongepowered/asm/mixin/throwables/MixinApplyError.class
+org/spongepowered/asm/mixin/throwables/MixinException.class
+org/spongepowered/asm/mixin/throwables/MixinPrepareError.class
+org/spongepowered/asm/mixin/transformer/
+org/spongepowered/asm/mixin/transformer/ClassContext.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Field.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$FrameData.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$InterfaceMethod.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Member$Type.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Member.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Method.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$SearchType.class
+org/spongepowered/asm/mixin/transformer/ClassInfo$Traversal.class
+org/spongepowered/asm/mixin/transformer/ClassInfo.class
+org/spongepowered/asm/mixin/transformer/Config.class
+org/spongepowered/asm/mixin/transformer/ext/
+org/spongepowered/asm/mixin/transformer/ext/extensions/
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckClass$ValidationFailedException.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckClass.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionCheckInterfaces.class
+org/spongepowered/asm/mixin/transformer/ext/extensions/ExtensionClassExporter.class
+org/spongepowered/asm/mixin/transformer/ext/Extensions.class
+org/spongepowered/asm/mixin/transformer/ext/IClassGenerator.class
+org/spongepowered/asm/mixin/transformer/ext/IDecompiler.class
+org/spongepowered/asm/mixin/transformer/ext/IExtension.class
+org/spongepowered/asm/mixin/transformer/ext/IHotSwap.class
+org/spongepowered/asm/mixin/transformer/ext/ITargetClassContext.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator$InnerClassAdapter.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator$InnerClassInfo.class
+org/spongepowered/asm/mixin/transformer/InnerClassGenerator.class
+org/spongepowered/asm/mixin/transformer/InterfaceInfo.class
+org/spongepowered/asm/mixin/transformer/meta/
+org/spongepowered/asm/mixin/transformer/meta/MixinInner.class
+org/spongepowered/asm/mixin/transformer/meta/MixinMerged.class
+org/spongepowered/asm/mixin/transformer/meta/MixinRenamed.class
+org/spongepowered/asm/mixin/transformer/MethodMapper.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorInterface.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$1.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$ApplicatorPass.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$InitialiserInjectionMode.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard$Range.class
+org/spongepowered/asm/mixin/transformer/MixinApplicatorStandard.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$1.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$IListener.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$InjectorOptions.class
+org/spongepowered/asm/mixin/transformer/MixinConfig$OverwriteOptions.class
+org/spongepowered/asm/mixin/transformer/MixinConfig.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$1.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$2.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$MixinClassNode.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$MixinMethodNode.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$Reloaded.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$State.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Accessor.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Interface.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType$Standard.class
+org/spongepowered/asm/mixin/transformer/MixinInfo$SubType.class
+org/spongepowered/asm/mixin/transformer/MixinInfo.class
+org/spongepowered/asm/mixin/transformer/MixinPostProcessor$1.class
+org/spongepowered/asm/mixin/transformer/MixinPostProcessor.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorAccessor.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorInterface.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandard$SpecialMethod.class
+org/spongepowered/asm/mixin/transformer/MixinPreProcessorStandard.class
+org/spongepowered/asm/mixin/transformer/MixinTargetContext.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$1.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase$1.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase$2.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer$ErrorPhase.class
+org/spongepowered/asm/mixin/transformer/MixinTransformer.class
+org/spongepowered/asm/mixin/transformer/TargetClassContext.class
+org/spongepowered/asm/mixin/transformer/throwables/
+org/spongepowered/asm/mixin/transformer/throwables/InvalidInterfaceMixinException.class
+org/spongepowered/asm/mixin/transformer/throwables/InvalidMixinException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinReloadException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinTargetAlreadyLoadedException.class
+org/spongepowered/asm/mixin/transformer/throwables/MixinTransformerError.class
+org/spongepowered/asm/mixin/Unique.class
+org/spongepowered/asm/service/IMixinService.class
+org/spongepowered/asm/service/IMixinServiceBootstrap.class
+org/spongepowered/asm/service/MixinService.class
+org/spongepowered/asm/transformers/MixinClassWriter.class
+org/spongepowered/asm/util/asm/MixinVerifier.class
+org/spongepowered/tools/obfuscation/AnnotatedMixin.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$AliasedElementName.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$AnnotatedElement.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler$ShadowElementName.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandler.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$1.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$AnnotatedElementAccessor.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor$AnnotatedElementInvoker.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerAccessor.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector$AnnotatedElementInjectionPoint.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector$AnnotatedElementInjector.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerInjector.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerOverwrite$AnnotatedElementOverwrite.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerOverwrite.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadow.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadowField.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow$AnnotatedElementShadowMethod.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerShadow.class
+org/spongepowered/tools/obfuscation/AnnotatedMixinElementHandlerSoftImplements.class
+org/spongepowered/tools/obfuscation/AnnotatedMixins.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationProcessor$CompilerEnvironment.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinAnnotationProcessor.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinValidator$ValidationPass.class
+org/spongepowered/tools/obfuscation/interfaces/IMixinValidator.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessor.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessorInjection.class
+org/spongepowered/tools/obfuscation/MixinObfuscationProcessorTargets.class
+org/spongepowered/tools/obfuscation/MixinValidator.class
+org/spongepowered/asm/mixin/transformer/debug/
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler$1.class
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompiler.class
+org/spongepowered/asm/mixin/transformer/debug/RuntimeDecompilerAsync.class
+org/spongepowered/tools/agent/MixinAgent$Transformer.class
+org/spongepowered/tools/agent/MixinAgent.class
+org/spongepowered/tools/agent/MixinAgentClassLoader.class
+org/spongepowered/asm/launch/MixinTweaker.class
+org/spongepowered/asm/launch/platform/MixinPlatformAgentFML.class
+org/spongepowered/asm/mixin/EnvironmentStateTweaker.class
+org/spongepowered/asm/mixin/transformer/Proxy.class
+org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapper.class
+org/spongepowered/asm/service/mojang/MixinServiceLaunchWrapperBootstrap.class
+
+
+PS C:\Users\robli\Downloads>
+PS C:\Users\robli\Downloads> Write-Host "`n=== TRACES DE CHARGEMENT DES MIXINS ===" -ForegroundColor Cyan
+
+=== TRACES DE CHARGEMENT DES MIXINS ===
+PS C:\Users\robli\Downloads> Select-String -Path $log `
+>>     -Pattern "PalaMixins|mixin|NetworkRegistry|ChannelAttributeListener|MixinTransformer|Applying" `
+>>     -Context 2,4
+
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:31:[21:31:17] [Server thread/INFO]:
+Forge Mod Loader has identified 59 mods to load
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:32:[21:31:19] [Server thread/INFO]:
+Crucible DummyMod injected successfully!
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:33:[21:31:19] [Server thread/INFO]:
+Attempting connection with missing mods [mcp, Crucible, FML, Forge, achievement, apollon, ariane, atlas,
+backtothefuture, badlands, betternei, bet, blueprintmod, chronos, cresus, customnpcs, guardiangolem, helios,
+IronChest, jobs, lindworm, mount, palaautomation, palaboss, palacommunityevent, palaconfiguration, common,
+paladium-ui, palaforge-utils, palahologram, palakeybind, palamixins, palamod, palanpc, palaoracle, palapass, palapet,
+palaplaceholder, palaschematic, palashop, palaspawner, palatrade, palavanillagui, palavoicechat, palawarzoneevent,
+palawiki, palawither, permissionbridge, profile, propsy, ranking, secretroomsmod, StorageDrawers, TerrainControl,
+translate, worldguardbridge, yggdrasil, ymir, zephyr-ui] at CLIENT
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:34:[21:31:19] [Server thread/INFO]:
+Attempting connection with missing mods [mcp, Crucible, FML, Forge, achievement, apollon, ariane, atlas,
+backtothefuture, badlands, betternei, bet, blueprintmod, chronos, cresus, customnpcs, guardiangolem, helios,
+IronChest, jobs, lindworm, mount, palaautomation, palaboss, palacommunityevent, palaconfiguration, common,
+paladium-ui, palaforge-utils, palahologram, palakeybind, palamixins, palamod, palanpc, palaoracle, palapass, palapet,
+palaplaceholder, palaschematic, palashop, palaspawner, palatrade, palavanillagui, palavoicechat, palawarzoneevent,
+palawiki, palawither, permissionbridge, profile, propsy, ranking, secretroomsmod, StorageDrawers, TerrainControl,
+translate, worldguardbridge, yggdrasil, ymir, zephyr-ui] at SERVER
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:35:[21:31:19] [Server thread/WARN]:
+=============================================================
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:36:[21:31:19] [Server thread/WARN]:
+MOD HAS DIRECT REFERENCE System.exit() THIS IS NOT ALLOWED REROUTING TO FML!
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:37:[21:31:19] [Server thread/WARN]:
+Offendor: fr/paladium/palaforgeutils/internal/server/ServerProxy.onPreInit(Lcpw/mods/fml/common/event/FMLPreInitializat
+ionEvent;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:38:[21:31:19] [Server thread/WARN]:
+Use FMLCommonHandler.exitJava instead
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:84:[21:31:36] [Server thread/INFO]:
+[Shop] PreInit
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:85:[21:31:41] [Server thread/INFO]:
+[Ranking] Loaded existing configuration file.
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:86:[21:31:41] [Server thread/INFO]:
+Applying holder lookups
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:87:[21:31:41] [Server thread/INFO]:
+Holder lookups applied
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:88:[21:31:41] [Server thread/INFO]:
+Injecting itemstacks
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:89:[21:31:41] [Server thread/INFO]:
+Itemstack injection complete
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:90:[21:31:41] [Server thread/INFO]:
+Loading properties
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:205:[21:31:54] [Server thread/INFO]:
+This world was saved with mod jobs version 1.120.1 and it is now at version 1.122.1, things may not work well
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:206:[21:31:54] [Server thread/INFO]:
+Injecting existing block and item data into this server instance
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:207:[21:31:54] [Server thread/INFO]:
+Applying holder lookups
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:208:[21:31:54] [Server thread/INFO]:
+Holder lookups applied
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:209:[21:31:54] [Server thread/INFO]:
+Loading dimension 0 (world) (net.minecraft.server.dedicated.DedicatedServer@59d3ec9d)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:210:[21:31:54] [Server thread/INFO]:
+Loading dimension 1 (DIM1) (net.minecraft.server.dedicated.DedicatedServer@59d3ec9d)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:211:[21:31:54] [Server thread/INFO]:
+Loading dimension -1 (DIM-1) (net.minecraft.server.dedicated.DedicatedServer@59d3ec9d)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:327:[21:32:09] [User Authenticator
+#1/INFO]: UUID of player Roblinou is 2f491ad3-2fc3-3947-a976-cc2ed4372174
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:328:[21:32:09] [Netty IO #4/INFO]:
+Client protocol version 2
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:329:[21:32:09] [Netty IO #4/INFO]:
+Client attempting to join with 72 mods :
+palaboss@1.0.0,palashop@7.14.0,achievement@0.1,ymir@1.0.0,atlas@1.0.0,blueprintmod@1.0.0,TerrainControl@2.7.2 for
+Forge 1.7.10 v7,palaforge-utils@1.0.0,palaoracle@0.1,translate@1.0.0,yggdrasil@1.0.0,bet@0.1,propsy@1.0.0,palaclicker@1
+.0.0,palaloyalty@1.0.0,guardiangolem@0.1-INDEV,mcp@9.05,announcement@1.0.0,palavoicechat@1.0.0,palapass@1.0.0,palanpc@1
+.0.0,profile@1.0.0,helios@2.4.0,rhadamanthe@1.0.0,secretroomsmod@4.7.1,palacommunityevent@1.0.0,mount@0.1,palaspawner@1
+.0.0,palavanillagui@1.0.0,badlands@1.0.0,betternei@1.0.0,palaschematic@1.0.0,palamarket@1.0.0,palachats@1.0.0,palafound
+ry@1.0.0,palawither@1.0.0,permissionbridge@1.0.0,palamod@8.0.1.6,zephyr-ui@1.0.0,lobbymod@1.0.0,palakeybind@1.0.0,Forge
+@10.13.4.2512,IronChest@6.0.43.730,chronos@1.0.0,palaplaceholder@1.0.0,palawarzoneevent@1.0.0,palawiki@1.11.0,multiopti
+ons@2.2,paladium-ui@1.0.0,cerbere@1.0.0,StorageDrawers@1.7.10-1.10.9,common@1.0,apollon@5.3.4,worldguardbridge@1.0.0,pa
+larpg@1.0.0,lindworm@6.8.1,cresus@0.1,homemod@1.0.0,FML@7.10.99.99,palatebex@1.0.0,backtothefuture@1.0,customnpcs@1.5.4
+,palapet@1.0.0,jobs@1.122.1,palahologram@1.0.0,palamixins@1.0.0,palaconfiguration@1.0.0,palaautomation@1.0.0,faction@1.
+0.0,ranking@1.0,ariane@1.0.0,palatrade@1.0.1
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:330:[21:32:09] [Netty IO #4/INFO]:
+Attempting connection with missing mods [Crucible] at CLIENT
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:331:[21:32:10] [Server thread/INFO]:
+[Server thread] Server side modded connection established
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:332:[21:32:10] [Server thread/INFO]:
+Roblinou[/127.0.0.1:50867] logged in with entity id 494 at ([world] -91.52473902411712, 64.0, 209.96446463935092)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:333:[21:32:10] [Server thread/INFO]:
+Roblinou lost connection: Disconnected
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:335:[21:32:14] [User Authenticator
+#2/INFO]: UUID of player Roblinou is 2f491ad3-2fc3-3947-a976-cc2ed4372174
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:336:[21:32:14] [Netty IO #5/INFO]:
+Client protocol version 2
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:337:[21:32:14] [Netty IO #5/INFO]:
+Client attempting to join with 72 mods :
+palaboss@1.0.0,palashop@7.14.0,achievement@0.1,ymir@1.0.0,atlas@1.0.0,blueprintmod@1.0.0,TerrainControl@2.7.2 for
+Forge 1.7.10 v7,palaforge-utils@1.0.0,palaoracle@0.1,translate@1.0.0,yggdrasil@1.0.0,bet@0.1,propsy@1.0.0,palaclicker@1
+.0.0,palaloyalty@1.0.0,guardiangolem@0.1-INDEV,mcp@9.05,announcement@1.0.0,palavoicechat@1.0.0,palapass@1.0.0,palanpc@1
+.0.0,profile@1.0.0,helios@2.4.0,rhadamanthe@1.0.0,secretroomsmod@4.7.1,palacommunityevent@1.0.0,mount@0.1,palaspawner@1
+.0.0,palavanillagui@1.0.0,badlands@1.0.0,betternei@1.0.0,palaschematic@1.0.0,palamarket@1.0.0,palachats@1.0.0,palafound
+ry@1.0.0,palawither@1.0.0,permissionbridge@1.0.0,palamod@8.0.1.6,zephyr-ui@1.0.0,lobbymod@1.0.0,palakeybind@1.0.0,Forge
+@10.13.4.2512,IronChest@6.0.43.730,chronos@1.0.0,palaplaceholder@1.0.0,palawarzoneevent@1.0.0,palawiki@1.11.0,multiopti
+ons@2.2,paladium-ui@1.0.0,cerbere@1.0.0,StorageDrawers@1.7.10-1.10.9,common@1.0,apollon@5.3.4,worldguardbridge@1.0.0,pa
+larpg@1.0.0,lindworm@6.8.1,cresus@0.1,homemod@1.0.0,FML@7.10.99.99,palatebex@1.0.0,backtothefuture@1.0,customnpcs@1.5.4
+,palapet@1.0.0,jobs@1.122.1,palahologram@1.0.0,palamixins@1.0.0,palaconfiguration@1.0.0,palaautomation@1.0.0,faction@1.
+0.0,ranking@1.0,ariane@1.0.0,palatrade@1.0.1
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:338:[21:32:14] [Netty IO #5/INFO]:
+Attempting connection with missing mods [Crucible] at CLIENT
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:339:[21:32:14] [Server thread/INFO]:
+[Server thread] Server side modded connection established
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:340:[21:32:14] [Server thread/INFO]:
+Roblinou[/127.0.0.1:50884] logged in with entity id 627 at ([world] -91.52473902411712, 64.0, 209.96446463935092)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:341:[21:32:14] [Server thread/INFO]:
+Roblinou lost connection: Disconnected
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:343:[21:32:17] [User Authenticator
+#3/INFO]: UUID of player Roblinou is 2f491ad3-2fc3-3947-a976-cc2ed4372174
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:344:[21:32:17] [Netty IO #6/INFO]:
+Client protocol version 2
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:345:[21:32:17] [Netty IO #6/INFO]:
+Client attempting to join with 72 mods :
+palaboss@1.0.0,palashop@7.14.0,achievement@0.1,ymir@1.0.0,atlas@1.0.0,blueprintmod@1.0.0,TerrainControl@2.7.2 for
+Forge 1.7.10 v7,palaforge-utils@1.0.0,palaoracle@0.1,translate@1.0.0,yggdrasil@1.0.0,bet@0.1,propsy@1.0.0,palaclicker@1
+.0.0,palaloyalty@1.0.0,guardiangolem@0.1-INDEV,mcp@9.05,announcement@1.0.0,palavoicechat@1.0.0,palapass@1.0.0,palanpc@1
+.0.0,profile@1.0.0,helios@2.4.0,rhadamanthe@1.0.0,secretroomsmod@4.7.1,palacommunityevent@1.0.0,mount@0.1,palaspawner@1
+.0.0,palavanillagui@1.0.0,badlands@1.0.0,betternei@1.0.0,palaschematic@1.0.0,palamarket@1.0.0,palachats@1.0.0,palafound
+ry@1.0.0,palawither@1.0.0,permissionbridge@1.0.0,palamod@8.0.1.6,zephyr-ui@1.0.0,lobbymod@1.0.0,palakeybind@1.0.0,Forge
+@10.13.4.2512,IronChest@6.0.43.730,chronos@1.0.0,palaplaceholder@1.0.0,palawarzoneevent@1.0.0,palawiki@1.11.0,multiopti
+ons@2.2,paladium-ui@1.0.0,cerbere@1.0.0,StorageDrawers@1.7.10-1.10.9,common@1.0,apollon@5.3.4,worldguardbridge@1.0.0,pa
+larpg@1.0.0,lindworm@6.8.1,cresus@0.1,homemod@1.0.0,FML@7.10.99.99,palatebex@1.0.0,backtothefuture@1.0,customnpcs@1.5.4
+,palapet@1.0.0,jobs@1.122.1,palahologram@1.0.0,palamixins@1.0.0,palaconfiguration@1.0.0,palaautomation@1.0.0,faction@1.
+0.0,ranking@1.0,ariane@1.0.0,palatrade@1.0.1
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:346:[21:32:17] [Netty IO #6/INFO]:
+Attempting connection with missing mods [Crucible] at CLIENT
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:347:[21:32:17] [Server thread/INFO]:
+[Server thread] Server side modded connection established
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:348:[21:32:17] [Server thread/INFO]:
+Roblinou[/127.0.0.1:50899] logged in with entity id 836 at ([world] -91.52473902411712, 64.0, 209.96446463935092)
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:349:[21:32:17] [Server thread/INFO]:
+Roblinou lost connection: Disconnected
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:357:[21:34:37] [Server thread/INFO]:
+Saving chunks for level 'DIM-1'/Nether
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:358:[21:34:37] [Server thread/ERROR]:
+Exception caught during firing event net.minecraftforge.event.world.WorldEvent$Unload@3b44665c:
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:359:java.lang.ClassCastException:
+cpw.mods.fml.common.network.NetworkRegistry cannot be cast to
+fr.paladium.palamixins.accessor.common.fml.NetworkRegistryAccessor
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:360:   at
+fr.paladium.palamixins.internal.server.ChannelAttributeListener.onWorldUnload(ChannelAttributeListener.java:27)
+~[ChannelAttributeListener.class:?]
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:361:   at
+cpw.mods.fml.common.eventhandler.ASMEventHandler_423_ChannelAttributeListener_onWorldUnload_Unload.invoke(.dynamic)
+~[?:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:362:   at
+cpw.mods.fml.common.eventhandler.ASMEventHandler.invoke(ASMEventHandler.java:61)
+~[ASMEventHandler.class:1.7.10-NOT_A_GIT-NOT_A_GIT]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:363:   at
+cpw.mods.fml.common.eventhandler.EventBus.post(EventBus.java:183) [EventBus.class:1.7.10-NOT_A_GIT-NOT_A_GIT]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:364:   at
+net.minecraft.server.MinecraftServer.func_71260_j(MinecraftServer.java:602) [MinecraftServer.class:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:365:   at
+net.minecraft.server.MinecraftServer.run(MinecraftServer.java:754) [MinecraftServer.class:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:376:[21:34:37] [Server thread/ERROR]:
+8: ASM: fr.paladium.palanpc.module.ai.server.listener.PalaNPCAIServerListener@3fbd7832
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:377:[21:34:37] [Server thread/ERROR]:
+9: ASM: fr.paladium.jobs.module.miner.server.listener.impl.JobsMinerServerMarkerListener@32f72354
+onUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:378:[21:34:37] [Server thread/ERROR]:
+10: ASM: fr.paladium.palamixins.internal.server.ChannelAttributeListener@2e25e254
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:379:[21:34:37] [Server thread/ERROR]:
+11: ASM: fr.paladium.palamixins.internal.server.EnchantmentHelperListener@16de8e29
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:380:[21:34:37] [Server thread/ERROR]:
+12: ASM: fr.paladium.palaschematicmod.server.listener.PalaSchematicListener@1d343bb5
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:381:[21:34:37] [Server thread/ERROR]:
+13: ASM: fr.paladium.palawither.server.listener.ServerVanillaWitherListener@51d64ebf
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:382:[21:34:37] [Server thread/ERROR]:
+14: ASM: com.github.abrarsyed.secretroomsmod.common.OwnershipManager@cd788a3
+onWorldUnload(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:383:[21:34:37] [Server thread/ERROR]:
+15: ASM: noppes.npcs.ScriptForgeEventHandler@2ca90278 forgeEntity(Lcpw/mods/fml/common/eventhandler/Event;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:386:[21:34:37] [Server thread/ERROR]:
+18: ASM: com.github.abrarsyed.secretroomsmod.common.ProxyCommon@bd414e3
+onWorldUnLoad(Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:387:[21:34:37] [Server thread/ERROR]:
+Exception stopping the server
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:388:java.lang.ClassCastException:
+cpw.mods.fml.common.network.NetworkRegistry cannot be cast to
+fr.paladium.palamixins.accessor.common.fml.NetworkRegistryAccessor
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:389:   at
+fr.paladium.palamixins.internal.server.ChannelAttributeListener.onWorldUnload(ChannelAttributeListener.java:27)
+~[ChannelAttributeListener.class:?]
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:390:   at
+cpw.mods.fml.common.eventhandler.ASMEventHandler_423_ChannelAttributeListener_onWorldUnload_Unload.invoke(.dynamic)
+~[?:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:391:   at
+cpw.mods.fml.common.eventhandler.ASMEventHandler.invoke(ASMEventHandler.java:61)
+~[ASMEventHandler.class:1.7.10-NOT_A_GIT-NOT_A_GIT]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:392:   at
+cpw.mods.fml.common.eventhandler.EventBus.post(EventBus.java:183) ~[EventBus.class:1.7.10-NOT_A_GIT-NOT_A_GIT]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:393:   at
+net.minecraft.server.MinecraftServer.func_71260_j(MinecraftServer.java:602) ~[MinecraftServer.class:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:394:   at
+net.minecraft.server.MinecraftServer.run(MinecraftServer.java:754) [MinecraftServer.class:?]
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:395:   at
+java.lang.Thread.run(Thread.java:750) [?:1.8.0_514]
+> C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:396:[21:34:37] [Server thread/INFO]:
+Applying holder lookups
+  C:\Users\robli\Documents\PALAFORGEBUKKITSERV\Palaforge-Hybride\logs\latest.log:397:[21:34:37] [Server thread/INFO]:
+Holder lookups applied

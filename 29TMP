@@ -1,0 +1,1176 @@
+PS C:\Users\robli> & $javap -classpath $serverJar -p -c -v `
+>>   io.github.crucible.bootstrap.CrucibleServerMainHook
+Classfile jar:file:/C:/Users/robli/Documents/PALAFORGEBUKKITSERV/Palaforge-Hybride/Palaforge-CraftBukkit-1.7.10.jar!/io/github/crucible/bootstrap/CrucibleServerMainHook.class
+  Last modified 1 janv. 1980; size 8811 bytes
+  MD5 checksum 98961246ef69e3773e3ec587150f575d
+  Compiled from "CrucibleServerMainHook.java"
+public class io.github.crucible.bootstrap.CrucibleServerMainHook
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               io/github/crucible/bootstrap/CrucibleServerMainHook
+    #2 = Class              #1            // io/github/crucible/bootstrap/CrucibleServerMainHook
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               CrucibleServerMainHook.java
+    #6 = Utf8               java/util/Map$Entry
+    #7 = Class              #6            // java/util/Map$Entry
+    #8 = Utf8               java/util/Map
+    #9 = Class              #8            // java/util/Map
+   #10 = Utf8               Entry
+   #11 = Utf8               java/util/jar/Attributes$Name
+   #12 = Class              #11           // java/util/jar/Attributes$Name
+   #13 = Utf8               java/util/jar/Attributes
+   #14 = Class              #13           // java/util/jar/Attributes
+   #15 = Utf8               Name
+   #16 = Utf8               REPOS
+   #17 = Utf8               [Ljava/lang/String;
+   #18 = Utf8               LIBRARY_ROOT
+   #19 = Utf8               Ljava/nio/file/Path;
+   #20 = Utf8               originalOut
+   #21 = Utf8               Ljava/io/PrintStream;
+   #22 = Utf8               originalErr
+   #23 = Utf8               <init>
+   #24 = Utf8               ()V
+   #25 = NameAndType        #23:#24       // "<init>":()V
+   #26 = Methodref          #4.#25        // java/lang/Object."<init>":()V
+   #27 = Utf8               this
+   #28 = Utf8               Lio/github/crucible/bootstrap/CrucibleServerMainHook;
+   #29 = Utf8               relaunchMain
+   #30 = Utf8               ([Ljava/lang/String;)V
+   #31 = Utf8               java/lang/Exception
+   #32 = Class              #31           // java/lang/Exception
+   #33 = Utf8               java/io/IOException
+   #34 = Class              #33           // java/io/IOException
+   #35 = Utf8               java/lang/System
+   #36 = Class              #35           // java/lang/System
+   #37 = Utf8               out
+   #38 = NameAndType        #37:#21       // out:Ljava/io/PrintStream;
+   #39 = Fieldref           #36.#38       // java/lang/System.out:Ljava/io/PrintStream;
+   #40 = Utf8               [Crucible] Running pre-launch tweaks
+   #41 = String             #40           // [Crucible] Running pre-launch tweaks
+   #42 = Utf8               java/io/PrintStream
+   #43 = Class              #42           // java/io/PrintStream
+   #44 = Utf8               println
+   #45 = Utf8               (Ljava/lang/String;)V
+   #46 = NameAndType        #44:#45       // println:(Ljava/lang/String;)V
+   #47 = Methodref          #43.#46       // java/io/PrintStream.println:(Ljava/lang/String;)V
+   #48 = Utf8               java/io/File
+   #49 = Class              #48           // java/io/File
+   #50 = Utf8               inject.properties
+   #51 = String             #50           // inject.properties
+   #52 = NameAndType        #23:#45       // "<init>":(Ljava/lang/String;)V
+   #53 = Methodref          #49.#52       // java/io/File."<init>":(Ljava/lang/String;)V
+   #54 = Utf8               exists
+   #55 = Utf8               ()Z
+   #56 = NameAndType        #54:#55       // exists:()Z
+   #57 = Methodref          #49.#56       // java/io/File.exists:()Z
+   #58 = Utf8               java/util/Properties
+   #59 = Class              #58           // java/util/Properties
+   #60 = Methodref          #59.#25       // java/util/Properties."<init>":()V
+   #61 = Utf8               java/lang/Class
+   #62 = Class              #61           // java/lang/Class
+   #63 = Utf8               getClassLoader
+   #64 = Utf8               ()Ljava/lang/ClassLoader;
+   #65 = NameAndType        #63:#64       // getClassLoader:()Ljava/lang/ClassLoader;
+   #66 = Methodref          #62.#65       // java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+   #67 = Utf8               java/lang/ClassLoader
+   #68 = Class              #67           // java/lang/ClassLoader
+   #69 = Utf8               getResourceAsStream
+   #70 = Utf8               (Ljava/lang/String;)Ljava/io/InputStream;
+   #71 = NameAndType        #69:#70       // getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+   #72 = Methodref          #68.#71       // java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+   #73 = Utf8               load
+   #74 = Utf8               (Ljava/io/InputStream;)V
+   #75 = NameAndType        #73:#74       // load:(Ljava/io/InputStream;)V
+   #76 = Methodref          #59.#75       // java/util/Properties.load:(Ljava/io/InputStream;)V
+   #77 = Utf8               toPath
+   #78 = Utf8               ()Ljava/nio/file/Path;
+   #79 = NameAndType        #77:#78       // toPath:()Ljava/nio/file/Path;
+   #80 = Methodref          #49.#79       // java/io/File.toPath:()Ljava/nio/file/Path;
+   #81 = Utf8               java/nio/file/OpenOption
+   #82 = Class              #81           // java/nio/file/OpenOption
+   #83 = Utf8               java/nio/file/Files
+   #84 = Class              #83           // java/nio/file/Files
+   #85 = Utf8               newOutputStream
+   #86 = Utf8               (Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+   #87 = NameAndType        #85:#86       // newOutputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+   #88 = Methodref          #84.#87       // java/nio/file/Files.newOutputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+   #89 = Utf8               All properties in this file will be injected into System Properties before the server starts. Useful for shared hostings
+   #90 = String             #89           // All properties in this file will be injected into System Properties before the server starts. Useful for shared hostings
+   #91 = Utf8               store
+   #92 = Utf8               (Ljava/io/OutputStream;Ljava/lang/String;)V
+   #93 = NameAndType        #91:#92       // store:(Ljava/io/OutputStream;Ljava/lang/String;)V
+   #94 = Methodref          #59.#93       // java/util/Properties.store:(Ljava/io/OutputStream;Ljava/lang/String;)V
+   #95 = Class              #17           // "[Ljava/lang/String;"
+   #96 = Utf8               java/lang/RuntimeException
+   #97 = Class              #96           // java/lang/RuntimeException
+   #98 = Utf8               (Ljava/lang/Throwable;)V
+   #99 = NameAndType        #23:#98       // "<init>":(Ljava/lang/Throwable;)V
+  #100 = Methodref          #97.#99       // java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+  #101 = Utf8               java/io/FileReader
+  #102 = Class              #101          // java/io/FileReader
+  #103 = Utf8               (Ljava/io/File;)V
+  #104 = NameAndType        #23:#103      // "<init>":(Ljava/io/File;)V
+  #105 = Methodref          #102.#104     // java/io/FileReader."<init>":(Ljava/io/File;)V
+  #106 = Utf8               (Ljava/io/Reader;)V
+  #107 = NameAndType        #73:#106      // load:(Ljava/io/Reader;)V
+  #108 = Methodref          #59.#107      // java/util/Properties.load:(Ljava/io/Reader;)V
+  #109 = Utf8               entrySet
+  #110 = Utf8               ()Ljava/util/Set;
+  #111 = NameAndType        #109:#110     // entrySet:()Ljava/util/Set;
+  #112 = Methodref          #59.#111      // java/util/Properties.entrySet:()Ljava/util/Set;
+  #113 = Utf8               java/util/Set
+  #114 = Class              #113          // java/util/Set
+  #115 = Utf8               iterator
+  #116 = Utf8               ()Ljava/util/Iterator;
+  #117 = NameAndType        #115:#116     // iterator:()Ljava/util/Iterator;
+  #118 = InterfaceMethodref #114.#117     // java/util/Set.iterator:()Ljava/util/Iterator;
+  #119 = Utf8               java/util/Iterator
+  #120 = Class              #119          // java/util/Iterator
+  #121 = Utf8               hasNext
+  #122 = NameAndType        #121:#55      // hasNext:()Z
+  #123 = InterfaceMethodref #120.#122     // java/util/Iterator.hasNext:()Z
+  #124 = Utf8               next
+  #125 = Utf8               ()Ljava/lang/Object;
+  #126 = NameAndType        #124:#125     // next:()Ljava/lang/Object;
+  #127 = InterfaceMethodref #120.#126     // java/util/Iterator.next:()Ljava/lang/Object;
+  #128 = Utf8               getKey
+  #129 = NameAndType        #128:#125     // getKey:()Ljava/lang/Object;
+  #130 = InterfaceMethodref #7.#129       // java/util/Map$Entry.getKey:()Ljava/lang/Object;
+  #131 = Utf8               java/lang/String
+  #132 = Class              #131          // java/lang/String
+  #133 = Utf8               getValue
+  #134 = NameAndType        #133:#125     // getValue:()Ljava/lang/Object;
+  #135 = InterfaceMethodref #7.#134       // java/util/Map$Entry.getValue:()Ljava/lang/Object;
+  #136 = Utf8               setProperty
+  #137 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #138 = NameAndType        #136:#137     // setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #139 = Methodref          #36.#138      // java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #140 = Utf8               java.class.loader
+  #141 = String             #140          // java.class.loader
+  #142 = Utf8               getProperty
+  #143 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #144 = NameAndType        #142:#143     // getProperty:(Ljava/lang/String;)Ljava/lang/String;
+  #145 = Methodref          #36.#144      // java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+  #146 = Utf8               rfb.skipClassLoaderCheck
+  #147 = String             #146          // rfb.skipClassLoaderCheck
+  #148 = Utf8               true
+  #149 = String             #148          // true
+  #150 = Utf8               java.util.logging.manager
+  #151 = String             #150          // java.util.logging.manager
+  #152 = Utf8               io.github.crucible.JulLogManager
+  #153 = String             #152          // io.github.crucible.JulLogManager
+  #154 = Utf8               crucible.skipFixClasspath
+  #155 = String             #154          // crucible.skipFixClasspath
+  #156 = Utf8               java/lang/Boolean
+  #157 = Class              #156          // java/lang/Boolean
+  #158 = Utf8               getBoolean
+  #159 = Utf8               (Ljava/lang/String;)Z
+  #160 = NameAndType        #158:#159     // getBoolean:(Ljava/lang/String;)Z
+  #161 = Methodref          #157.#160     // java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+  #162 = Utf8               fixClasspathProperty
+  #163 = NameAndType        #162:#24      // fixClasspathProperty:()V
+  #164 = Methodref          #2.#163       // io/github/crucible/bootstrap/CrucibleServerMainHook.fixClasspathProperty:()V
+  #165 = Utf8               verifyLibraries
+  #166 = NameAndType        #165:#55      // verifyLibraries:()Z
+  #167 = Methodref          #2.#166       // io/github/crucible/bootstrap/CrucibleServerMainHook.verifyLibraries:()Z
+  #168 = Utf8               setupLibraries
+  #169 = NameAndType        #168:#24      // setupLibraries:()V
+  #170 = Methodref          #2.#169       // io/github/crucible/bootstrap/CrucibleServerMainHook.setupLibraries:()V
+  #171 = Utf8               [Crucible] Crucible installed! A restart is required to be able to boot.
+  #172 = String             #171          // [Crucible] Crucible installed! A restart is required to be able to boot.
+  #173 = Utf8               exit
+  #174 = Utf8               (I)V
+  #175 = NameAndType        #173:#174     // exit:(I)V
+  #176 = Methodref          #36.#175      // java/lang/System.exit:(I)V
+  #177 = Utf8               [Crucible] Everything in check, booting the server
+  #178 = String             #177          // [Crucible] Everything in check, booting the server
+  #179 = Utf8               e
+  #180 = Utf8               Ljava/io/IOException;
+  #181 = Utf8               internalProperties
+  #182 = Utf8               Ljava/util/Properties;
+  #183 = Utf8               entry
+  #184 = Utf8               Ljava/util/Map$Entry<Ljava/lang/Object;Ljava/lang/Object;>;
+  #185 = Utf8               Ljava/util/Map$Entry;
+  #186 = Utf8               args
+  #187 = Utf8               injectFile
+  #188 = Utf8               Ljava/io/File;
+  #189 = Utf8               propertiesToInject
+  #190 = Utf8               serverMain
+  #191 = Utf8               crucible.i.know.what.i.am.doing.please.crash.the.server
+  #192 = String             #191          // crucible.i.know.what.i.am.doing.please.crash.the.server
+  #193 = Utf8               parseBoolean
+  #194 = NameAndType        #193:#159     // parseBoolean:(Ljava/lang/String;)Z
+  #195 = Methodref          #157.#194     // java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+  #196 = Utf8               crucible.i.know.what.i.am.doing.please.crash.the.server=true! If you say so, crashing the server as you asked!
+  #197 = String             #196          // crucible.i.know.what.i.am.doing.please.crash.the.server=true! If you say so, crashing the server as you asked!
+  #198 = Methodref          #97.#52       // java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+  #199 = Utf8               java/security/NoSuchAlgorithmException
+  #200 = Class              #199          // java/security/NoSuchAlgorithmException
+  #201 = Utf8               crucible.skipLibraryVerification
+  #202 = String             #201          // crucible.skipLibraryVerification
+  #203 = Utf8               [Crucible] Skipping library integrity verification
+  #204 = String             #203          // [Crucible] Skipping library integrity verification
+  #205 = NameAndType        #18:#19       // LIBRARY_ROOT:Ljava/nio/file/Path;
+  #206 = Fieldref           #2.#205       // io/github/crucible/bootstrap/CrucibleServerMainHook.LIBRARY_ROOT:Ljava/nio/file/Path;
+  #207 = Utf8               java/nio/file/LinkOption
+  #208 = Class              #207          // java/nio/file/LinkOption
+  #209 = Utf8               isDirectory
+  #210 = Utf8               (Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+  #211 = NameAndType        #209:#210     // isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+  #212 = Methodref          #84.#211      // java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+  #213 = Utf8               io/github/crucible/bootstrap/CrucibleMetadata
+  #214 = Class              #213          // io/github/crucible/bootstrap/CrucibleMetadata
+  #215 = Utf8               NEEDED_LIBRARIES
+  #216 = NameAndType        #215:#17      // NEEDED_LIBRARIES:[Ljava/lang/String;
+  #217 = Fieldref           #214.#216     // io/github/crucible/bootstrap/CrucibleMetadata.NEEDED_LIBRARIES:[Ljava/lang/String;
+  #218 = Utf8               io/github/crucible/bootstrap/LibraryManager
+  #219 = Class              #218          // io/github/crucible/bootstrap/LibraryManager
+  #220 = Utf8               checkIntegrity
+  #221 = Utf8               (Ljava/nio/file/Path;[Ljava/lang/String;)Z
+  #222 = NameAndType        #220:#221     // checkIntegrity:(Ljava/nio/file/Path;[Ljava/lang/String;)Z
+  #223 = Methodref          #219.#222     // io/github/crucible/bootstrap/LibraryManager.checkIntegrity:(Ljava/nio/file/Path;[Ljava/lang/String;)Z
+  #224 = Utf8               java/lang/InterruptedException
+  #225 = Class              #224          // java/lang/InterruptedException
+  #226 = Utf8               [Crucible] Setting up server libraries, it may take a few minutes
+  #227 = String             #226          // [Crucible] Setting up server libraries, it may take a few minutes
+  #228 = NameAndType        #54:#210      // exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+  #229 = Methodref          #84.#228      // java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+  #230 = Utf8               java/lang/IllegalStateException
+  #231 = Class              #230          // java/lang/IllegalStateException
+  #232 = Utf8               Library root '%s' is a file, aborting startup!
+  #233 = String             #232          // Library root '%s' is a file, aborting startup!
+  #234 = Utf8               java/nio/file/Path
+  #235 = Class              #234          // java/nio/file/Path
+  #236 = Utf8               toAbsolutePath
+  #237 = NameAndType        #236:#78      // toAbsolutePath:()Ljava/nio/file/Path;
+  #238 = InterfaceMethodref #235.#237     // java/nio/file/Path.toAbsolutePath:()Ljava/nio/file/Path;
+  #239 = Utf8               format
+  #240 = Utf8               (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  #241 = NameAndType        #239:#240     // format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  #242 = Methodref          #132.#241     // java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  #243 = Methodref          #231.#52      // java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+  #244 = Utf8               crucible.libraryRepos
+  #245 = String             #244          // crucible.libraryRepos
+  #246 = Utf8
+  #247 = String             #246          //
+  #248 = NameAndType        #142:#137     // getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #249 = Methodref          #36.#248      // java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #250 = Utf8
+  #251 = String             #250          //
+  #252 = Utf8               split
+  #253 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #254 = NameAndType        #252:#253     // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #255 = Methodref          #132.#254     // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+  #256 = Utf8               java/util/ArrayList
+  #257 = Class              #256          // java/util/ArrayList
+  #258 = Methodref          #257.#25      // java/util/ArrayList."<init>":()V
+  #259 = NameAndType        #16:#17       // REPOS:[Ljava/lang/String;
+  #260 = Fieldref           #2.#259       // io/github/crucible/bootstrap/CrucibleServerMainHook.REPOS:[Ljava/lang/String;
+  #261 = Utf8               java/util/Arrays
+  #262 = Class              #261          // java/util/Arrays
+  #263 = Utf8               asList
+  #264 = Utf8               ([Ljava/lang/Object;)Ljava/util/List;
+  #265 = NameAndType        #263:#264     // asList:([Ljava/lang/Object;)Ljava/util/List;
+  #266 = Methodref          #262.#265     // java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+  #267 = Utf8               java/util/List
+  #268 = Class              #267          // java/util/List
+  #269 = InterfaceMethodref #268.#117     // java/util/List.iterator:()Ljava/util/Iterator;
+  #270 = Utf8               isEmpty
+  #271 = NameAndType        #270:#55      // isEmpty:()Z
+  #272 = Methodref          #132.#271     // java/lang/String.isEmpty:()Z
+  #273 = Utf8               add
+  #274 = Utf8               (Ljava/lang/Object;)Z
+  #275 = NameAndType        #273:#274     // add:(Ljava/lang/Object;)Z
+  #276 = InterfaceMethodref #268.#275     // java/util/List.add:(Ljava/lang/Object;)Z
+  #277 = Utf8               toArray
+  #278 = Utf8               ([Ljava/lang/Object;)[Ljava/lang/Object;
+  #279 = NameAndType        #277:#278     // toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+  #280 = InterfaceMethodref #268.#279     // java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+  #281 = Utf8               downloadMavenLibraries
+  #282 = Utf8               (Ljava/nio/file/Path;[Ljava/lang/String;[Ljava/lang/String;)V
+  #283 = NameAndType        #281:#282     // downloadMavenLibraries:(Ljava/nio/file/Path;[Ljava/lang/String;[Ljava/lang/String;)V
+  #284 = Methodref          #219.#283     // io/github/crucible/bootstrap/LibraryManager.downloadMavenLibraries:(Ljava/nio/file/Path;[Ljava/lang/String;[Ljava/lang/String;)V
+  #285 = Utf8               s
+  #286 = Utf8               Ljava/lang/String;
+  #287 = Utf8               strings
+  #288 = Utf8               userDefinedRepos
+  #289 = Utf8               list
+  #290 = Utf8               Ljava/util/List<Ljava/lang/String;>;
+  #291 = Utf8               Ljava/util/List;
+  #292 = Utf8               java/lang/Throwable
+  #293 = Class              #292          // java/lang/Throwable
+  #294 = Utf8               java.class.path
+  #295 = String             #294          // java.class.path
+  #296 = Utf8               pathSeparator
+  #297 = NameAndType        #296:#286     // pathSeparator:Ljava/lang/String;
+  #298 = Fieldref           #49.#297      // java/io/File.pathSeparator:Ljava/lang/String;
+  #299 = Utf8               getProtectionDomain
+  #300 = Utf8               ()Ljava/security/ProtectionDomain;
+  #301 = NameAndType        #299:#300     // getProtectionDomain:()Ljava/security/ProtectionDomain;
+  #302 = Methodref          #62.#301      // java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+  #303 = Utf8               java/security/ProtectionDomain
+  #304 = Class              #303          // java/security/ProtectionDomain
+  #305 = Utf8               getCodeSource
+  #306 = Utf8               ()Ljava/security/CodeSource;
+  #307 = NameAndType        #305:#306     // getCodeSource:()Ljava/security/CodeSource;
+  #308 = Methodref          #304.#307     // java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+  #309 = Utf8               java/security/CodeSource
+  #310 = Class              #309          // java/security/CodeSource
+  #311 = Utf8               getLocation
+  #312 = Utf8               ()Ljava/net/URL;
+  #313 = NameAndType        #311:#312     // getLocation:()Ljava/net/URL;
+  #314 = Methodref          #310.#313     // java/security/CodeSource.getLocation:()Ljava/net/URL;
+  #315 = Utf8               java/net/URL
+  #316 = Class              #315          // java/net/URL
+  #317 = Utf8               toString
+  #318 = Utf8               ()Ljava/lang/String;
+  #319 = NameAndType        #317:#318     // toString:()Ljava/lang/String;
+  #320 = Methodref          #316.#319     // java/net/URL.toString:()Ljava/lang/String;
+  #321 = Utf8               java/util/Locale
+  #322 = Class              #321          // java/util/Locale
+  #323 = Utf8               ROOT
+  #324 = Utf8               Ljava/util/Locale;
+  #325 = NameAndType        #323:#324     // ROOT:Ljava/util/Locale;
+  #326 = Fieldref           #322.#325     // java/util/Locale.ROOT:Ljava/util/Locale;
+  #327 = Utf8               toLowerCase
+  #328 = Utf8               (Ljava/util/Locale;)Ljava/lang/String;
+  #329 = NameAndType        #327:#328     // toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+  #330 = Methodref          #132.#329     // java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+  #331 = Utf8               .jar
+  #332 = String             #331          // .jar
+  #333 = Utf8               endsWith
+  #334 = NameAndType        #333:#159     // endsWith:(Ljava/lang/String;)Z
+  #335 = Methodref          #132.#334     // java/lang/String.endsWith:(Ljava/lang/String;)Z
+  #336 = Utf8               java/util/jar/JarInputStream
+  #337 = Class              #336          // java/util/jar/JarInputStream
+  #338 = Utf8               openStream
+  #339 = Utf8               ()Ljava/io/InputStream;
+  #340 = NameAndType        #338:#339     // openStream:()Ljava/io/InputStream;
+  #341 = Methodref          #316.#340     // java/net/URL.openStream:()Ljava/io/InputStream;
+  #342 = NameAndType        #23:#74       // "<init>":(Ljava/io/InputStream;)V
+  #343 = Methodref          #337.#342     // java/util/jar/JarInputStream."<init>":(Ljava/io/InputStream;)V
+  #344 = Utf8               getManifest
+  #345 = Utf8               ()Ljava/util/jar/Manifest;
+  #346 = NameAndType        #344:#345     // getManifest:()Ljava/util/jar/Manifest;
+  #347 = Methodref          #337.#346     // java/util/jar/JarInputStream.getManifest:()Ljava/util/jar/Manifest;
+  #348 = Utf8               java/util/jar/Manifest
+  #349 = Class              #348          // java/util/jar/Manifest
+  #350 = Utf8               getMainAttributes
+  #351 = Utf8               ()Ljava/util/jar/Attributes;
+  #352 = NameAndType        #350:#351     // getMainAttributes:()Ljava/util/jar/Attributes;
+  #353 = Methodref          #349.#352     // java/util/jar/Manifest.getMainAttributes:()Ljava/util/jar/Attributes;
+  #354 = Utf8               Class-Path
+  #355 = String             #354          // Class-Path
+  #356 = Methodref          #12.#52       // java/util/jar/Attributes$Name."<init>":(Ljava/lang/String;)V
+  #357 = Utf8               get
+  #358 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #359 = NameAndType        #357:#358     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #360 = Methodref          #14.#359      // java/util/jar/Attributes.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #361 = Utf8               toURI
+  #362 = Utf8               ()Ljava/net/URI;
+  #363 = NameAndType        #361:#362     // toURI:()Ljava/net/URI;
+  #364 = Methodref          #316.#363     // java/net/URL.toURI:()Ljava/net/URI;
+  #365 = Utf8               java/nio/file/Paths
+  #366 = Class              #365          // java/nio/file/Paths
+  #367 = Utf8               (Ljava/net/URI;)Ljava/nio/file/Path;
+  #368 = NameAndType        #357:#367     // get:(Ljava/net/URI;)Ljava/nio/file/Path;
+  #369 = Methodref          #366.#368     // java/nio/file/Paths.get:(Ljava/net/URI;)Ljava/nio/file/Path;
+  #370 = Utf8               getParent
+  #371 = NameAndType        #370:#78      // getParent:()Ljava/nio/file/Path;
+  #372 = InterfaceMethodref #235.#371     // java/nio/file/Path.getParent:()Ljava/nio/file/Path;
+  #373 = Utf8               java/util/HashSet
+  #374 = Class              #373          // java/util/HashSet
+  #375 = Methodref          #374.#25      // java/util/HashSet."<init>":()V
+  #376 = Utf8               java/util/Collections
+  #377 = Class              #376          // java/util/Collections
+  #378 = Utf8               addAll
+  #379 = Utf8               (Ljava/util/Collection;[Ljava/lang/Object;)Z
+  #380 = NameAndType        #378:#379     // addAll:(Ljava/util/Collection;[Ljava/lang/Object;)Z
+  #381 = Methodref          #377.#380     // java/util/Collections.addAll:(Ljava/util/Collection;[Ljava/lang/Object;)Z
+  #382 = NameAndType        #23:#174      // "<init>":(I)V
+  #383 = Methodref          #257.#382     // java/util/ArrayList."<init>":(I)V
+  #384 = Utf8               resolve
+  #385 = Utf8               (Ljava/lang/String;)Ljava/nio/file/Path;
+  #386 = NameAndType        #384:#385     // resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+  #387 = InterfaceMethodref #235.#386     // java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+  #388 = InterfaceMethodref #235.#319     // java/nio/file/Path.toString:()Ljava/lang/String;
+  #389 = Utf8               contains
+  #390 = NameAndType        #389:#274     // contains:(Ljava/lang/Object;)Z
+  #391 = InterfaceMethodref #114.#390     // java/util/Set.contains:(Ljava/lang/Object;)Z
+  #392 = Utf8               join
+  #393 = Utf8               (Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+  #394 = NameAndType        #392:#393     // join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+  #395 = Methodref          #132.#394     // java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+  #396 = Utf8               close
+  #397 = NameAndType        #396:#24      // close:()V
+  #398 = Methodref          #337.#397     // java/util/jar/JarInputStream.close:()V
+  #399 = Utf8               addSuppressed
+  #400 = NameAndType        #399:#98      // addSuppressed:(Ljava/lang/Throwable;)V
+  #401 = Methodref          #293.#400     // java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+  #402 = Utf8               printStackTrace
+  #403 = NameAndType        #402:#24      // printStackTrace:()V
+  #404 = Methodref          #293.#403     // java/lang/Throwable.printStackTrace:()V
+  #405 = Utf8               manifest
+  #406 = Utf8               Ljava/util/jar/Manifest;
+  #407 = Utf8               classPathFromManifest
+  #408 = Utf8               internalClasspath
+  #409 = Utf8               jarFolder
+  #410 = Utf8               set
+  #411 = Utf8               Ljava/util/Set<Ljava/lang/String;>;
+  #412 = Utf8               Ljava/util/Set;
+  #413 = Utf8               allClasspath
+  #414 = Utf8               input
+  #415 = Utf8               Ljava/util/jar/JarInputStream;
+  #416 = Utf8               Ljava/lang/Throwable;
+  #417 = Utf8               classpath
+  #418 = Utf8               location
+  #419 = Utf8               Ljava/net/URL;
+  #420 = Utf8               restoreStreams
+  #421 = NameAndType        #20:#21       // originalOut:Ljava/io/PrintStream;
+  #422 = Fieldref           #2.#421       // io/github/crucible/bootstrap/CrucibleServerMainHook.originalOut:Ljava/io/PrintStream;
+  #423 = Utf8               setOut
+  #424 = Utf8               (Ljava/io/PrintStream;)V
+  #425 = NameAndType        #423:#424     // setOut:(Ljava/io/PrintStream;)V
+  #426 = Methodref          #36.#425      // java/lang/System.setOut:(Ljava/io/PrintStream;)V
+  #427 = NameAndType        #22:#21       // originalErr:Ljava/io/PrintStream;
+  #428 = Fieldref           #2.#427       // io/github/crucible/bootstrap/CrucibleServerMainHook.originalErr:Ljava/io/PrintStream;
+  #429 = Utf8               setErr
+  #430 = NameAndType        #429:#424     // setErr:(Ljava/io/PrintStream;)V
+  #431 = Methodref          #36.#430      // java/lang/System.setErr:(Ljava/io/PrintStream;)V
+  #432 = Utf8               <clinit>
+  #433 = Utf8               https://github.com/juanmuscaria/maven/raw/master/
+  #434 = String             #433          // https://github.com/juanmuscaria/maven/raw/master/
+  #435 = Utf8               https://github.com/juanmuscaria/maven/raw/master/ThermosLibs/
+  #436 = String             #435          // https://github.com/juanmuscaria/maven/raw/master/ThermosLibs/
+  #437 = Utf8               https://maven.minecraftforge.net/
+  #438 = String             #437          // https://maven.minecraftforge.net/
+  #439 = Utf8               https://libraries.minecraft.net/
+  #440 = String             #439          // https://libraries.minecraft.net/
+  #441 = Utf8               https://repo.maven.apache.org/maven2/
+  #442 = String             #441          // https://repo.maven.apache.org/maven2/
+  #443 = Utf8               https://nexus.gtnewhorizons.com/repository/public/
+  #444 = String             #443          // https://nexus.gtnewhorizons.com/repository/public/
+  #445 = Fieldref           #219.#205     // io/github/crucible/bootstrap/LibraryManager.LIBRARY_ROOT:Ljava/nio/file/Path;
+  #446 = Utf8               err
+  #447 = NameAndType        #446:#21      // err:Ljava/io/PrintStream;
+  #448 = Fieldref           #36.#447      // java/lang/System.err:Ljava/io/PrintStream;
+  #449 = Utf8               Code
+  #450 = Utf8               LineNumberTable
+  #451 = Utf8               LocalVariableTable
+  #452 = Utf8               StackMapTable
+  #453 = Utf8               LocalVariableTypeTable
+  #454 = Utf8               Exceptions
+  #455 = Utf8               InnerClasses
+  #456 = Utf8               SourceFile
+{
+  private static final java.lang.String[] REPOS;
+    descriptor: [Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.nio.file.Path LIBRARY_ROOT;
+    descriptor: Ljava/nio/file/Path;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public static final java.io.PrintStream originalOut;
+    descriptor: Ljava/io/PrintStream;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final java.io.PrintStream originalErr;
+    descriptor: Ljava/io/PrintStream;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public io.github.crucible.bootstrap.CrucibleServerMainHook();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 23: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lio/github/crucible/bootstrap/CrucibleServerMainHook;
+
+  public static void relaunchMain(java.lang.String[]) throws java.lang.Exception;
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=5, args_size=1
+         0: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: ldc           #41                 // String [Crucible] Running pre-launch tweaks
+         5: invokevirtual #47                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         8: new           #49                 // class java/io/File
+        11: dup
+        12: ldc           #51                 // String inject.properties
+        14: invokespecial #53                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        17: astore_1
+        18: aload_1
+        19: invokevirtual #57                 // Method java/io/File.exists:()Z
+        22: ifne          77
+        25: new           #59                 // class java/util/Properties
+        28: dup
+        29: invokespecial #60                 // Method java/util/Properties."<init>":()V
+        32: astore_2
+        33: aload_2
+        34: ldc           #2                  // class io/github/crucible/bootstrap/CrucibleServerMainHook
+        36: invokevirtual #66                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        39: ldc           #51                 // String inject.properties
+        41: invokevirtual #72                 // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+        44: invokevirtual #76                 // Method java/util/Properties.load:(Ljava/io/InputStream;)V
+        47: aload_2
+        48: aload_1
+        49: invokevirtual #80                 // Method java/io/File.toPath:()Ljava/nio/file/Path;
+        52: iconst_0
+        53: anewarray     #82                 // class java/nio/file/OpenOption
+        56: invokestatic  #88                 // Method java/nio/file/Files.newOutputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+        59: ldc           #90                 // String All properties in this file will be injected into System Properties before the server starts. Useful for shared hostings
+        61: invokevirtual #94                 // Method java/util/Properties.store:(Ljava/io/OutputStream;Ljava/lang/String;)V
+        64: goto          77
+        67: astore_3
+        68: new           #97                 // class java/lang/RuntimeException
+        71: dup
+        72: aload_3
+        73: invokespecial #100                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        76: athrow
+        77: new           #59                 // class java/util/Properties
+        80: dup
+        81: invokespecial #60                 // Method java/util/Properties."<init>":()V
+        84: astore_2
+        85: aload_2
+        86: new           #102                // class java/io/FileReader
+        89: dup
+        90: aload_1
+        91: invokespecial #105                // Method java/io/FileReader."<init>":(Ljava/io/File;)V
+        94: invokevirtual #108                // Method java/util/Properties.load:(Ljava/io/Reader;)V
+        97: goto          110
+       100: astore_3
+       101: new           #97                 // class java/lang/RuntimeException
+       104: dup
+       105: aload_3
+       106: invokespecial #100                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       109: athrow
+       110: aload_2
+       111: invokevirtual #112                // Method java/util/Properties.entrySet:()Ljava/util/Set;
+       114: invokeinterface #118,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       119: astore_3
+       120: aload_3
+       121: invokeinterface #123,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       126: ifeq          167
+       129: aload_3
+       130: invokeinterface #127,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       135: checkcast     #7                  // class java/util/Map$Entry
+       138: astore        4
+       140: aload         4
+       142: invokeinterface #130,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       147: checkcast     #132                // class java/lang/String
+       150: aload         4
+       152: invokeinterface #135,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       157: checkcast     #132                // class java/lang/String
+       160: invokestatic  #139                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       163: pop
+       164: goto          120
+       167: ldc           #141                // String java.class.loader
+       169: invokestatic  #145                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       172: ifnonnull     183
+       175: ldc           #147                // String rfb.skipClassLoaderCheck
+       177: ldc           #149                // String true
+       179: invokestatic  #139                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       182: pop
+       183: ldc           #151                // String java.util.logging.manager
+       185: ldc           #153                // String io.github.crucible.JulLogManager
+       187: invokestatic  #139                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       190: pop
+       191: ldc           #155                // String crucible.skipFixClasspath
+       193: invokestatic  #161                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+       196: ifne          202
+       199: invokestatic  #164                // Method fixClasspathProperty:()V
+       202: invokestatic  #167                // Method verifyLibraries:()Z
+       205: ifne          226
+       208: invokestatic  #170                // Method setupLibraries:()V
+       211: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       214: ldc           #172                // String [Crucible] Crucible installed! A restart is required to be able to boot.
+       216: invokevirtual #47                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       219: iconst_0
+       220: invokestatic  #176                // Method java/lang/System.exit:(I)V
+       223: goto          234
+       226: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       229: ldc           #178                // String [Crucible] Everything in check, booting the server
+       231: invokevirtual #47                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       234: return
+      Exception table:
+         from    to  target type
+            33    64    67   Class java/io/IOException
+            85    97   100   Class java/io/IOException
+      StackMapTable: number_of_entries = 10
+        frame_type = 255 /* full_frame */
+          offset_delta = 67
+          locals = [ class "[Ljava/lang/String;", class java/io/File, class java/util/Properties ]
+          stack = [ class java/io/IOException ]
+        frame_type = 250 /* chop */
+          offset_delta = 9
+        frame_type = 255 /* full_frame */
+          offset_delta = 22
+          locals = [ class "[Ljava/lang/String;", class java/io/File, class java/util/Properties ]
+          stack = [ class java/io/IOException ]
+        frame_type = 9 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 9
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 46
+        frame_type = 15 /* same */
+        frame_type = 18 /* same */
+        frame_type = 23 /* same */
+        frame_type = 7 /* same */
+      LineNumberTable:
+        line 37: 0
+        line 39: 8
+        line 40: 18
+        line 41: 25
+        line 43: 33
+        line 44: 47
+        line 48: 64
+        line 46: 67
+        line 47: 68
+        line 50: 77
+        line 52: 85
+        line 55: 97
+        line 53: 100
+        line 54: 101
+        line 57: 110
+        line 58: 140
+        line 59: 164
+        line 61: 167
+        line 62: 175
+        line 64: 183
+        line 65: 191
+        line 66: 199
+        line 69: 202
+        line 70: 208
+        line 71: 211
+        line 72: 219
+        line 74: 226
+        line 76: 234
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           68       9     3     e   Ljava/io/IOException;
+           33      44     2 internalProperties   Ljava/util/Properties;
+          101       9     3     e   Ljava/io/IOException;
+          140      24     4 entry   Ljava/util/Map$Entry;
+            0     235     0  args   [Ljava/lang/String;
+           18     217     1 injectFile   Ljava/io/File;
+           85     150     2 propertiesToInject   Ljava/util/Properties;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+          140      24     4 entry   Ljava/util/Map$Entry<Ljava/lang/Object;Ljava/lang/Object;>;
+    Exceptions:
+      throws java.lang.Exception
+
+  public static void serverMain(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: ldc           #192                // String crucible.i.know.what.i.am.doing.please.crash.the.server
+         2: invokestatic  #145                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         5: invokestatic  #195                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+         8: ifeq          21
+        11: new           #97                 // class java/lang/RuntimeException
+        14: dup
+        15: ldc           #197                // String crucible.i.know.what.i.am.doing.please.crash.the.server=true! If you say so, crashing the server as you asked!
+        17: invokespecial #198                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        20: athrow
+        21: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 21 /* same */
+      LineNumberTable:
+        line 80: 0
+        line 81: 11
+        line 82: 21
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  args   [Ljava/lang/String;
+
+  private static boolean verifyLibraries() throws java.io.IOException, java.security.NoSuchAlgorithmException;
+    descriptor: ()Z
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc           #202                // String crucible.skipLibraryVerification
+         2: invokestatic  #145                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         5: invokestatic  #195                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+         8: ifeq          21
+        11: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        14: ldc           #204                // String [Crucible] Skipping library integrity verification
+        16: invokevirtual #47                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        19: iconst_1
+        20: ireturn
+        21: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        24: iconst_0
+        25: anewarray     #208                // class java/nio/file/LinkOption
+        28: invokestatic  #212                // Method java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+        31: ifne          36
+        34: iconst_0
+        35: ireturn
+        36: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        39: getstatic     #217                // Field io/github/crucible/bootstrap/CrucibleMetadata.NEEDED_LIBRARIES:[Ljava/lang/String;
+        42: invokestatic  #223                // Method io/github/crucible/bootstrap/LibraryManager.checkIntegrity:(Ljava/nio/file/Path;[Ljava/lang/String;)Z
+        45: ireturn
+      StackMapTable: number_of_entries = 2
+        frame_type = 21 /* same */
+        frame_type = 14 /* same */
+      LineNumberTable:
+        line 85: 0
+        line 86: 11
+        line 87: 19
+        line 89: 21
+        line 90: 34
+        line 92: 36
+    Exceptions:
+      throws java.io.IOException, java.security.NoSuchAlgorithmException
+
+  private static void setupLibraries() throws java.lang.InterruptedException;
+    descriptor: ()V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=7, locals=8, args_size=0
+         0: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: ldc           #227                // String [Crucible] Setting up server libraries, it may take a few minutes
+         5: invokevirtual #47                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         8: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        11: iconst_0
+        12: anewarray     #208                // class java/nio/file/LinkOption
+        15: invokestatic  #229                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+        18: ifeq          62
+        21: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        24: iconst_0
+        25: anewarray     #208                // class java/nio/file/LinkOption
+        28: invokestatic  #212                // Method java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+        31: ifne          62
+        34: new           #231                // class java/lang/IllegalStateException
+        37: dup
+        38: ldc           #233                // String Library root '%s' is a file, aborting startup!
+        40: iconst_1
+        41: anewarray     #4                  // class java/lang/Object
+        44: dup
+        45: iconst_0
+        46: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        49: invokeinterface #238,  1          // InterfaceMethod java/nio/file/Path.toAbsolutePath:()Ljava/nio/file/Path;
+        54: aastore
+        55: invokestatic  #242                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        58: invokespecial #243                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        61: athrow
+        62: ldc           #245                // String crucible.libraryRepos
+        64: ldc           #247                // String
+        66: invokestatic  #249                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        69: ldc           #251                // String
+        71: invokevirtual #255                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        74: astore_0
+        75: new           #257                // class java/util/ArrayList
+        78: dup
+        79: invokespecial #258                // Method java/util/ArrayList."<init>":()V
+        82: astore_1
+        83: iconst_2
+        84: anewarray     #95                 // class "[Ljava/lang/String;"
+        87: dup
+        88: iconst_0
+        89: getstatic     #260                // Field REPOS:[Ljava/lang/String;
+        92: aastore
+        93: dup
+        94: iconst_1
+        95: aload_0
+        96: aastore
+        97: invokestatic  #266                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       100: invokeinterface #269,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       105: astore_2
+       106: aload_2
+       107: invokeinterface #123,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       112: ifeq          176
+       115: aload_2
+       116: invokeinterface #127,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       121: checkcast     #95                 // class "[Ljava/lang/String;"
+       124: astore_3
+       125: aload_3
+       126: astore        4
+       128: aload         4
+       130: arraylength
+       131: istore        5
+       133: iconst_0
+       134: istore        6
+       136: iload         6
+       138: iload         5
+       140: if_icmpge     173
+       143: aload         4
+       145: iload         6
+       147: aaload
+       148: astore        7
+       150: aload         7
+       152: invokevirtual #272                // Method java/lang/String.isEmpty:()Z
+       155: ifne          167
+       158: aload_1
+       159: aload         7
+       161: invokeinterface #276,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       166: pop
+       167: iinc          6, 1
+       170: goto          136
+       173: goto          106
+       176: getstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+       179: aload_1
+       180: iconst_0
+       181: anewarray     #132                // class java/lang/String
+       184: invokeinterface #280,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+       189: checkcast     #95                 // class "[Ljava/lang/String;"
+       192: getstatic     #217                // Field io/github/crucible/bootstrap/CrucibleMetadata.NEEDED_LIBRARIES:[Ljava/lang/String;
+       195: invokestatic  #284                // Method io/github/crucible/bootstrap/LibraryManager.downloadMavenLibraries:(Ljava/nio/file/Path;[Ljava/lang/String;[Ljava/lang/String;)V
+       198: return
+      StackMapTable: number_of_entries = 6
+        frame_type = 62 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 43
+          locals = [ class "[Ljava/lang/String;", class java/util/List, class java/util/Iterator ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 29
+          locals = [ class "[Ljava/lang/String;", class java/util/List, class java/util/Iterator, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int, int ]
+          stack = []
+        frame_type = 30 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 5
+          locals = [ class "[Ljava/lang/String;", class java/util/List, class java/util/Iterator ]
+          stack = []
+        frame_type = 250 /* chop */
+          offset_delta = 2
+      LineNumberTable:
+        line 96: 0
+        line 97: 8
+        line 98: 34
+        line 101: 62
+        line 103: 75
+        line 104: 83
+        line 105: 125
+        line 106: 150
+        line 107: 158
+        line 105: 167
+        line 110: 173
+        line 111: 176
+        line 112: 198
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          150      17     7     s   Ljava/lang/String;
+          125      48     3 strings   [Ljava/lang/String;
+           75     124     0 userDefinedRepos   [Ljava/lang/String;
+           83     116     1  list   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           83     116     1  list   Ljava/util/List<Ljava/lang/String;>;
+    Exceptions:
+      throws java.lang.InterruptedException
+
+  private static void fixClasspathProperty();
+    descriptor: ()V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=17, args_size=0
+         0: ldc_w         #295                // String java.class.path
+         3: invokestatic  #145                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         6: getstatic     #298                // Field java/io/File.pathSeparator:Ljava/lang/String;
+         9: invokevirtual #255                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        12: astore_0
+        13: ldc           #2                  // class io/github/crucible/bootstrap/CrucibleServerMainHook
+        15: invokevirtual #302                // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+        18: invokevirtual #308                // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+        21: invokevirtual #314                // Method java/security/CodeSource.getLocation:()Ljava/net/URL;
+        24: astore_1
+        25: aload_1
+        26: ifnull        48
+        29: aload_1
+        30: invokevirtual #320                // Method java/net/URL.toString:()Ljava/lang/String;
+        33: getstatic     #326                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+        36: invokevirtual #330                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        39: ldc_w         #332                // String .jar
+        42: invokevirtual #335                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        45: ifne          49
+        48: return
+        49: new           #337                // class java/util/jar/JarInputStream
+        52: dup
+        53: aload_1
+        54: invokevirtual #341                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        57: invokespecial #343                // Method java/util/jar/JarInputStream."<init>":(Ljava/io/InputStream;)V
+        60: astore_2
+        61: aconst_null
+        62: astore_3
+        63: aload_2
+        64: invokevirtual #347                // Method java/util/jar/JarInputStream.getManifest:()Ljava/util/jar/Manifest;
+        67: astore        4
+        69: aload         4
+        71: invokevirtual #353                // Method java/util/jar/Manifest.getMainAttributes:()Ljava/util/jar/Attributes;
+        74: new           #12                 // class java/util/jar/Attributes$Name
+        77: dup
+        78: ldc_w         #355                // String Class-Path
+        81: invokespecial #356                // Method java/util/jar/Attributes$Name."<init>":(Ljava/lang/String;)V
+        84: invokevirtual #360                // Method java/util/jar/Attributes.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        87: checkcast     #132                // class java/lang/String
+        90: astore        5
+        92: aload         5
+        94: ldc           #251                // String
+        96: invokevirtual #255                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        99: astore        6
+       101: aload_1
+       102: invokevirtual #364                // Method java/net/URL.toURI:()Ljava/net/URI;
+       105: invokestatic  #369                // Method java/nio/file/Paths.get:(Ljava/net/URI;)Ljava/nio/file/Path;
+       108: invokeinterface #372,  1          // InterfaceMethod java/nio/file/Path.getParent:()Ljava/nio/file/Path;
+       113: astore        7
+       115: new           #374                // class java/util/HashSet
+       118: dup
+       119: invokespecial #375                // Method java/util/HashSet."<init>":()V
+       122: astore        8
+       124: aload         8
+       126: aload_0
+       127: invokestatic  #381                // Method java/util/Collections.addAll:(Ljava/util/Collection;[Ljava/lang/Object;)Z
+       130: pop
+       131: new           #257                // class java/util/ArrayList
+       134: dup
+       135: aload_0
+       136: arraylength
+       137: aload         6
+       139: arraylength
+       140: iadd
+       141: invokespecial #383                // Method java/util/ArrayList."<init>":(I)V
+       144: astore        9
+       146: aload         9
+       148: aload_0
+       149: invokestatic  #381                // Method java/util/Collections.addAll:(Ljava/util/Collection;[Ljava/lang/Object;)Z
+       152: pop
+       153: aload         6
+       155: astore        10
+       157: aload         10
+       159: arraylength
+       160: istore        11
+       162: iconst_0
+       163: istore        12
+       165: iload         12
+       167: iload         11
+       169: if_icmpge     223
+       172: aload         10
+       174: iload         12
+       176: aaload
+       177: astore        13
+       179: aload         7
+       181: aload         13
+       183: invokeinterface #387,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+       188: invokeinterface #388,  1          // InterfaceMethod java/nio/file/Path.toString:()Ljava/lang/String;
+       193: astore        14
+       195: aload         8
+       197: aload         14
+       199: invokeinterface #391,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       204: ifne          217
+       207: aload         9
+       209: aload         14
+       211: invokeinterface #276,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       216: pop
+       217: iinc          12, 1
+       220: goto          165
+       223: ldc_w         #295                // String java.class.path
+       226: getstatic     #298                // Field java/io/File.pathSeparator:Ljava/lang/String;
+       229: aload         9
+       231: invokestatic  #395                // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+       234: invokestatic  #139                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       237: pop
+       238: aload_2
+       239: ifnull        314
+       242: aload_3
+       243: ifnull        264
+       246: aload_2
+       247: invokevirtual #398                // Method java/util/jar/JarInputStream.close:()V
+       250: goto          314
+       253: astore        4
+       255: aload_3
+       256: aload         4
+       258: invokevirtual #401                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       261: goto          314
+       264: aload_2
+       265: invokevirtual #398                // Method java/util/jar/JarInputStream.close:()V
+       268: goto          314
+       271: astore        4
+       273: aload         4
+       275: astore_3
+       276: aload         4
+       278: athrow
+       279: astore        15
+       281: aload_2
+       282: ifnull        311
+       285: aload_3
+       286: ifnull        307
+       289: aload_2
+       290: invokevirtual #398                // Method java/util/jar/JarInputStream.close:()V
+       293: goto          311
+       296: astore        16
+       298: aload_3
+       299: aload         16
+       301: invokevirtual #401                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       304: goto          311
+       307: aload_2
+       308: invokevirtual #398                // Method java/util/jar/JarInputStream.close:()V
+       311: aload         15
+       313: athrow
+       314: goto          322
+       317: astore_2
+       318: aload_2
+       319: invokevirtual #404                // Method java/lang/Throwable.printStackTrace:()V
+       322: return
+      Exception table:
+         from    to  target type
+           246   250   253   Class java/lang/Throwable
+            63   238   271   Class java/lang/Throwable
+            63   238   279   any
+           289   293   296   Class java/lang/Throwable
+           271   281   279   any
+            49   314   317   Class java/lang/Throwable
+      StackMapTable: number_of_entries = 15
+        frame_type = 253 /* append */
+          offset_delta = 48
+          locals = [ class "[Ljava/lang/String;", class java/net/URL ]
+        frame_type = 0 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 115
+          locals = [ class "[Ljava/lang/String;", class java/net/URL, class java/util/jar/JarInputStream, class java/lang/Throwable, class java/util/jar/Manifest, class java/lang/String, class "[Ljava/lang/String;", class java/nio/file/Path, class java/util/Set, class java/util/List, class "[Ljava/lang/String;", int, int ]
+          stack = []
+        frame_type = 51 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 5
+        frame_type = 255 /* full_frame */
+          offset_delta = 29
+          locals = [ class "[Ljava/lang/String;", class java/net/URL, class java/util/jar/JarInputStream, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 10 /* same */
+        frame_type = 70 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 16
+          locals = [ class "[Ljava/lang/String;", class java/net/URL, class java/util/jar/JarInputStream, class java/lang/Throwable, top, top, top, top, top, top, top, top, top, top, top, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 10 /* same */
+        frame_type = 3 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class "[Ljava/lang/String;", class java/net/URL ]
+          stack = []
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 4 /* same */
+      LineNumberTable:
+        line 115: 0
+        line 116: 13
+        line 117: 25
+        line 118: 48
+        line 120: 49
+        line 121: 63
+        line 122: 69
+        line 123: 92
+        line 125: 101
+        line 126: 115
+        line 127: 124
+        line 128: 131
+        line 129: 146
+        line 130: 153
+        line 131: 179
+        line 132: 195
+        line 133: 207
+        line 130: 217
+        line 136: 223
+        line 137: 238
+        line 120: 271
+        line 137: 279
+        line 139: 314
+        line 137: 317
+        line 138: 318
+        line 140: 322
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          195      22    14 entry   Ljava/lang/String;
+          179      38    13     s   Ljava/lang/String;
+           69     169     4 manifest   Ljava/util/jar/Manifest;
+           92     146     5 classPathFromManifest   Ljava/lang/String;
+          101     137     6 internalClasspath   [Ljava/lang/String;
+          115     123     7 jarFolder   Ljava/nio/file/Path;
+          124     114     8   set   Ljava/util/Set;
+          146      92     9 allClasspath   Ljava/util/List;
+           61     253     2 input   Ljava/util/jar/JarInputStream;
+          318       4     2     e   Ljava/lang/Throwable;
+           13     310     0 classpath   [Ljava/lang/String;
+           25     298     1 location   Ljava/net/URL;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+          124     114     8   set   Ljava/util/Set<Ljava/lang/String;>;
+          146      92     9 allClasspath   Ljava/util/List<Ljava/lang/String;>;
+
+  public static void restoreStreams();
+    descriptor: ()V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #422                // Field originalOut:Ljava/io/PrintStream;
+         3: invokestatic  #426                // Method java/lang/System.setOut:(Ljava/io/PrintStream;)V
+         6: getstatic     #428                // Field originalErr:Ljava/io/PrintStream;
+         9: invokestatic  #431                // Method java/lang/System.setErr:(Ljava/io/PrintStream;)V
+        12: return
+      LineNumberTable:
+        line 143: 0
+        line 144: 6
+        line 145: 12
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=4, locals=0, args_size=0
+         0: bipush        6
+         2: anewarray     #132                // class java/lang/String
+         5: dup
+         6: iconst_0
+         7: ldc_w         #434                // String https://github.com/juanmuscaria/maven/raw/master/
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: ldc_w         #436                // String https://github.com/juanmuscaria/maven/raw/master/ThermosLibs/
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: ldc_w         #438                // String https://maven.minecraftforge.net/
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: ldc_w         #440                // String https://libraries.minecraft.net/
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: ldc_w         #442                // String https://repo.maven.apache.org/maven2/
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: ldc_w         #444                // String https://nexus.gtnewhorizons.com/repository/public/
+        40: aastore
+        41: putstatic     #260                // Field REPOS:[Ljava/lang/String;
+        44: getstatic     #445                // Field io/github/crucible/bootstrap/LibraryManager.LIBRARY_ROOT:Ljava/nio/file/Path;
+        47: putstatic     #206                // Field LIBRARY_ROOT:Ljava/nio/file/Path;
+        50: getstatic     #39                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        53: putstatic     #422                // Field originalOut:Ljava/io/PrintStream;
+        56: getstatic     #448                // Field java/lang/System.err:Ljava/io/PrintStream;
+        59: putstatic     #428                // Field originalErr:Ljava/io/PrintStream;
+        62: return
+      LineNumberTable:
+        line 24: 0
+        line 32: 44
+        line 33: 50
+        line 34: 56
+}
+InnerClasses:
+     public static #10= #7 of #9; //Entry=class java/util/Map$Entry of class java/util/Map
+     public static #15= #12 of #14; //Name=class java/util/jar/Attributes$Name of class java/util/jar/Attributes
+SourceFile: "CrucibleServerMainHook.java"
